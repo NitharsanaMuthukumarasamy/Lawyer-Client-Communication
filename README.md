@@ -9,43 +9,6 @@
 
 JurisLink addresses information asymmetry and access barriers in the legal domain by establishing an objective, transparent framework. Clients submit legal grievances privately, receive structured representation proposals from verified advocates in relevant practice areas, compare accepted proposals using a database-grounded AI assistant, and reserve guaranteed consultation slots.
 
-### High-Level System Architecture
-
-```mermaid
-flowchart TD
-    subgraph Frontend["React.js + Vite Client (Tailwind CSS & Lucide)"]
-        Public["Public Portal\nHome | Directory | How it works"]
-        ClientUI["Client Dashboard\nComplaints | AI Compare | Appointments"]
-        LawyerUI["Lawyer Dashboard\nIncoming Cases | Availability | Calendar"]
-        AdminUI["Admin Dashboard\nBar Verification | Governance | Audit"]
-    end
-
-    subgraph Backend["Node.js + Express.js REST API + Socket.IO"]
-        Router["Express Router & Rate Limiters"]
-        AuthMiddleware["JWT + bcrypt Auth & RBAC"]
-        UploadSvc["Multer Secure Uploads"]
-        AISvc["AI Service\n(Gemini LLM / Grounded Demo Mode)"]
-        SocketSvc["Socket.IO Real-Time Dispatcher"]
-    end
-
-    subgraph Database["MongoDB (10 Collections)"]
-        M1["Users & LawyerProfiles"]
-        M2["Complaints & CaseResponses"]
-        M3["AvailabilitySlots & Appointments"]
-        M4["Notifications, ChatSessions & AuditLogs"]
-    end
-
-    Frontend -->|HTTP / JSON REST| Router
-    Frontend <-->|WebSockets (user rooms)| SocketSvc
-    Router --> AuthMiddleware
-    AuthMiddleware --> AISvc
-    AuthMiddleware --> UploadSvc
-    AuthMiddleware --> Database
-    AISvc --> Database
-```
-
----
-
 ## 2. Key Features by Role
 
 ### 1. Client Portal
