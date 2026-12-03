@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>System Module Design & Architectural Specification | JurisLink MCA Project</title>
+  <style>
+    @page {
+      size: landscape A3;
+      margin: 12mm;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #ffffff;
+      color: #000000;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+    .page-break {
+      page-break-after: always;
+      break-after: page;
+      margin-bottom: 25px;
+    }
+    .diagram-container {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    svg {
+      width: 100%;
+      height: auto;
+      max-height: 94vh;
+      display: block;
+    }
+
+    /* Academic Specification Styles */
+    .spec-page {
+      padding: 10px 25px;
+    }
+    .spec-header {
+      border-bottom: 2px solid #000000;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+    }
+    .spec-header h1 {
+      font-size: 18px;
+      font-weight: 900;
+      margin: 0 0 4px 0;
+      letter-spacing: 0.5px;
+    }
+    .spec-header p {
+      font-size: 11px;
+      font-weight: 600;
+      margin: 0;
+    }
+    .section-title {
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin: 16px 0 8px 0;
+      padding-bottom: 3px;
+      border-bottom: 1.5px solid #000000;
+      display: flex;
+      justify-content: space-between;
+    }
+    .mod-spec-card {
+      margin-bottom: 16px;
+      border: 1.5px solid #000000;
+      background: #ffffff;
+    }
+    .mod-spec-title {
+      background: #f1f5f9;
+      border-bottom: 1.5px solid #000000;
+      padding: 6px 12px;
+      font-size: 11.5px;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+    }
+    .mod-spec-badge {
+      font-size: 10px;
+      font-weight: 700;
+      border: 1px solid #000000;
+      padding: 1px 6px;
+      background: #ffffff;
+    }
+    table.spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10px;
+    }
+    table.spec-table th {
+      background: #f8fafc;
+      border-bottom: 1.5px solid #000000;
+      border-right: 1px solid #cbd5e1;
+      padding: 5px 8px;
+      text-align: left;
+      font-weight: 800;
+    }
+    table.spec-table td {
+      border-bottom: 1px solid #e2e8f0;
+      border-right: 1px solid #e2e8f0;
+      padding: 4.5px 8px;
+      color: #000000;
+      vertical-align: top;
+    }
+    table.spec-table tr:last-child td {
+      border-bottom: none;
+    }
+    table.spec-table td:last-child, table.spec-table th:last-child {
+      border-right: none;
+    }
+    .metric-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10px;
+      margin-bottom: 14px;
+      border: 1.5px solid #000000;
+    }
+    .metric-table th {
+      background: #f1f5f9;
+      border-bottom: 1.5px solid #000000;
+      border-right: 1px solid #000000;
+      padding: 6px 8px;
+      text-align: left;
+      font-weight: 800;
+    }
+    .metric-table td {
+      border-bottom: 1px solid #cbd5e1;
+      border-right: 1px solid #cbd5e1;
+      padding: 5px 8px;
+    }
+    .metric-table tr:last-child td {
+      border-bottom: none;
+    }
+    .metric-table td:last-child, .metric-table th:last-child {
+      border-right: none;
+    }
+    .code-tag {
+      font-family: SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+      font-size: 9.5px;
+      background: #f1f5f9;
+      padding: 1px 4px;
+      border: 1px solid #cbd5e1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================================================== -->
+  <!-- PAGE 1: 3-TIER MODULAR ARCHITECTURE DIAGRAM          -->
+  <!-- ==================================================== -->
+  <div class="diagram-container page-break">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1650 1300" width="1650" height="1300" style="background-color: #ffffff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+  <defs>
+    <style>
+      .tier-boundary { fill: #fafafa; stroke: #000000; stroke-width: 1.5px; stroke-dasharray: 6 3; }
+      .tier-label { fill: #000000; font-size: 11px; font-weight: 800; letter-spacing: 1px; dominant-baseline: central; }
+      .mod-card { fill: #ffffff; stroke: #000000; stroke-width: 2px; }
+      .mod-header { fill: #f1f5f9; stroke: #000000; stroke-width: 1.2px; }
+      .mod-title { fill: #000000; font-size: 11px; font-weight: 800; text-anchor: middle; dominant-baseline: central; }
+      .mod-id { fill: #000000; font-size: 9.5px; font-weight: 800; text-anchor: middle; dominant-baseline: central; }
+      .mod-item { fill: #000000; font-size: 9.5px; font-weight: 600; dominant-baseline: central; }
+      .mod-sub { fill: #334155; font-size: 8.5px; font-weight: 500; dominant-baseline: central; }
+      .mod-sec { fill: #000000; font-size: 9px; font-weight: 800; dominant-baseline: central; }
+      .flow-arrow { stroke: #000000; stroke-width: 1.8px; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .flow-text { fill: #000000; font-size: 9px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+      .legend-box { fill: #ffffff; stroke: #000000; stroke-width: 1.8px; }
+    </style>
+    <marker id="mod-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#000000" />
+    </marker>
+  </defs>
+
+  <!-- ==================================================== -->
+  <!-- HEADER BLOCK                                         -->
+  <!-- ==================================================== -->
+  <text x="825" y="36" text-anchor="middle" fill="#000000" font-size="20" font-weight="900" letter-spacing="0.5">JURISLINK: AI-BASED LAWYER–CLIENT CONSULTATION SYSTEM</text>
+  <text x="825" y="58" text-anchor="middle" fill="#000000" font-size="12" font-weight="700" letter-spacing="1.2">SYSTEM MODULE DESIGN &bull; 3-TIER MODULAR SOFTWARE ARCHITECTURE (ACADEMIC SPECIFICATION)</text>
+  <line x1="50" y1="72" x2="1600" y2="72" stroke="#000000" stroke-width="2" />
+
+  <!-- ==================================================== -->
+  <!-- MODULE DESIGN SYMBOL KEY (TOP-LEFT, y=85 to y=205)   -->
+  <!-- ==================================================== -->
+  <rect x="50" y="85" width="450" height="115" class="legend-box" />
+  <rect x="50" y="85" width="450" height="24" fill="#f8fafc" stroke="#000000" stroke-width="1.2" />
+  <text x="275" y="97" text-anchor="middle" fill="#000000" font-size="11" font-weight="800">MODULE DESIGN NOTATION KEY</text>
+
+  <!-- Legend Row 1 -->
+  <rect x="65" y="117" width="22" height="14" fill="#ffffff" stroke="#000000" stroke-width="1.8" />
+  <text x="95" y="125" fill="#000000" font-size="9.5" font-weight="600">Frontend Presentation Module</text>
+
+  <rect x="250" y="117" width="22" height="14" rx="3" ry="3" fill="#ffffff" stroke="#000000" stroke-width="1.8" />
+  <text x="280" y="125" fill="#000000" font-size="9.5" font-weight="600">Backend Controller / Engine</text>
+
+  <!-- Legend Row 2 -->
+  <path d="M 65 142 L 87 142 M 65 154 L 87 154 M 65 142 L 65 154" stroke="#000000" stroke-width="1.8" fill="none" />
+  <text x="95" y="148" fill="#000000" font-size="9.5" font-weight="600">Data &amp; Persistence Module</text>
+
+  <line x1="250" y1="147" x2="275" y2="147" stroke="#000000" stroke-width="1.8" marker-end="url(#mod-arrow)" />
+  <text x="285" y="148" fill="#000000" font-size="9.5" font-weight="600">Inter-Module Interface Call</text>
+
+  <!-- Legend Row 3 -->
+  <text x="65" y="172" fill="#000000" font-size="9.5" font-weight="700">Lines: Black &bull; Text: Black &bull; Monolithic Modularity (3 Architectural Tiers)</text>
+  <text x="65" y="190" fill="#000000" font-size="8.5" font-weight="600">Component IDs: M1.0 to M18.0 &bull; High Cohesion &bull; Loose Coupling via REST &amp; WebSockets</text>
+
+
+  <!-- ==================================================== -->
+  <!-- TIER 1: PRESENTATION TIER (REACT.JS / VITE)          -->
+  <!-- ==================================================== -->
+  <rect x="50" y="215" width="1550" height="295" class="tier-boundary" />
+  <rect x="50" y="215" width="1550" height="24" fill="#f1f5f9" stroke="#000000" stroke-width="1.2" />
+  <text x="65" y="227" class="tier-label">TIER 1: PRESENTATION &amp; CLIENT USER INTERFACE TIER (REACT 18 &bull; VITE &bull; TAILWIND CSS)</text>
+
+  <!-- MODULE M1.0: Public Directory Module -->
+  <g id="mod-m1">
+    <rect x="65" y="250" width="225" height="245" class="mod-card" />
+    <rect x="65" y="250" width="225" height="26" class="mod-header" />
+    <text x="177" y="263" class="mod-title">M1.0: PUBLIC &amp; DIRECTORY</text>
+    
+    <text x="75" y="290" class="mod-sec">&bull; Core Components:</text>
+    <text x="85" y="306" class="mod-item">HomePage (Hero, Features, FAQ)</text>
+    <text x="85" y="322" class="mod-item">BrowseLawyers (Filters, Search)</text>
+    <text x="85" y="338" class="mod-item">AboutUs, HowItWorks, Contact</text>
+    <text x="85" y="354" class="mod-item">PrivacyPolicy, TermsOfService</text>
+    <text x="75" y="380" class="mod-sec">&bull; Interfaces &amp; State:</text>
+    <text x="85" y="396" class="mod-sub">React Router DOM Navigation</text>
+    <text x="85" y="412" class="mod-sub">Public Lawyer Card Props</text>
+    <text x="85" y="428" class="mod-sub">Category Selection Query Hook</text>
+    <text x="75" y="454" class="mod-sec">&bull; Output:</text>
+    <text x="85" y="470" class="mod-item">Rendered Public Views &amp; Dossiers</text>
+  </g>
+
+  <!-- MODULE M2.0: Auth & Access Control Module -->
+  <g id="mod-m2">
+    <rect x="310" y="250" width="225" height="245" class="mod-card" />
+    <rect x="310" y="250" width="225" height="26" class="mod-header" />
+    <text x="422" y="263" class="mod-title">M2.0: AUTH &amp; ACCESS CONTROL</text>
+
+    <text x="320" y="290" class="mod-sec">&bull; Core Components:</text>
+    <text x="330" y="306" class="mod-item">LoginPage (Form, Validation)</text>
+    <text x="330" y="322" class="mod-item">ClientRegisterPage (Multi-field)</text>
+    <text x="330" y="338" class="mod-item">LawyerRegisterPage (Bar council)</text>
+    <text x="330" y="354" class="mod-item">PrivateRoute Guard (RBAC)</text>
+    <text x="320" y="380" class="mod-sec">&bull; State Management:</text>
+    <text x="330" y="396" class="mod-sub">AuthContext (User, Token, Role)</text>
+    <text x="330" y="412" class="mod-sub">LocalStorage JWT Bearer Manager</text>
+    <text x="330" y="428" class="mod-sub">Role Route Dispatcher</text>
+    <text x="320" y="454" class="mod-sec">&bull; Output:</text>
+    <text x="330" y="470" class="mod-item">Authenticated Session &amp; Redirect</text>
+  </g>
+
+  <!-- MODULE M3.0: Client Dashboard Module -->
+  <g id="mod-m3">
+    <rect x="555" y="250" width="245" height="245" class="mod-card" />
+    <rect x="555" y="250" width="245" height="26" class="mod-header" />
+    <text x="677" y="263" class="mod-title">M3.0: CLIENT DASHBOARD</text>
+
+    <text x="565" y="290" class="mod-sec">&bull; Core Components:</text>
+    <text x="575" y="306" class="mod-item">SubmitComplaintForm (Multer Upload)</text>
+    <text x="575" y="322" class="mod-item">MyComplaints (List &amp; Status Badges)</text>
+    <text x="575" y="338" class="mod-item">ComplaintDetails (Responses Feed)</text>
+    <text x="575" y="354" class="mod-item">LawyerCompareModal &amp; Selection</text>
+    <text x="575" y="370" class="mod-item">AppointmentBookingModal (Slot Pick)</text>
+    <text x="565" y="395" class="mod-sec">&bull; Business Logic:</text>
+    <text x="575" y="411" class="mod-sub">File Validation (PDF/PNG/JPEG)</text>
+    <text x="575" y="427" class="mod-sub">Single-Lawyer Selection Locking</text>
+    <text x="575" y="443" class="mod-sub">Consultation Scheduling Client</text>
+    <text x="565" y="468" class="mod-sec">&bull; Output:</text>
+    <text x="575" y="482" class="mod-item">Dispute Records &amp; Bookings</text>
+  </g>
+
+  <!-- MODULE M4.0: Lawyer Dashboard Module -->
+  <g id="mod-m4">
+    <rect x="820" y="250" width="245" height="245" class="mod-card" />
+    <rect x="820" y="250" width="245" height="26" class="mod-header" />
+    <text x="942" y="263" class="mod-title">M4.0: LAWYER DASHBOARD</text>
+
+    <text x="830" y="290" class="mod-sec">&bull; Core Components:</text>
+    <text x="840" y="306" class="mod-item">IncomingComplaintsFeed (Filtered)</text>
+    <text x="840" y="322" class="mod-item">CaseEvaluationModal (Accept/Reject)</text>
+    <text x="840" y="338" class="mod-item">AvailabilitySlotManager (Grid UI)</text>
+    <text x="840" y="354" class="mod-item">ConfirmedAppointmentsList</text>
+    <text x="840" y="370" class="mod-item">LawyerProfileSettings (Fee, Bio)</text>
+    <text x="830" y="395" class="mod-sec">&bull; Business Logic:</text>
+    <text x="840" y="411" class="mod-sub">Conflict Prevention &amp; Double-reply check</text>
+    <text x="840" y="427" class="mod-sub">Calendar Date &amp; Time Slot Allocator</text>
+    <text x="840" y="443" class="mod-sub">Meeting Modality Selector</text>
+    <text x="830" y="468" class="mod-sec">&bull; Output:</text>
+    <text x="840" y="482" class="mod-item">Case Evaluations &amp; Slot Roster</text>
+  </g>
+
+  <!-- MODULE M5.0: Administrator Module -->
+  <g id="mod-m5">
+    <rect x="1085" y="250" width="225" height="245" class="mod-card" />
+    <rect x="1085" y="250" width="225" height="26" class="mod-header" />
+    <text x="1197" y="263" class="mod-title">M5.0: ADMIN DESK</text>
+
+    <text x="1095" y="290" class="mod-sec">&bull; Core Components:</text>
+    <text x="1105" y="306" class="mod-item">LawyerVerificationDesk (Audit)</text>
+    <text x="1105" y="322" class="mod-item">UserManagementTable (Clients/Adv)</text>
+    <text x="1105" y="338" class="mod-item">ComplaintOversightMonitor</text>
+    <text x="1105" y="354" class="mod-item">SystemAnalyticsDashboard</text>
+    <text x="1105" y="370" class="mod-item">PlatformAuditLogsViewer</text>
+    <text x="1095" y="395" class="mod-sec">&bull; Business Logic:</text>
+    <text x="1105" y="411" class="mod-sub">Bar Council Number Verification</text>
+    <text x="1105" y="427" class="mod-sub">User Account Suspend / Reactivate</text>
+    <text x="1105" y="443" class="mod-sub">Platform Telemetry Aggregation</text>
+    <text x="1095" y="468" class="mod-sec">&bull; Output:</text>
+    <text x="1105" y="482" class="mod-item">Verified Badges &amp; System Health</text>
+  </g>
+
+  <!-- MODULE M6.0: AI Chatbot & Notifications -->
+  <g id="mod-m6">
+    <rect x="1330" y="250" width="250" height="245" class="mod-card" />
+    <rect x="1330" y="250" width="250" height="26" class="mod-header" />
+    <text x="1455" y="263" class="mod-title">M6.0: AI ASSIST &amp; REAL-TIME</text>
+
+    <text x="1340" y="290" class="mod-sec">&bull; Core Components:</text>
+    <text x="1350" y="306" class="mod-item">AIChatbotWidget (Slide-over / Modal)</text>
+    <text x="1350" y="322" class="mod-item">LawyerComparisonMatrix (AI Score)</text>
+    <text x="1350" y="338" class="mod-item">NotificationDropdown (Bell Badge)</text>
+    <text x="1350" y="354" class="mod-item">ToastAlertManager (Real-time)</text>
+    <text x="1340" y="380" class="mod-sec">&bull; Socket &amp; AI Integration:</text>
+    <text x="1350" y="396" class="mod-sub">Socket.IO Client ('notification:new')</text>
+    <text x="1350" y="412" class="mod-sub">AI Prompt &amp; Category Classifier</text>
+    <text x="1350" y="428" class="mod-sub">Unread Notification Counter</text>
+    <text x="1340" y="454" class="mod-sec">&bull; Output:</text>
+    <text x="1350" y="470" class="mod-item">Instant Alerts &amp; AI Comparison</text>
+  </g>
+
+
+  <!-- ==================================================== -->
+  <!-- INTER-TIER PROTOCOL BUS (REST & WEBSOCKET)           -->
+  <!-- ==================================================== -->
+  <line x1="50" y1="560" x2="1600" y2="560" stroke="#000000" stroke-width="2" />
+  <rect x="625" y="546" width="400" height="26" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
+  <text x="825" y="559" class="flow-text">HTTPS / REST API (JSON) &bull; AXIOS &bull; WEBSOCKET (SOCKET.IO)</text>
+
+  <!-- Connectors Tier 1 -> Tier 2 -->
+  <line x1="177" y1="495" x2="177" y2="640" class="flow-arrow" marker-end="url(#mod-arrow)" />
+  <line x1="422" y1="495" x2="422" y2="640" class="flow-arrow" marker-end="url(#mod-arrow)" />
+  <line x1="677" y1="495" x2="677" y2="640" class="flow-arrow" marker-end="url(#mod-arrow)" />
+  <line x1="942" y1="495" x2="942" y2="640" class="flow-arrow" marker-end="url(#mod-arrow)" />
+  <line x1="1197" y1="495" x2="1197" y2="640" class="flow-arrow" marker-end="url(#mod-arrow)" />
+  <line x1="1455" y1="495" x2="1455" y2="640" class="flow-arrow" marker-end="url(#mod-arrow)" />
+
+
+  <!-- ==================================================== -->
+  <!-- TIER 2: APPLICATION & BUSINESS LOGIC TIER            -->
+  <!-- ==================================================== -->
+  <rect x="50" y="640" width="1550" height="295" class="tier-boundary" />
+  <rect x="50" y="640" width="1550" height="24" fill="#f1f5f9" stroke="#000000" stroke-width="1.2" />
+  <text x="65" y="652" class="tier-label">TIER 2: APPLICATION &amp; BUSINESS LOGIC TIER (NODE.JS &bull; EXPRESS.JS &bull; SERVICES &bull; CONTROLLERS)</text>
+
+  <!-- MODULE M7.0: Auth & RBAC Controller -->
+  <g id="mod-m7">
+    <rect x="65" y="675" width="225" height="245" class="mod-card" />
+    <rect x="65" y="675" width="225" height="26" class="mod-header" />
+    <text x="177" y="688" class="mod-title">M7.0: AUTH CONTROLLER</text>
+
+    <text x="75" y="715" class="mod-sec">&bull; API Routes &amp; Middleware:</text>
+    <text x="85" y="731" class="mod-item">POST /api/auth/register</text>
+    <text x="85" y="747" class="mod-item">POST /api/auth/login</text>
+    <text x="85" y="763" class="mod-item">GET /api/auth/me (Verify JWT)</text>
+    <text x="85" y="779" class="mod-item">authMiddleware &amp; roleCheck</text>
+    <text x="75" y="805" class="mod-sec">&bull; Internal Logic:</text>
+    <text x="85" y="821" class="mod-sub">Bcrypt Salt Hashing (10 rounds)</text>
+    <text x="85" y="837" class="mod-sub">JWT Token Minting (HMAC SHA-256)</text>
+    <text x="85" y="853" class="mod-sub">Password Reset &amp; Sanitization</text>
+    <text x="75" y="879" class="mod-sec">&bull; Output:</text>
+    <text x="85" y="895" class="mod-item">JWT Bearer Token &amp; User Payload</text>
+  </g>
+
+  <!-- MODULE M8.0: Complaint & Multer Service -->
+  <g id="mod-m8">
+    <rect x="310" y="675" width="230" height="245" class="mod-card" />
+    <rect x="310" y="675" width="230" height="26" class="mod-header" />
+    <text x="425" y="688" class="mod-title">M8.0: COMPLAINT ENGINE</text>
+
+    <text x="320" y="715" class="mod-sec">&bull; API Routes &amp; Middleware:</text>
+    <text x="330" y="731" class="mod-item">POST /api/complaints (Filing)</text>
+    <text x="330" y="747" class="mod-item">GET /api/complaints/my (Client)</text>
+    <text x="330" y="763" class="mod-item">GET /api/complaints/:id (Details)</text>
+    <text x="330" y="779" class="mod-item">multerStorage &amp; fileFilter</text>
+    <text x="320" y="805" class="mod-sec">&bull; Internal Logic:</text>
+    <text x="330" y="821" class="mod-sub">Unique Reference ID Generator</text>
+    <text x="330" y="837" class="mod-sub">Disk File Persist (uploads/)</text>
+    <text x="330" y="853" class="mod-sub">Dispute Lifecycle State Transition</text>
+    <text x="320" y="879" class="mod-sec">&bull; Output:</text>
+    <text x="330" y="895" class="mod-item">Complaint Record (CMP-XXXX)</text>
+  </g>
+
+  <!-- MODULE M9.0: Case Review & Assignment Engine -->
+  <g id="mod-m9">
+    <rect x="560" y="675" width="245" height="245" class="mod-card" />
+    <rect x="560" y="675" width="245" height="26" class="mod-header" />
+    <text x="682" y="688" class="mod-title">M9.0: CASE EVALUATION</text>
+
+    <text x="570" y="715" class="mod-sec">&bull; API Routes &amp; Middleware:</text>
+    <text x="580" y="731" class="mod-item">POST /api/lawyer/respond</text>
+    <text x="580" y="747" class="mod-item">POST /api/complaints/:id/select</text>
+    <text x="580" y="763" class="mod-item">GET /api/lawyer/accepted-cases</text>
+    <text x="580" y="779" class="mod-item">GET /api/lawyer/incoming</text>
+    <text x="570" y="805" class="mod-sec">&bull; Internal Logic:</text>
+    <text x="580" y="821" class="mod-sub">Advocate Specialization Matching</text>
+    <text x="580" y="837" class="mod-sub">Single-Lawyer Exclusive Lock</text>
+    <text x="580" y="853" class="mod-sub">Notification Event Emitting</text>
+    <text x="570" y="879" class="mod-sec">&bull; Output:</text>
+    <text x="580" y="895" class="mod-item">CaseResponse &amp; Selection Lock</text>
+  </g>
+
+  <!-- MODULE M10.0: Slot & Appointment Scheduler -->
+  <g id="mod-m10">
+    <rect x="825" y="675" width="245" height="245" class="mod-card" />
+    <rect x="825" y="675" width="245" height="26" class="mod-header" />
+    <text x="947" y="688" class="mod-title">M10.0: SCHEDULING ENGINE</text>
+
+    <text x="835" y="715" class="mod-sec">&bull; API Routes &amp; Middleware:</text>
+    <text x="845" y="731" class="mod-item">POST /api/availability/slots</text>
+    <text x="845" y="747" class="mod-item">GET /api/availability/:lawyerId</text>
+    <text x="845" y="763" class="mod-item">POST /api/appointments/book</text>
+    <text x="845" y="779" class="mod-item">PATCH /api/appointments/:id/status</text>
+    <text x="835" y="805" class="mod-sec">&bull; Internal Logic:</text>
+    <text x="845" y="821" class="mod-sub">Slot Overlap Validation</text>
+    <text x="845" y="837" class="mod-sub">Atomic Slot Reservation Lock</text>
+    <text x="845" y="853" class="mod-sub">Fee Snapshotting (Audit proof)</text>
+    <text x="835" y="879" class="mod-sec">&bull; Output:</text>
+    <text x="845" y="895" class="mod-item">Appointment Token (APT-XXXX)</text>
+  </g>
+
+  <!-- MODULE M11.0: AI Legal Advisor & Matching Service -->
+  <g id="mod-m11">
+    <rect x="1090" y="675" width="235" height="245" class="mod-card" />
+    <rect x="1090" y="675" width="235" height="26" class="mod-header" />
+    <text x="1207" y="688" class="mod-title">M11.0: AI ENGINE &amp; MATCHING</text>
+
+    <text x="1100" y="715" class="mod-sec">&bull; API Routes &amp; Services:</text>
+    <text x="1110" y="731" class="mod-item">POST /api/ai/chat (Dialogue)</text>
+    <text x="1110" y="747" class="mod-item">POST /api/ai/compare-lawyers</text>
+    <text x="1110" y="763" class="mod-item">aiService.js (Gemini SDK / Demo)</text>
+    <text x="1110" y="779" class="mod-item">promptBuilder &amp; JSON Parser</text>
+    <text x="1100" y="805" class="mod-sec">&bull; Internal Logic:</text>
+    <text x="1110" y="821" class="mod-sub">Legal Domain Category Classifier</text>
+    <text x="1110" y="837" class="mod-sub">Multi-Factor Score (Fee/Exp/Rate)</text>
+    <text x="1110" y="853" class="mod-sub">Deterministic Fallback Demo Engine</text>
+    <text x="1100" y="879" class="mod-sec">&bull; Output:</text>
+    <text x="1110" y="895" class="mod-item">Ranked Recommendations &amp; Advice</text>
+  </g>
+
+  <!-- MODULE M12.0: Socket.IO & Notification Dispatcher -->
+  <g id="mod-m12">
+    <rect x="1345" y="675" width="235" height="245" class="mod-card" />
+    <rect x="1345" y="675" width="235" height="26" class="mod-header" />
+    <text x="1462" y="688" class="mod-title">M12.0: REAL-TIME NOTIFIER</text>
+
+    <text x="1355" y="715" class="mod-sec">&bull; Sockets &amp; Controllers:</text>
+    <text x="1365" y="731" class="mod-item">socket.js (Socket.IO Server)</text>
+    <text x="1365" y="747" class="mod-item">notificationService.js</text>
+    <text x="1365" y="763" class="mod-item">GET /api/notifications</text>
+    <text x="1365" y="779" class="mod-item">PATCH /api/notifications/:id/read</text>
+    <text x="1355" y="805" class="mod-sec">&bull; Event Architecture:</text>
+    <text x="1365" y="821" class="mod-sub">Private Room by User ID</text>
+    <text x="1365" y="837" class="mod-sub">Event: 'notification:new'</text>
+    <text x="1365" y="853" class="mod-sub">Unread Count Synchronizer</text>
+    <text x="1355" y="879" class="mod-sec">&bull; Output:</text>
+    <text x="1365" y="895" class="mod-item">Real-Time WebSocket Push Alerts</text>
+  </g>
+
+
+  <!-- ==================================================== -->
+  <!-- INTER-TIER DATA ACCESS BUS (MONGOOSE ODM)            -->
+  <!-- ==================================================== -->
+  <line x1="50" y1="950" x2="1600" y2="950" stroke="#000000" stroke-width="2" />
+  <rect x="635" y="936" width="380" height="26" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
+  <text x="825" y="949" class="flow-text">MONGOOSE ODM &bull; BSON SCHEMA REPOSITORIES &bull; MULTER DISK</text>
+
+  <!-- Connectors Tier 2 -> Tier 3 -->
+  <line x1="177" y1="920" x2="177" y2="980" class="flow-arrow" marker-end="url(#mod-arrow)" />
+  <line x1="425" y1="920" x2="425" y2="980" class="flow-arrow" marker-end="url(#mod-arrow)" />
+  <line x1="682" y1="920" x2="682" y2="980" class="flow-arrow" marker-end="url(#mod-arrow)" />
+  <line x1="947" y1="920" x2="947" y2="980" class="flow-arrow" marker-end="url(#mod-arrow)" />
+  <line x1="1207" y1="920" x2="1207" y2="980" class="flow-arrow" marker-end="url(#mod-arrow)" />
+  <line x1="1462" y1="920" x2="1462" y2="980" class="flow-arrow" marker-end="url(#mod-arrow)" />
+
+
+  <!-- ==================================================== -->
+  <!-- TIER 3: DATA & PERSISTENCE TIER                      -->
+  <!-- ==================================================== -->
+  <rect x="50" y="980" width="1550" height="270" class="tier-boundary" />
+  <rect x="50" y="980" width="1550" height="24" fill="#f1f5f9" stroke="#000000" stroke-width="1.2" />
+  <text x="65" y="992" class="tier-label">TIER 3: DATA &amp; PERSISTENCE TIER (MONGODB &bull; FILE STORAGE &bull; EXTERNAL CLOUD APIS)</text>
+
+  <!-- MODULE M13.0: Users & Profiles Store -->
+  <g id="mod-m13">
+    <rect x="65" y="1015" width="225" height="215" class="mod-card" />
+    <rect x="65" y="1015" width="225" height="24" class="mod-header" />
+    <text x="177" y="1027" class="mod-title">M13.0: USER REPOSITORIES</text>
+
+    <text x="75" y="1052" class="mod-sec">&bull; Schemas &amp; Indexes:</text>
+    <text x="85" y="1068" class="mod-item">User.js (email: unique, role)</text>
+    <text x="85" y="1084" class="mod-item">LawyerProfile.js (barReg: unique)</text>
+    <text x="85" y="1100" class="mod-item">Location Compound Index (city, state)</text>
+    <text x="75" y="1126" class="mod-sec">&bull; Integrity Enforcements:</text>
+    <text x="85" y="1142" class="mod-sub">Pre-save bcrypt password hook</text>
+    <text x="85" y="1158" class="mod-sub">1:1 user &lt;-&gt; lawyerProfile link</text>
+    <text x="85" y="1174" class="mod-sub">Verification badge constraints</text>
+    <text x="75" y="1200" class="mod-sec">&bull; Target: users, lawyerprofiles</text>
+  </g>
+
+  <!-- MODULE M14.0: Complaints & Evidence Store -->
+  <g id="mod-m14">
+    <rect x="310" y="1015" width="230" height="215" class="mod-card" />
+    <rect x="310" y="1015" width="230" height="24" class="mod-header" />
+    <text x="425" y="1027" class="mod-title">M14.0: CASE REPOSITORIES</text>
+
+    <text x="320" y="1052" class="mod-sec">&bull; Schemas &amp; Indexes:</text>
+    <text x="330" y="1068" class="mod-item">Complaint.js (refId: unique index)</text>
+    <text x="330" y="1084" class="mod-item">Text Index: (title, description)</text>
+    <text x="330" y="1100" class="mod-item">legalCategory &amp; status indexes</text>
+    <text x="320" y="1126" class="mod-sec">&bull; Storage &amp; Documents:</text>
+    <text x="330" y="1142" class="mod-sub">Document array: [path, size, mime]</text>
+    <text x="330" y="1158" class="mod-sub">Local disk directory: server/uploads/</text>
+    <text x="330" y="1174" class="mod-sub">Multer static file serving</text>
+    <text x="320" y="1200" class="mod-sec">&bull; Target: complaints, disk file storage</text>
+  </g>
+
+  <!-- MODULE M15.0: Evaluation & Selection Store -->
+  <g id="mod-m15">
+    <rect x="560" y="1015" width="245" height="215" class="mod-card" />
+    <rect x="560" y="1015" width="245" height="24" class="mod-header" />
+    <text x="682" y="1027" class="mod-title">M15.0: RESPONSE REPOSITORIES</text>
+
+    <text x="570" y="1052" class="mod-sec">&bull; Schemas &amp; Indexes:</text>
+    <text x="580" y="1068" class="mod-item">CaseResponse.js</text>
+    <text x="580" y="1084" class="mod-item">Compound unique: [complaint, lawyer]</text>
+    <text x="580" y="1100" class="mod-item">LawyerSelection.js (1:1 lock)</text>
+    <text x="570" y="1126" class="mod-sec">&bull; Integrity Enforcements:</text>
+    <text x="580" y="1142" class="mod-sub">Prevents multiple replies by same lawyer</text>
+    <text x="580" y="1158" class="mod-sub">Locks single chosen lawyer to case</text>
+    <text x="580" y="1174" class="mod-sub">Immutable selection audit timestamp</text>
+    <text x="570" y="1200" class="mod-sec">&bull; Target: caseresponses, lawyerselections</text>
+  </g>
+
+  <!-- MODULE M16.0: Slots & Appointments Store -->
+  <g id="mod-m16">
+    <rect x="825" y="1015" width="245" height="215" class="mod-card" />
+    <rect x="825" y="1015" width="245" height="24" class="mod-header" />
+    <text x="947" y="1027" class="mod-title">M16.0: BOOKING REPOSITORIES</text>
+
+    <text x="835" y="1052" class="mod-sec">&bull; Schemas &amp; Indexes:</text>
+    <text x="845" y="1068" class="mod-item">AvailabilitySlot.js (lawyer, date)</text>
+    <text x="845" y="1084" class="mod-item">Appointment.js (refId: unique index)</text>
+    <text x="845" y="1100" class="mod-item">Foreign refs: client, lawyer, slot</text>
+    <text x="835" y="1126" class="mod-sec">&bull; Integrity Enforcements:</text>
+    <text x="845" y="1142" class="mod-sub">Atomic reservation lock (isBooked=true)</text>
+    <text x="845" y="1158" class="mod-sub">Fee locking at transaction confirmation</text>
+    <text x="845" y="1174" class="mod-sub">Consultation status state machine</text>
+    <text x="835" y="1200" class="mod-sec">&bull; Target: availabilityslots, appointments</text>
+  </g>
+
+  <!-- MODULE M17.0: Notifications & Audit Store -->
+  <g id="mod-m17">
+    <rect x="1090" y="1015" width="235" height="215" class="mod-card" />
+    <rect x="1090" y="1015" width="235" height="24" class="mod-header" />
+    <text x="1207" y="1027" class="mod-title">M17.0: AUDIT REPOSITORIES</text>
+
+    <text x="1100" y="1052" class="mod-sec">&bull; Schemas &amp; Indexes:</text>
+    <text x="1110" y="1068" class="mod-item">Notification.js (recipient: index, read)</text>
+    <text x="1110" y="1084" class="mod-item">AuditLog.js (action: index, timestamp)</text>
+    <text x="1110" y="1100" class="mod-item">ChatSession.js (client: index)</text>
+    <text x="1100" y="1126" class="mod-sec">&bull; Integrity Enforcements:</text>
+    <text x="1110" y="1142" class="mod-sub">Append-only audit trail collection</text>
+    <text x="1110" y="1158" class="mod-sub">IP address &amp; UserAgent tracking</text>
+    <text x="1110" y="1174" class="mod-sub">Polymorphic entity references</text>
+    <text x="1100" y="1200" class="mod-sec">&bull; Target: notifications, auditlogs, chatsessions</text>
+  </g>
+
+  <!-- MODULE M18.0: External AI & Cloud Endpoints -->
+  <g id="mod-m18">
+    <rect x="1345" y="1015" width="235" height="215" class="mod-card" />
+    <rect x="1345" y="1015" width="235" height="24" class="mod-header" />
+    <text x="1462" y="1027" class="mod-title">M18.0: EXTERNAL INTEGRATIONS</text>
+
+    <text x="1355" y="1052" class="mod-sec">&bull; External Cloud Services:</text>
+    <text x="1365" y="1068" class="mod-item">Google Gemini API (@google/genai)</text>
+    <text x="1365" y="1084" class="mod-item">LLM Endpoint: gemini-2.5-flash</text>
+    <text x="1365" y="1100" class="mod-item">Local Disk File Upload Subsystem</text>
+    <text x="1355" y="1126" class="mod-sec">&bull; Security &amp; Failover:</text>
+    <text x="1365" y="1142" class="mod-sub">GEMINI_API_KEY environment variable</text>
+    <text x="1365" y="1158" class="mod-sub">Deterministic Demo Mode Fallback</text>
+    <text x="1365" y="1174" class="mod-sub">Zero credential leakage in client</text>
+    <text x="1355" y="1200" class="mod-sec">&bull; Target: Gemini Cloud / Grounded Demo</text>
+  </g>
+
+  <!-- FOOTER -->
+  <text x="825" y="1275" text-anchor="middle" fill="#000000" font-size="11" font-weight="700">MCA MAJOR PROJECT &bull; JURISLINK SOFTWARE ARCHITECTURE &bull; MODULAR DECOMPOSITION SPECIFICATION</text>
+</svg>
+  </div>
+
+  <!-- ==================================================== -->
+  <!-- PAGE 2: PRESENTATION TIER MODULE SPECIFICATIONS      -->
+  <!-- ==================================================== -->
+  <div class="spec-page page-break">
+    <div class="spec-header">
+      <h1>JURISLINK &bull; SYSTEM MODULE SPECIFICATION (TIER 1: PRESENTATION)</h1>
+      <p>ACADEMIC MODULE DECOMPOSITION &bull; CLIENT-SIDE INTERACTION LAYER (REACT 18 &bull; VITE &bull; TAILWIND CSS)</p>
+    </div>
+
+    <div class="section-title">
+      <span>Tier 1: Presentation & User Interface Subsystems (Modules M1.0 to M6.0)</span>
+      <span>Technology: React 18, React Router v6, Axios, Lucide Icons, Socket.IO Client</span>
+    </div>
+
+    <!-- M1.0 -->
+    <div class="mod-spec-card">
+      <div class="mod-spec-title">
+        <span>MODULE M1.0: PUBLIC WEBSITE &amp; ADVOCATE DIRECTORY SUBSYSTEM</span>
+        <span class="mod-spec-badge">Cohesion: High (Functional) | Coupling: Loose (Data)</span>
+      </div>
+      <table class="spec-table">
+        <tr>
+          <th style="width: 14%;">Component Name</th>
+          <th style="width: 22%;">Responsibilities &amp; Views</th>
+          <th style="width: 20%;">Inputs &amp; State Triggers</th>
+          <th style="width: 22%;">Outputs &amp; Dispatches</th>
+          <th style="width: 22%;">Dependencies &amp; Interfaces</th>
+        </tr>
+        <tr>
+          <td><span class="code-tag">M1.1: HomePage</span><br><span class="code-tag">M1.2: BrowseLawyers</span><br><span class="code-tag">M1.3: StaticViews</span></td>
+          <td>Renders responsive hero landing page, 8 legal domain category cards, public workflow visualizer, and lawyer search directory with multi-criteria filtration (specialization, experience, location, fee range).</td>
+          <td>User search query parameters, specialization filter dropdowns, fee slider adjustments, sorting controls, navigation route changes.</td>
+          <td>Rendered DOM view hierarchy, filtered advocate dossier cards, category deep-link redirects, public inquiry modal triggers.</td>
+          <td>React Router DOM (<span class="code-tag">&lt;Routes&gt;</span>), Axios GET to <span class="code-tag">/api/lawyers/public</span>, Lucide React Icon library.</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- M2.0 -->
+    <div class="mod-spec-card">
+      <div class="mod-spec-title">
+        <span>MODULE M2.0: AUTHENTICATION &amp; ROLE-BASED ACCESS CONTROL (RBAC) SUBSYSTEM</span>
+        <span class="mod-spec-badge">Cohesion: High (Functional) | Coupling: Loose (Token-Based)</span>
+      </div>
+      <table class="spec-table">
+        <tr>
+          <th style="width: 14%;">Component Name</th>
+          <th style="width: 22%;">Responsibilities &amp; Views</th>
+          <th style="width: 20%;">Inputs &amp; State Triggers</th>
+          <th style="width: 22%;">Outputs &amp; Dispatches</th>
+          <th style="width: 22%;">Dependencies &amp; Interfaces</th>
+        </tr>
+        <tr>
+          <td><span class="code-tag">M2.1: LoginPage</span><br><span class="code-tag">M2.2: ClientRegister</span><br><span class="code-tag">M2.3: LawyerRegister</span><br><span class="code-tag">M2.4: PrivateRoute</span></td>
+          <td>Manages credential entry, multi-step lawyer onboarding with Bar Council registration number validation, JWT session persistence, token renewal, and declarative RBAC route gating.</td>
+          <td>User form input (email, password, role credentials, bar council registration ID, fees, location), logout button click, expired token event.</td>
+          <td>Encrypted JWT Bearer token stored in localStorage/session, populated <span class="code-tag">AuthContext</span>, role-based dashboard redirects (<span class="code-tag">/client/*</span>, <span class="code-tag">/lawyer/*</span>, <span class="code-tag">/admin/*</span>).</td>
+          <td>POST to <span class="code-tag">/api/auth/login</span>, POST to <span class="code-tag">/api/auth/register</span>, React Context API (<span class="code-tag">AuthContext</span>), Axios Interceptors.</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- M3.0 -->
+    <div class="mod-spec-card">
+      <div class="mod-spec-title">
+        <span>MODULE M3.0: CLIENT DASHBOARD &amp; DISPUTE MANAGEMENT SUBSYSTEM</span>
+        <span class="mod-spec-badge">Cohesion: High (Sequential) | Coupling: Loose (REST / JSON)</span>
+      </div>
+      <table class="spec-table">
+        <tr>
+          <th style="width: 14%;">Component Name</th>
+          <th style="width: 22%;">Responsibilities &amp; Views</th>
+          <th style="width: 20%;">Inputs &amp; State Triggers</th>
+          <th style="width: 22%;">Outputs &amp; Dispatches</th>
+          <th style="width: 22%;">Dependencies &amp; Interfaces</th>
+        </tr>
+        <tr>
+          <td><span class="code-tag">M3.1: SubmitComplaint</span><br><span class="code-tag">M3.2: MyComplaintsList</span><br><span class="code-tag">M3.3: CaseDetailsView</span><br><span class="code-tag">M3.4: LawyerCompareModal</span></td>
+          <td>Provides complaint submission wizard with Multer file attachment, tracking table with status tags, lawyer bid comparison matrix, single-lawyer selection lock, and appointment booking trigger.</td>
+          <td>Legal category selection, dispute title, narrative description, incident date, uploaded PDFs/images, advocate selection button click, slot picker.</td>
+          <td>Multipart/form-data payload dispatch, complaint reference ID display (<span class="code-tag">CMP-XXXX</span>), updated complaint state, confirmed booking token (<span class="code-tag">APT-XXXX</span>).</td>
+          <td>POST/GET <span class="code-tag">/api/complaints</span>, POST <span class="code-tag">/api/complaints/:id/select</span>, POST <span class="code-tag">/api/appointments/book</span>, Multer file handler.</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- M4.0 -->
+    <div class="mod-spec-card">
+      <div class="mod-spec-title">
+        <span>MODULE M4.0: LAWYER DESK &amp; CASE EVALUATION SUBSYSTEM</span>
+        <span class="mod-spec-badge">Cohesion: High (Functional) | Coupling: Loose (REST / JSON)</span>
+      </div>
+      <table class="spec-table">
+        <tr>
+          <th style="width: 14%;">Component Name</th>
+          <th style="width: 22%;">Responsibilities &amp; Views</th>
+          <th style="width: 20%;">Inputs &amp; State Triggers</th>
+          <th style="width: 22%;">Outputs &amp; Dispatches</th>
+          <th style="width: 22%;">Dependencies &amp; Interfaces</th>
+        </tr>
+        <tr>
+          <td><span class="code-tag">M4.1: IncomingRequests</span><br><span class="code-tag">M4.2: CaseEvaluationModal</span><br><span class="code-tag">M4.3: SlotManagerGrid</span><br><span class="code-tag">M4.4: ConsultationRoster</span></td>
+          <td>Displays authorized legal complaints matching specialization, provides one-click Accept/Reject case review modal, manages weekly consultation calendar slots, and lists confirmed client bookings.</td>
+          <td>Incoming case filter triggers, Accept/Reject button clicks with optional legal remarks, slot creation parameters (date, time range, modality).</td>
+          <td>Case evaluation response dispatch, real-time client notification trigger, atomic slot availability calendar updates, consultation status updates.</td>
+          <td>GET <span class="code-tag">/api/lawyer/incoming</span>, POST <span class="code-tag">/api/lawyer/respond</span>, POST/GET <span class="code-tag">/api/availability/slots</span>, GET <span class="code-tag">/api/appointments/lawyer</span>.</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- M5.0 & M6.0 -->
+    <div class="mod-spec-card">
+      <div class="mod-spec-title">
+        <span>MODULE M5.0 &amp; M6.0: ADMINISTRATOR DESK &amp; REAL-TIME AI ASSISTANT SUBSYSTEMS</span>
+        <span class="mod-spec-badge">Cohesion: High (Functional) | Coupling: Loose (WebSocket / Event Bus)</span>
+      </div>
+      <table class="spec-table">
+        <tr>
+          <th style="width: 14%;">Component Name</th>
+          <th style="width: 22%;">Responsibilities &amp; Views</th>
+          <th style="width: 20%;">Inputs &amp; State Triggers</th>
+          <th style="width: 22%;">Outputs &amp; Dispatches</th>
+          <th style="width: 22%;">Dependencies &amp; Interfaces</th>
+        </tr>
+        <tr>
+          <td><span class="code-tag">M5.0: AdminVerification</span><br><span class="code-tag">M6.1: AIChatbotWidget</span><br><span class="code-tag">M6.2: RealtimeToast</span></td>
+          <td>Performs Bar Council enrollment audits, user suspension/reactivation, system-wide analytics, floating AI legal consultation assistant, and real-time push notification toaster with unread badges.</td>
+          <td>Verification decision clicks, natural language legal inquiries, incoming Socket.IO events (<span class="code-tag">notification:new</span>), notification mark-read clicks.</td>
+          <td>Verified lawyer status badges, streaming AI guidance messages, dynamic advocate recommendation cards, real-time audio/visual alert badges.</td>
+          <td>PATCH <span class="code-tag">/api/admin/verify-lawyer</span>, POST <span class="code-tag">/api/ai/chat</span>, Socket.IO client room subscription, Axios interceptors.</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ==================================================== -->
+  <!-- PAGE 3: APPLICATION TIER MODULE SPECIFICATIONS       -->
+  <!-- ==================================================== -->
+  <div class="spec-page page-break">
+    <div class="spec-header">
+      <h1>JURISLINK &bull; SYSTEM MODULE SPECIFICATION (TIER 2: APPLICATION LOGIC)</h1>
+      <p>ACADEMIC MODULE DECOMPOSITION &bull; BACKEND SERVICES &amp; API ENGINES (NODE.JS &bull; EXPRESS.JS &bull; MONGOOSE)</p>
+    </div>
+
+    <div class="section-title">
+      <span>Tier 2: Application & Business Logic Controllers (Modules M7.0 to M12.0)</span>
+      <span>Technology: Node.js, Express.js Router, Bcrypt, JsonWebToken, Multer, Socket.IO, Google GenAI SDK</span>
+    </div>
+
+    <!-- M7.0 -->
+    <div class="mod-spec-card">
+      <div class="mod-spec-title">
+        <span>MODULE M7.0: AUTHENTICATION &amp; ACCESS CONTROL ENGINE</span>
+        <span class="mod-spec-badge">Controller: authController.js | Middleware: authMiddleware.js</span>
+      </div>
+      <table class="spec-table">
+        <tr>
+          <th style="width: 18%;">Exposed Endpoints</th>
+          <th style="width: 24%;">Internal Business Logic &amp; Algorithms</th>
+          <th style="width: 20%;">Input Parameters</th>
+          <th style="width: 18%;">Output Response</th>
+          <th style="width: 20%;">Error Handling &amp; Security</th>
+        </tr>
+        <tr>
+          <td><span class="code-tag">POST /api/auth/register</span><br><span class="code-tag">POST /api/auth/login</span><br><span class="code-tag">GET /api/auth/me</span></td>
+          <td>Bcrypt cryptographic salt hashing (10 rounds), HMAC SHA-256 JWT signature generation, role assertion, lawyer profile atomic document initialization with pending verification state.</td>
+          <td><span class="code-tag">{ fullName, email, password, role, barRegNumber, specialization, fee }</span></td>
+          <td><span class="code-tag">{ success: true, token, user: { id, name, role, isVerified } }</span></td>
+          <td>Duplicate email conflict (409), invalid credentials (401), unauthorized role escalation prevention (403), sanitized password exclusion.</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- M8.0 -->
+    <div class="mod-spec-card">
+      <div class="mod-spec-title">
+        <span>MODULE M8.0: COMPLAINT LIFECYCLE &amp; DOCUMENT UPLOAD ENGINE</span>
+        <span class="mod-spec-badge">Controller: complaintController.js | Storage: multerConfig.js</span>
+      </div>
+      <table class="spec-table">
+        <tr>
+          <th style="width: 18%;">Exposed Endpoints</th>
+          <th style="width: 24%;">Internal Business Logic &amp; Algorithms</th>
+          <th style="width: 20%;">Input Parameters</th>
+          <th style="width: 18%;">Output Response</th>
+          <th style="width: 20%;">Error Handling &amp; Security</th>
+        </tr>
+        <tr>
+          <td><span class="code-tag">POST /api/complaints</span><br><span class="code-tag">GET /api/complaints/my</span><br><span class="code-tag">GET /api/complaints/:id</span></td>
+          <td>Unique alphanumeric tracking reference generator (<span class="code-tag">CMP-YYYYMMDD-XXXX</span>), Multer disk storage pipeline, MIME type whitelist validation, dispute state transition engine.</td>
+          <td>Multipart/form-data: <span class="code-tag">{ title, legalCategory, description, state, city, urgency, documents[] }</span></td>
+          <td><span class="code-tag">{ success: true, complaintId, referenceId, status: "Submitted" }</span></td>
+          <td>File extension whitelist check (.pdf, .jpg, .png only), maximum file size enforcement (10MB limit), unauthenticated access barrier.</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- M9.0 -->
+    <div class="mod-spec-card">
+      <div class="mod-spec-title">
+        <span>MODULE M9.0: CASE EVALUATION &amp; LAWYER SELECTION CONTROLLER</span>
+        <span class="mod-spec-badge">Controller: lawyerCaseController.js | Events: notificationService.js</span>
+      </div>
+      <table class="spec-table">
+        <tr>
+          <th style="width: 18%;">Exposed Endpoints</th>
+          <th style="width: 24%;">Internal Business Logic &amp; Algorithms</th>
+          <th style="width: 20%;">Input Parameters</th>
+          <th style="width: 18%;">Output Response</th>
+          <th style="width: 20%;">Error Handling &amp; Security</th>
+        </tr>
+        <tr>
+          <td><span class="code-tag">GET /api/lawyer/incoming</span><br><span class="code-tag">POST /api/lawyer/respond</span><br><span class="code-tag">POST /api/complaints/:id/select</span></td>
+          <td>Specialization-based complaint matching, compound uniqueness enforcement (lawyer cannot respond twice to same complaint), atomic single-lawyer exclusive lock, notification dispatch.</td>
+          <td><span class="code-tag">{ complaintId, responseStatus: "Accepted"|"Rejected", remarks, lawyerId }</span></td>
+          <td><span class="code-tag">{ success: true, caseResponseId, selectionLockId, status }</span></td>
+          <td>Unverified lawyer response block (403), double-response conflict (409), unauthorized complaint selection attempt (403).</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- M10.0 -->
+    <div class="mod-spec-card">
+      <div class="mod-spec-title">
+        <span>MODULE M10.0: SLOT ALLOCATION &amp; APPOINTMENT SCHEDULING ENGINE</span>
+        <span class="mod-spec-badge">Controller: appointmentController.js | Engine: slotScheduler.js</span>
+      </div>
+      <table class="spec-table">
+        <tr>
+          <th style="width: 18%;">Exposed Endpoints</th>
+          <th style="width: 24%;">Internal Business Logic &amp; Algorithms</th>
+          <th style="width: 20%;">Input Parameters</th>
+          <th style="width: 18%;">Output Response</th>
+          <th style="width: 20%;">Error Handling &amp; Security</th>
+        </tr>
+        <tr>
+          <td><span class="code-tag">POST /api/availability/slots</span><br><span class="code-tag">GET /api/availability/:lawyerId</span><br><span class="code-tag">POST /api/appointments/book</span></td>
+          <td>Time-range overlap validation, atomic double-booking lock (<span class="code-tag">isBooked: true</span>), immutable consultation fee snapshotting, booking reference generator (<span class="code-tag">APT-YYYYMMDD-XXXX</span>).</td>
+          <td><span class="code-tag">{ date, startTime, endTime, slotId, complaintId, lawyerId, modality }</span></td>
+          <td><span class="code-tag">{ success: true, appointment: { referenceId, slotTime, fee, status } }</span></td>
+          <td>Slot concurrency race condition prevention (atomic <span class="code-tag">findOneAndUpdate</span>), attempting to book already booked slot (400), past date validation.</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- M11.0 & M12.0 -->
+    <div class="mod-spec-card">
+      <div class="mod-spec-title">
+        <span>MODULE M11.0 &amp; M12.0: AI LEGAL ENGINE &amp; WEBSOCKET NOTIFICATION DISPATCHER</span>
+        <span class="mod-spec-badge">Engine: aiService.js (@google/genai) | Dispatcher: socketServer.js (Socket.IO)</span>
+      </div>
+      <table class="spec-table">
+        <tr>
+          <th style="width: 18%;">Exposed Endpoints</th>
+          <th style="width: 24%;">Internal Business Logic &amp; Algorithms</th>
+          <th style="width: 20%;">Input Parameters</th>
+          <th style="width: 18%;">Output Response</th>
+          <th style="width: 20%;">Error Handling &amp; Security</th>
+        </tr>
+        <tr>
+          <td><span class="code-tag">POST /api/ai/chat</span><br><span class="code-tag">POST /api/ai/compare-lawyers</span><br><span class="code-tag">Socket: 'notification:new'</span></td>
+          <td>System prompt engineering for Indian legal jurisprudence, multi-attribute lawyer scoring algorithm (experience, fee, verified status), deterministic demo fallback engine, private room socket routing.</td>
+          <td><span class="code-tag">{ prompt, category, complaintId, candidateLawyerIds[] }</span></td>
+          <td><span class="code-tag">{ reply, recommendations: [...], isDemoMode: boolean }</span></td>
+          <td>Missing <span class="code-tag">GEMINI_API_KEY</span> fallback to deterministic simulation without crash, rate limit backoff, sanitized socket room authentication.</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ==================================================== -->
+  <!-- PAGE 4: DATA PERSISTENCE & MODULAR QUALITY METRICS   -->
+  <!-- ==================================================== -->
+  <div class="spec-page page-break">
+    <div class="spec-header">
+      <h1>JURISLINK &bull; SYSTEM MODULE SPECIFICATION (TIER 3: DATA PERSISTENCE &amp; QUALITY METRICS)</h1>
+      <p>ACADEMIC MODULE DECOMPOSITION &bull; DATABASE PERSISTENCE SCHEMAS &amp; ARCHITECTURAL COUPLING/COHESION ANALYSIS</p>
+    </div>
+
+    <div class="section-title">
+      <span>Tier 3: Persistence Subsystems (Modules M13.0 to M18.0) &amp; Cohesion-Coupling Matrix</span>
+      <span>Technology: MongoDB 6+, Mongoose ODM, Local File System, Google Gemini API Endpoint</span>
+    </div>
+
+    <!-- M13-M18 Summary Table -->
+    <table class="metric-table">
+      <thead>
+        <tr>
+          <th style="width: 12%;">Module ID</th>
+          <th style="width: 22%;">Target Storage Repository</th>
+          <th style="width: 28%;">Primary Schemas &amp; Field Constraints</th>
+          <th style="width: 22%;">Referential Integrity &amp; Indexes</th>
+          <th style="width: 16%;">Storage Engine</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>M13.0</strong></td>
+          <td>User &amp; Lawyer Profiles</td>
+          <td><span class="code-tag">User.js</span> (email, passwordHash, role)<br><span class="code-tag">LawyerProfile.js</span> (barRegNum, exp, fee)</td>
+          <td>Unique index on <span class="code-tag">email</span> and <span class="code-tag">barRegNumber</span>; 1:1 user-to-profile foreign key.</td>
+          <td>MongoDB BSON Engine</td>
+        </tr>
+        <tr>
+          <td><strong>M14.0</strong></td>
+          <td>Complaints &amp; Documents</td>
+          <td><span class="code-tag">Complaint.js</span> (refId, title, category, docs[])</td>
+          <td>Unique index on <span class="code-tag">referenceId</span>; Compound text index on title &amp; description.</td>
+          <td>MongoDB + Multer Disk</td>
+        </tr>
+        <tr>
+          <td><strong>M15.0</strong></td>
+          <td>Case Evaluations &amp; Locks</td>
+          <td><span class="code-tag">CaseResponse.js</span> (status, remarks)<br><span class="code-tag">LawyerSelection.js</span> (selectedAt, lock)</td>
+          <td>Compound unique index on <span class="code-tag">{ complaintId, lawyerId }</span>; 1:1 case selection lock constraint.</td>
+          <td>MongoDB BSON Engine</td>
+        </tr>
+        <tr>
+          <td><strong>M16.0</strong></td>
+          <td>Slots &amp; Appointments</td>
+          <td><span class="code-tag">AvailabilitySlot.js</span> (date, time, isBooked)<br><span class="code-tag">Appointment.js</span> (refId, fee, status)</td>
+          <td>Unique index on <span class="code-tag">referenceId</span>; Foreign keys linking client, lawyer, and slot.</td>
+          <td>MongoDB BSON Engine</td>
+        </tr>
+        <tr>
+          <td><strong>M17.0</strong></td>
+          <td>Auditing &amp; Notifications</td>
+          <td><span class="code-tag">Notification.js</span> (title, readStatus)<br><span class="code-tag">AuditLog.js</span> (action, ip, userAgent)</td>
+          <td>Index on <span class="code-tag">recipient</span> and <span class="code-tag">createdAt</span>; Append-only audit trail collection.</td>
+          <td>MongoDB BSON Engine</td>
+        </tr>
+        <tr>
+          <td><strong>M18.0</strong></td>
+          <td>External AI Cloud Service</td>
+          <td>Google Gemini API Endpoint (<span class="code-tag">gemini-2.5-flash</span>) via <span class="code-tag">@google/genai</span></td>
+          <td>Zero client-side credential exposure; server-side API key proxy with fallback to demo mode.</td>
+          <td>External Cloud HTTPS</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Cohesion and Coupling Analysis -->
+    <div class="section-title">
+      <span>Architectural Modularity Quality Analysis (MCA Major Project Standard)</span>
+      <span>Target Criteria: High Cohesion (&gt;85%) &bull; Loose Coupling (&lt;20%)</span>
+    </div>
+
+    <table class="metric-table">
+      <thead>
+        <tr>
+          <th style="width: 14%;">Subsystem / Module</th>
+          <th style="width: 16%;">Cohesion Classification</th>
+          <th style="width: 25%;">Cohesion Architectural Justification</th>
+          <th style="width: 16%;">Coupling Classification</th>
+          <th style="width: 29%;">Coupling Architectural Justification</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>M2.0 / M7.0</strong><br>Auth Subsystem</td>
+          <td><strong>Functional Cohesion</strong> (Highest Quality)</td>
+          <td>Every sub-element in this module executes towards a single, unified purpose: cryptographic user identity verification and credential authorization.</td>
+          <td><strong>Loose (Data Coupling)</strong></td>
+          <td>Communicates with all other modules exclusively through standardized JSON payloads containing user IDs and unforgeable signed JWT bearer tokens.</td>
+        </tr>
+        <tr>
+          <td><strong>M3.0 / M8.0</strong><br>Complaint Subsystem</td>
+          <td><strong>Sequential Cohesion</strong> (High Quality)</td>
+          <td>The output of the file validator serves as the direct input to Multer disk persister, which subsequently feeds into the complaint document creator.</td>
+          <td><strong>Loose (Data Coupling)</strong></td>
+          <td>Exposes clean RESTful endpoints (<span class="code-tag">POST /api/complaints</span>) consuming JSON and multipart data without leaking internal repository state.</td>
+        </tr>
+        <tr>
+          <td><strong>M4.0 / M9.0</strong><br>Case Evaluation Subsystem</td>
+          <td><strong>Functional Cohesion</strong> (Highest Quality)</td>
+          <td>All procedures are strictly focused on advocate bid evaluation, eligibility checking, conflict mitigation, and selection lock finalization.</td>
+          <td><strong>Loose (Event / Message Coupling)</strong></td>
+          <td>Interacts with notification and appointment modules through decoupled event emitters and state flags without direct structural dependencies.</td>
+        </tr>
+        <tr>
+          <td><strong>M10.0 / M16.0</strong><br>Scheduling Subsystem</td>
+          <td><strong>Sequential &amp; Functional Cohesion</strong></td>
+          <td>Slot allocation leads directly into atomic reservation locking, fee snapshotting, and appointment token dispatch in a predictable lifecycle.</td>
+          <td><strong>Loose (Data Coupling)</strong></td>
+          <td>Encapsulates calendar concurrency logic; external caller components merely receive immutable confirmation tokens (<span class="code-tag">APT-XXXX</span>).</td>
+        </tr>
+        <tr>
+          <td><strong>M11.0 / M18.0</strong><br>AI Legal Subsystem</td>
+          <td><strong>Functional Cohesion</strong> (Highest Quality)</td>
+          <td>Isolated solely to legal domain categorization, prompt assembly, and scoring analysis. Contains internal deterministic simulator fallback.</td>
+          <td><strong>Loose (Service-Oriented Coupling)</strong></td>
+          <td>Entire AI integration resides strictly behind a backend API facade; zero external cloud client SDK dependencies in the frontend presentation tier.</td>
+        </tr>
+        <tr>
+          <td><strong>M6.0 / M12.0</strong><br>Real-Time Subsystem</td>
+          <td><strong>Communicational Cohesion</strong> (High Quality)</td>
+          <td>All notification handlers operate on the same data resource (system events and alert payloads) distributed across targeted user rooms.</td>
+          <td><strong>Loose (Publish/Subscribe Coupling)</strong></td>
+          <td>WebSocket architecture decouples message publishers from subscribers, preventing blocking operations across the HTTP request lifecycle.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</body>
+</html>

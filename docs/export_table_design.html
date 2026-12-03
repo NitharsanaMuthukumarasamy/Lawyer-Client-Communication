@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Database Table Design & Data Dictionary | JurisLink MCA Project</title>
+  <style>
+    @page {
+      size: landscape A3;
+      margin: 12mm;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #ffffff;
+      color: #000000;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+    .page-break {
+      page-break-after: always;
+      break-after: page;
+      margin-bottom: 30px;
+    }
+    .diagram-container {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    svg {
+      width: 100%;
+      height: auto;
+      max-height: 94vh;
+      display: block;
+    }
+
+    /* Academic Data Dictionary Table Styles */
+    .dict-page {
+      padding: 10px 20px;
+    }
+    .dict-header {
+      border-bottom: 2px solid #000000;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+    }
+    .dict-header h1 {
+      font-size: 18px;
+      font-weight: 900;
+      margin: 0 0 4px 0;
+      letter-spacing: 0.5px;
+    }
+    .dict-header p {
+      font-size: 11px;
+      font-weight: 600;
+      margin: 0;
+    }
+    .table-spec {
+      margin-bottom: 22px;
+      border: 1.5px solid #000000;
+      background: #ffffff;
+    }
+    .table-spec-title {
+      background: #f1f5f9;
+      border-bottom: 1.5px solid #000000;
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+    }
+    table.data-dict {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10px;
+    }
+    table.data-dict th {
+      background: #f8fafc;
+      border-bottom: 1.5px solid #000000;
+      border-right: 1px solid #cbd5e1;
+      padding: 5px 8px;
+      text-align: left;
+      font-weight: 800;
+    }
+    table.data-dict td {
+      border-bottom: 1px solid #e2e8f0;
+      border-right: 1px solid #e2e8f0;
+      padding: 4.5px 8px;
+      color: #000000;
+    }
+    table.data-dict tr:last-child td {
+      border-bottom: none;
+    }
+    table.data-dict td:last-child, table.data-dict th:last-child {
+      border-right: none;
+    }
+    .tag-pk {
+      font-weight: 800;
+      text-decoration: underline;
+    }
+    .tag-fk {
+      font-weight: 700;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================================================== -->
+  <!-- PAGE 1: VISUAL RELATIONAL SCHEMA DIAGRAM             -->
+  <!-- ==================================================== -->
+  <div class="diagram-container page-break">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1650 1280" width="1650" height="1280" style="background-color: #ffffff;">
+      <defs>
+        <style>
+          .schema-card { fill: #ffffff; stroke: #000000; stroke-width: 2px; }
+          .card-header { fill: #f8fafc; stroke: #000000; stroke-width: 1.5px; }
+          .rel-line { stroke: #000000; stroke-width: 1.6px; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+          .table-title { fill: #000000; font-size: 12px; font-weight: 800; letter-spacing: 0.5px; text-anchor: middle; dominant-baseline: central; }
+          .col-pk { fill: #000000; font-size: 10px; font-weight: 800; dominant-baseline: central; }
+          .col-fk { fill: #000000; font-size: 10px; font-weight: 700; dominant-baseline: central; }
+          .col-text { fill: #000000; font-size: 10px; font-weight: 500; dominant-baseline: central; }
+          .type-text { fill: #334155; font-size: 9px; font-weight: 600; text-anchor: end; dominant-baseline: central; }
+        </style>
+        <marker id="crow-one" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 0 9 M 4 1 L 4 9" stroke="#000000" stroke-width="1.5" fill="none" />
+        </marker>
+        <marker id="crow-many" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 6 L 0 11 M 10 1 L 10 11" stroke="#000000" stroke-width="1.5" fill="none" />
+        </marker>
+      </defs>
+
+      <text x="825" y="36" text-anchor="middle" fill="#000000" font-size="20" font-weight="900" letter-spacing="0.5">JURISLINK: AI-BASED LAWYER–CLIENT CONSULTATION SYSTEM</text>
+      <text x="825" y="58" text-anchor="middle" fill="#000000" font-size="12" font-weight="700" letter-spacing="1.2">DATABASE TABLE DESIGN &bull; RELATIONAL SCHEMA &amp; DATA DICTIONARY</text>
+      <line x1="50" y1="72" x2="1600" y2="72" stroke="#000000" stroke-width="2" />
+
+      <!-- Connectors -->
+      <path d="M 340 180 L 450 180" class="rel-line" marker-start="url(#crow-one)" marker-end="url(#crow-one)" />
+      <path d="M 340 220 L 410 220 L 410 80 L 850 80 L 850 140 L 880 140" class="rel-line" marker-start="url(#crow-one)" marker-end="url(#crow-many)" />
+      <path d="M 610 390 L 610 470" class="rel-line" marker-start="url(#crow-one)" marker-end="url(#crow-many)" />
+      <path d="M 1200 160 L 1310 160" class="rel-line" marker-start="url(#crow-one)" marker-end="url(#crow-many)" />
+      <path d="M 770 240 L 850 240 L 850 430 L 1280 430 L 1280 200 L 1310 200" class="rel-line" marker-start="url(#crow-one)" marker-end="url(#crow-many)" />
+      <path d="M 1040 400 L 1040 480" class="rel-line" marker-start="url(#crow-one)" marker-end="url(#crow-one)" />
+      <path d="M 760 550 L 880 550" class="rel-line" marker-start="url(#crow-one)" marker-end="url(#crow-one)" />
+      <path d="M 200 360 L 200 470" class="rel-line" marker-start="url(#crow-one)" marker-end="url(#crow-many)" />
+      <path d="M 1200 280 L 1260 280 L 1260 480 L 1310 480" class="rel-line" marker-start="url(#crow-one)" marker-end="url(#crow-one)" />
+      <path d="M 170 360 L 170 940 L 380 940" class="rel-line" marker-start="url(#crow-one)" marker-end="url(#crow-many)" />
+      <path d="M 150 360 L 150 1120 L 940 1120" class="rel-line" marker-start="url(#crow-one)" marker-end="url(#crow-many)" />
+
+      <!-- USERS -->
+      <g id="table-users">
+        <rect x="60" y="90" width="280" height="270" class="schema-card" />
+        <rect x="60" y="90" width="280" height="28" class="card-header" />
+        <text x="200" y="104" class="table-title">USERS (Authentication / RBAC)</text>
+        <line x1="60" y1="140" x2="340" y2="140" stroke="#000000" stroke-width="1" />
+        <text x="75" y="126" class="col-pk">PK  _id</text>
+        <text x="325" y="126" class="type-text">ObjectId [NOT NULL]</text>
+        <text x="75" y="156" class="col-text">name</text>
+        <text x="325" y="156" class="type-text">String(100) [REQ]</text>
+        <text x="75" y="180" class="col-text">email</text>
+        <text x="325" y="180" class="type-text">String [UNIQUE, REQ]</text>
+        <text x="75" y="204" class="col-text">phone</text>
+        <text x="325" y="204" class="type-text">String [NOT NULL]</text>
+        <text x="75" y="228" class="col-text">password (Hash)</text>
+        <text x="325" y="228" class="type-text">String (bcrypt) [REQ]</text>
+        <text x="75" y="252" class="col-text">role</text>
+        <text x="325" y="252" class="type-text">Enum (client/lawyer/admin)</text>
+        <text x="75" y="276" class="col-text">status</text>
+        <text x="325" y="276" class="type-text">Enum (active/suspended)</text>
+        <text x="75" y="300" class="col-text">suspensionReason</text>
+        <text x="325" y="300" class="type-text">String [OPT]</text>
+        <text x="75" y="324" class="col-text">createdAt / updatedAt</text>
+        <text x="325" y="324" class="type-text">DateTime [AUTO]</text>
+      </g>
+
+      <!-- LAWYER_PROFILES -->
+      <g id="table-lawyerprofiles">
+        <rect x="450" y="90" width="320" height="300" class="schema-card" />
+        <rect x="450" y="90" width="320" height="28" class="card-header" />
+        <text x="610" y="104" class="table-title">LAWYER_PROFILES (Professional Details)</text>
+        <line x1="450" y1="140" x2="770" y2="140" stroke="#000000" stroke-width="1" />
+        <text x="465" y="126" class="col-pk">PK  _id</text>
+        <text x="755" y="126" class="type-text">ObjectId [NOT NULL]</text>
+        <text x="465" y="156" class="col-fk">FK  user</text>
+        <text x="755" y="156" class="type-text">ObjectId &rarr; Users [UNIQUE]</text>
+        <text x="465" y="180" class="col-text">barRegistrationNumber</text>
+        <text x="755" y="180" class="type-text">String [UNIQUE, REQ]</text>
+        <text x="465" y="204" class="col-text">specialization</text>
+        <text x="755" y="204" class="type-text">Enum (9 Legal Categories)</text>
+        <text x="465" y="228" class="col-text">qualifications</text>
+        <text x="755" y="228" class="type-text">String [NOT NULL]</text>
+        <text x="465" y="252" class="col-text">yearsOfExperience</text>
+        <text x="755" y="252" class="type-text">Number [MIN: 0]</text>
+        <text x="465" y="276" class="col-text">consultationFee</text>
+        <text x="755" y="276" class="type-text">Number [INR, NOT NULL]</text>
+        <text x="465" y="300" class="col-text">location (city, state)</text>
+        <text x="755" y="300" class="type-text">Object [Strings, REQ]</text>
+        <text x="465" y="324" class="col-text">isApproved (Admin Badge)</text>
+        <text x="755" y="324" class="type-text">Boolean [DEFAULT: false]</text>
+        <text x="465" y="348" class="col-text">bio / profilePicture</text>
+        <text x="755" y="348" class="type-text">String [OPT]</text>
+      </g>
+
+      <!-- COMPLAINTS -->
+      <g id="table-complaints">
+        <rect x="880" y="90" width="320" height="310" class="schema-card" />
+        <rect x="880" y="90" width="320" height="28" class="card-header" />
+        <text x="1040" y="104" class="table-title">COMPLAINTS (Legal Case Records)</text>
+        <line x1="880" y1="140" x2="1200" y2="140" stroke="#000000" stroke-width="1" />
+        <text x="895" y="126" class="col-pk">PK  _id</text>
+        <text x="1185" y="126" class="type-text">ObjectId [NOT NULL]</text>
+        <text x="895" y="156" class="col-text">referenceId</text>
+        <text x="1185" y="156" class="type-text">String (CMP-XXXX) [UNIQUE]</text>
+        <text x="895" y="180" class="col-fk">FK  client</text>
+        <text x="1185" y="180" class="type-text">ObjectId &rarr; Users [NOT NULL]</text>
+        <text x="895" y="204" class="col-text">title / description</text>
+        <text x="1185" y="204" class="type-text">String(200) / Text [REQ]</text>
+        <text x="895" y="228" class="col-text">legalCategory</text>
+        <text x="1185" y="228" class="type-text">Enum (9 Legal Categories)</text>
+        <text x="895" y="252" class="col-text">urgency</text>
+        <text x="1185" y="252" class="type-text">Enum (low/med/high/crit)</text>
+        <text x="895" y="276" class="col-text">city / state</text>
+        <text x="1185" y="276" class="type-text">String / String [REQ]</text>
+        <text x="895" y="300" class="col-text">status</text>
+        <text x="1185" y="300" class="type-text">Enum (pending/accepted/etc)</text>
+        <text x="895" y="324" class="col-text">supportingDocuments[]</text>
+        <text x="1185" y="324" class="type-text">Array&lt;FileObj&gt; [Multer]</text>
+        <text x="895" y="348" class="col-fk">FK  selectedLawyer</text>
+        <text x="1185" y="348" class="type-text">ObjectId &rarr; LawyerProfile</text>
+      </g>
+
+      <!-- CASE_RESPONSES -->
+      <g id="table-caseresponses">
+        <rect x="1310" y="90" width="280" height="220" class="schema-card" />
+        <rect x="1310" y="90" width="280" height="28" class="card-header" />
+        <text x="1450" y="104" class="table-title">CASE_RESPONSES (Evaluations)</text>
+        <line x1="1310" y1="140" x2="1590" y2="140" stroke="#000000" stroke-width="1" />
+        <text x="1325" y="126" class="col-pk">PK  _id</text>
+        <text x="1575" y="126" class="type-text">ObjectId [NOT NULL]</text>
+        <text x="1325" y="156" class="col-fk">FK  complaint</text>
+        <text x="1575" y="156" class="type-text">ObjectId &rarr; Complaints</text>
+        <text x="1325" y="180" class="col-fk">FK  lawyer</text>
+        <text x="1575" y="180" class="type-text">ObjectId &rarr; LawyerProfiles</text>
+        <text x="1325" y="204" class="col-text">status</text>
+        <text x="1575" y="204" class="type-text">Enum (accepted/rejected)</text>
+        <text x="1325" y="228" class="col-text">message (Strategy Note)</text>
+        <text x="1575" y="228" class="type-text">String [OPTIONAL]</text>
+        <text x="1325" y="252" class="col-text">createdAt</text>
+        <text x="1575" y="252" class="type-text">DateTime [AUTO]</text>
+      </g>
+
+      <!-- AVAILABILITY_SLOTS -->
+      <g id="table-slots">
+        <rect x="450" y="470" width="310" height="230" class="schema-card" />
+        <rect x="450" y="470" width="310" height="28" class="card-header" />
+        <text x="605" y="484" class="table-title">AVAILABILITY_SLOTS (Calendar)</text>
+        <line x1="450" y1="520" x2="760" y2="520" stroke="#000000" stroke-width="1" />
+        <text x="465" y="506" class="col-pk">PK  _id</text>
+        <text x="745" y="506" class="type-text">ObjectId [NOT NULL]</text>
+        <text x="465" y="536" class="col-fk">FK  lawyer</text>
+        <text x="745" y="536" class="type-text">ObjectId &rarr; LawyerProfiles</text>
+        <text x="465" y="560" class="col-text">date</text>
+        <text x="745" y="560" class="type-text">String (YYYY-MM-DD)</text>
+        <text x="465" y="584" class="col-text">startTime / endTime</text>
+        <text x="745" y="584" class="type-text">String (HH:mm) / String</text>
+        <text x="465" y="608" class="col-text">isBooked</text>
+        <text x="745" y="608" class="type-text">Boolean [DEFAULT: false]</text>
+        <text x="465" y="632" class="col-fk">FK  bookedBy (Client)</text>
+        <text x="745" y="632" class="type-text">ObjectId &rarr; Users [NULLABLE]</text>
+        <text x="465" y="656" class="col-text">createdAt / updatedAt</text>
+        <text x="745" y="656" class="type-text">DateTime [AUTO]</text>
+      </g>
+
+      <!-- APPOINTMENTS -->
+      <g id="table-appointments">
+        <rect x="880" y="480" width="330" height="300" class="schema-card" />
+        <rect x="880" y="480" width="330" height="28" class="card-header" />
+        <text x="1045" y="494" class="table-title">APPOINTMENTS (Consultations)</text>
+        <line x1="880" y1="530" x2="1210" y2="530" stroke="#000000" stroke-width="1" />
+        <text x="895" y="516" class="col-pk">PK  _id</text>
+        <text x="1195" y="516" class="type-text">ObjectId [NOT NULL]</text>
+        <text x="895" y="546" class="col-text">referenceId</text>
+        <text x="1195" y="546" class="type-text">String (APT-XXXX) [UNIQUE]</text>
+        <text x="895" y="570" class="col-fk">FK  client</text>
+        <text x="1195" y="570" class="type-text">ObjectId &rarr; Users [NOT NULL]</text>
+        <text x="895" y="594" class="col-fk">FK  lawyer</text>
+        <text x="1195" y="594" class="type-text">ObjectId &rarr; LawyerProfiles</text>
+        <text x="895" y="618" class="col-fk">FK  complaint</text>
+        <text x="1195" y="618" class="type-text">ObjectId &rarr; Complaints</text>
+        <text x="895" y="642" class="col-fk">FK  slot</text>
+        <text x="1195" y="642" class="type-text">ObjectId &rarr; AvailabilitySlots</text>
+        <text x="895" y="666" class="col-text">appointmentDate / time</text>
+        <text x="1195" y="666" class="type-text">Date / Time strings</text>
+        <text x="895" y="690" class="col-text">consultationFee</text>
+        <text x="1195" y="690" class="type-text">Number [INR, REQ]</text>
+        <text x="895" y="714" class="col-text">status</text>
+        <text x="1195" y="714" class="type-text">Enum (confirmed/completed/etc)</text>
+        <text x="895" y="738" class="col-text">meetingType</text>
+        <text x="1195" y="738" class="type-text">Enum (video/in_person/phone)</text>
+      </g>
+
+      <!-- LAWYER_SELECTIONS -->
+      <g id="table-selections">
+        <rect x="1310" y="420" width="280" height="210" class="schema-card" />
+        <rect x="1310" y="420" width="280" height="28" class="card-header" />
+        <text x="1450" y="434" class="table-title">LAWYER_SELECTIONS (Choice)</text>
+        <line x1="1310" y1="470" x2="1590" y2="470" stroke="#000000" stroke-width="1" />
+        <text x="1325" y="456" class="col-pk">PK  _id</text>
+        <text x="1575" y="456" class="type-text">ObjectId [NOT NULL]</text>
+        <text x="1325" y="486" class="col-fk">FK  complaint</text>
+        <text x="1575" y="486" class="type-text">ObjectId &rarr; Complaints [1:1]</text>
+        <text x="1325" y="510" class="col-fk">FK  client</text>
+        <text x="1575" y="510" class="type-text">ObjectId &rarr; Users</text>
+        <text x="1325" y="534" class="col-fk">FK  lawyer</text>
+        <text x="1575" y="534" class="type-text">ObjectId &rarr; LawyerProfiles</text>
+        <text x="1325" y="558" class="col-text">selectedAt</text>
+        <text x="1575" y="558" class="type-text">DateTime [DEFAULT: NOW]</text>
+      </g>
+
+      <!-- CHAT_SESSIONS -->
+      <g id="table-chat">
+        <rect x="60" y="470" width="280" height="230" class="schema-card" />
+        <rect x="60" y="470" width="280" height="28" class="card-header" />
+        <text x="200" y="484" class="table-title">CHAT_SESSIONS (AI Assistant)</text>
+        <line x1="60" y1="520" x2="340" y2="520" stroke="#000000" stroke-width="1" />
+        <text x="75" y="506" class="col-pk">PK  _id</text>
+        <text x="325" y="506" class="type-text">ObjectId [NOT NULL]</text>
+        <text x="75" y="536" class="col-fk">FK  client</text>
+        <text x="325" y="536" class="type-text">ObjectId &rarr; Users [REQ]</text>
+        <text x="75" y="560" class="col-fk">FK  complaint</text>
+        <text x="325" y="560" class="type-text">ObjectId &rarr; Complaints [OPT]</text>
+        <text x="75" y="584" class="col-text">suggestedCategory</text>
+        <text x="325" y="584" class="type-text">String (AI Classified)</text>
+        <text x="75" y="608" class="col-text">messages[] (Role, Text)</text>
+        <text x="325" y="608" class="type-text">Array&lt;MessageObj&gt;</text>
+        <text x="75" y="632" class="col-text">comparedLawyers[]</text>
+        <text x="325" y="632" class="type-text">Array&lt;LawyerProfileId&gt;</text>
+      </g>
+
+      <!-- NOTIFICATIONS -->
+      <g id="table-notifications">
+        <rect x="380" y="860" width="340" height="230" class="schema-card" />
+        <rect x="380" y="860" width="340" height="28" class="card-header" />
+        <text x="550" y="874" class="table-title">NOTIFICATIONS (Real-Time Socket Alerts)</text>
+        <line x1="380" y1="910" x2="720" y2="910" stroke="#000000" stroke-width="1" />
+        <text x="395" y="896" class="col-pk">PK  _id</text>
+        <text x="705" y="896" class="type-text">ObjectId [NOT NULL]</text>
+        <text x="395" y="926" class="col-fk">FK  recipient</text>
+        <text x="705" y="926" class="type-text">ObjectId &rarr; Users [INDEX]</text>
+        <text x="395" y="950" class="col-text">title / message</text>
+        <text x="705" y="950" class="type-text">String / String [REQ]</text>
+        <text x="395" y="974" class="col-text">type</text>
+        <text x="705" y="974" class="type-text">Enum (complaint/booking/etc)</text>
+        <text x="395" y="998" class="col-text">read</text>
+        <text x="705" y="998" class="type-text">Boolean [DEFAULT: false]</text>
+        <text x="395" y="1022" class="col-text">relatedEntity (ID, model)</text>
+        <text x="705" y="1022" class="type-text">Object [Morph Ref]</text>
+      </g>
+
+      <!-- AUDIT_LOGS -->
+      <g id="table-auditlogs">
+        <rect x="940" y="860" width="340" height="230" class="schema-card" />
+        <rect x="940" y="860" width="340" height="28" class="card-header" />
+        <text x="1110" y="874" class="table-title">AUDIT_LOGS (System Platform Tracking)</text>
+        <line x1="940" y1="910" x2="1280" y2="910" stroke="#000000" stroke-width="1" />
+        <text x="955" y="896" class="col-pk">PK  _id</text>
+        <text x="1265" y="896" class="type-text">ObjectId [NOT NULL]</text>
+        <text x="955" y="926" class="col-fk">FK  user</text>
+        <text x="1265" y="926" class="type-text">ObjectId &rarr; Users [NULLABLE]</text>
+        <text x="955" y="950" class="col-text">action</text>
+        <text x="1265" y="950" class="type-text">String [INDEX, REQ]</text>
+        <text x="955" y="974" class="col-text">details</text>
+        <text x="1265" y="974" class="type-text">Mixed (JSON Object)</text>
+        <text x="955" y="998" class="col-text">ipAddress / userAgent</text>
+        <text x="1265" y="998" class="type-text">String / String</text>
+        <text x="955" y="1022" class="col-text">timestamp</text>
+        <text x="1265" y="1022" class="type-text">DateTime [INDEX, NOW]</text>
+      </g>
+
+      <text x="825" y="1245" text-anchor="middle" fill="#000000" font-size="11" font-weight="700">MCA MAJOR PROJECT &bull; JURISLINK DATABASE ARCHITECTURE &bull; RELATIONAL SCHEMA SPECIFICATION</text>
+    </svg>
+  </div>
+
+  <!-- ==================================================== -->
+  <!-- PAGE 2: DATA DICTIONARY TABLES (TABLE SPECIFICATIONS)-->
+  <!-- ==================================================== -->
+  <div class="dict-page">
+    <div class="dict-header">
+      <h1>JURISLINK DATABASE DATA DICTIONARY (DETAILED TABLE DESIGN)</h1>
+      <p>MCA Academic Major Project &bull; MongoDB Database Schema Specifications &bull; Mongoose ODM Models</p>
+    </div>
+
+    <!-- Table 1: USERS -->
+    <div class="table-spec">
+      <div class="table-spec-title">
+        <span>TABLE 1: USERS (Collection: users)</span>
+        <span>Primary Key: _id (ObjectId)</span>
+      </div>
+      <table class="data-dict">
+        <thead>
+          <tr>
+            <th style="width: 20%;">Field Name</th>
+            <th style="width: 15%;">Data Type</th>
+            <th style="width: 15%;">Key / Index</th>
+            <th style="width: 20%;">Constraints &amp; Defaults</th>
+            <th style="width: 30%;">Description &amp; Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="tag-pk">_id</td>
+            <td>ObjectId</td>
+            <td>Primary Key</td>
+            <td>NOT NULL, Auto-generated</td>
+            <td>Unique 12-byte BSON identifier for the user account.</td>
+          </tr>
+          <tr>
+            <td>name</td>
+            <td>String</td>
+            <td>None</td>
+            <td>NOT NULL, Max length: 100, Trim</td>
+            <td>Full legal name of the registered user.</td>
+          </tr>
+          <tr>
+            <td>email</td>
+            <td>String</td>
+            <td>Unique Index</td>
+            <td>NOT NULL, Unique, Lowercase, Regex validated</td>
+            <td>User email address used for login and notifications.</td>
+          </tr>
+          <tr>
+            <td>phone</td>
+            <td>String</td>
+            <td>None</td>
+            <td>NOT NULL, Trim</td>
+            <td>Contact phone number for SMS and booking verification.</td>
+          </tr>
+          <tr>
+            <td>password</td>
+            <td>String</td>
+            <td>None</td>
+            <td>NOT NULL, Min length: 6, select: false</td>
+            <td>Bcrypt hashed password (10 salt rounds). Never exposed in queries.</td>
+          </tr>
+          <tr>
+            <td>role</td>
+            <td>String</td>
+            <td>Index</td>
+            <td>Enum: ['client', 'lawyer', 'admin'], Default: 'client'</td>
+            <td>Role-Based Access Control (RBAC) role identifier.</td>
+          </tr>
+          <tr>
+            <td>status</td>
+            <td>String</td>
+            <td>None</td>
+            <td>Enum: ['active', 'suspended'], Default: 'active'</td>
+            <td>Account active or administrative suspension flag.</td>
+          </tr>
+          <tr>
+            <td>suspensionReason</td>
+            <td>String</td>
+            <td>None</td>
+            <td>Default: ''</td>
+            <td>Reason provided by administrator if user is suspended.</td>
+          </tr>
+          <tr>
+            <td>createdAt / updatedAt</td>
+            <td>Date</td>
+            <td>None</td>
+            <td>Default: Date.now (Mongoose timestamps: true)</td>
+            <td>Audit timestamp records for row creation and last update.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Table 2: LAWYER_PROFILES -->
+    <div class="table-spec">
+      <div class="table-spec-title">
+        <span>TABLE 2: LAWYER_PROFILES (Collection: lawyerprofiles)</span>
+        <span>Primary Key: _id (ObjectId) | Foreign Key: user &rarr; users._id</span>
+      </div>
+      <table class="data-dict">
+        <thead>
+          <tr>
+            <th style="width: 20%;">Field Name</th>
+            <th style="width: 15%;">Data Type</th>
+            <th style="width: 15%;">Key / Index</th>
+            <th style="width: 20%;">Constraints &amp; Defaults</th>
+            <th style="width: 30%;">Description &amp; Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="tag-pk">_id</td>
+            <td>ObjectId</td>
+            <td>Primary Key</td>
+            <td>NOT NULL, Auto-generated</td>
+            <td>Unique identifier for the lawyer professional profile.</td>
+          </tr>
+          <tr>
+            <td class="tag-fk">user</td>
+            <td>ObjectId</td>
+            <td>Foreign Key / Unique</td>
+            <td>NOT NULL, Ref: 'User', 1:1 Relationship</td>
+            <td>Reference to corresponding record in users collection.</td>
+          </tr>
+          <tr>
+            <td>barRegistrationNumber</td>
+            <td>String</td>
+            <td>Unique Index</td>
+            <td>NOT NULL, Unique, Trim</td>
+            <td>State Bar Council advocate license / registration number.</td>
+          </tr>
+          <tr>
+            <td>specialization</td>
+            <td>String</td>
+            <td>Index</td>
+            <td>Enum: ['Family Law', 'Criminal Law', 'Property Disputes', etc.]</td>
+            <td>Primary legal domain expertise used for complaint matching.</td>
+          </tr>
+          <tr>
+            <td>qualifications</td>
+            <td>String</td>
+            <td>None</td>
+            <td>NOT NULL, Trim</td>
+            <td>Academic degrees (e.g., B.A. LL.B., LL.M., Ph.D.).</td>
+          </tr>
+          <tr>
+            <td>yearsOfExperience</td>
+            <td>Number</td>
+            <td>None</td>
+            <td>NOT NULL, Min: 0</td>
+            <td>Total years of active courtroom or advisory practice.</td>
+          </tr>
+          <tr>
+            <td>location.city / state</td>
+            <td>String / String</td>
+            <td>Index (Compound)</td>
+            <td>NOT NULL, Trim</td>
+            <td>Geographical legal jurisdiction and chamber location.</td>
+          </tr>
+          <tr>
+            <td>consultationFee</td>
+            <td>Number</td>
+            <td>None</td>
+            <td>NOT NULL, Min: 0 (in INR)</td>
+            <td>Disclosed professional fee per consultation session.</td>
+          </tr>
+          <tr>
+            <td>isApproved</td>
+            <td>Boolean</td>
+            <td>Index</td>
+            <td>Default: false</td>
+            <td>Administrator approval status and verified badge eligibility.</td>
+          </tr>
+          <tr>
+            <td>bio / profilePicture</td>
+            <td>String / String</td>
+            <td>None</td>
+            <td>Default: empty</td>
+            <td>Advocate summary narrative and uploaded portrait photograph.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Table 3: COMPLAINTS -->
+    <div class="table-spec">
+      <div class="table-spec-title">
+        <span>TABLE 3: COMPLAINTS (Collection: complaints)</span>
+        <span>Primary Key: _id (ObjectId) | Foreign Key: client &rarr; users._id</span>
+      </div>
+      <table class="data-dict">
+        <thead>
+          <tr>
+            <th style="width: 20%;">Field Name</th>
+            <th style="width: 15%;">Data Type</th>
+            <th style="width: 15%;">Key / Index</th>
+            <th style="width: 20%;">Constraints &amp; Defaults</th>
+            <th style="width: 30%;">Description &amp; Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="tag-pk">_id</td>
+            <td>ObjectId</td>
+            <td>Primary Key</td>
+            <td>NOT NULL, Auto-generated</td>
+            <td>Unique internal database identifier for the complaint.</td>
+          </tr>
+          <tr>
+            <td>referenceId</td>
+            <td>String</td>
+            <td>Unique Index</td>
+            <td>NOT NULL, Unique, Form: 'CMP-&lt;HEX&gt;'</td>
+            <td>User-facing tracking number for case status inquiries.</td>
+          </tr>
+          <tr>
+            <td class="tag-fk">client</td>
+            <td>ObjectId</td>
+            <td>Foreign Key / Index</td>
+            <td>NOT NULL, Ref: 'User'</td>
+            <td>The client who lodged the legal dispute.</td>
+          </tr>
+          <tr>
+            <td>title / description</td>
+            <td>String / Text</td>
+            <td>Text Index</td>
+            <td>NOT NULL, Max title: 200</td>
+            <td>Case headline and full incident statement.</td>
+          </tr>
+          <tr>
+            <td>legalCategory</td>
+            <td>String</td>
+            <td>Index</td>
+            <td>Enum: ['Family Law', 'Property Disputes', 'Civil', etc.]</td>
+            <td>Legal specialization category assigned during filing.</td>
+          </tr>
+          <tr>
+            <td>city / state</td>
+            <td>String / String</td>
+            <td>Index</td>
+            <td>NOT NULL, Trim</td>
+            <td>Jurisdiction of the dispute occurrence.</td>
+          </tr>
+          <tr>
+            <td>urgency</td>
+            <td>String</td>
+            <td>None</td>
+            <td>Enum: ['low', 'medium', 'high', 'critical']</td>
+            <td>Priority level indicating timeliness requirement.</td>
+          </tr>
+          <tr>
+            <td>status</td>
+            <td>String</td>
+            <td>Index</td>
+            <td>Enum: ['submitted', 'lawyer_accepted', 'lawyer_selected', 'closed']</td>
+            <td>Current progression state of the dispute lifecycle.</td>
+          </tr>
+          <tr>
+            <td>supportingDocuments[]</td>
+            <td>Array&lt;Object&gt;</td>
+            <td>None</td>
+            <td>Contains: filename, path, mimetype, size</td>
+            <td>Uploaded PDF, PNG, JPEG evidence files managed via Multer.</td>
+          </tr>
+          <tr>
+            <td class="tag-fk">selectedLawyer</td>
+            <td>ObjectId</td>
+            <td>Foreign Key</td>
+            <td>Ref: 'LawyerProfile', NULLABLE</td>
+            <td>The single chosen lawyer once the client accepts an evaluation.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Table 4: CASE_RESPONSES -->
+    <div class="table-spec">
+      <div class="table-spec-title">
+        <span>TABLE 4: CASE_RESPONSES (Collection: caseresponses)</span>
+        <span>Primary Key: _id | Compound Unique Index: [complaint, lawyer]</span>
+      </div>
+      <table class="data-dict">
+        <thead>
+          <tr>
+            <th style="width: 20%;">Field Name</th>
+            <th style="width: 15%;">Data Type</th>
+            <th style="width: 15%;">Key / Index</th>
+            <th style="width: 20%;">Constraints &amp; Defaults</th>
+            <th style="width: 30%;">Description &amp; Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="tag-pk">_id</td>
+            <td>ObjectId</td>
+            <td>Primary Key</td>
+            <td>NOT NULL, Auto-generated</td>
+            <td>Unique record identifier for the lawyer's case review.</td>
+          </tr>
+          <tr>
+            <td class="tag-fk">complaint</td>
+            <td>ObjectId</td>
+            <td>Foreign Key / Compound</td>
+            <td>NOT NULL, Ref: 'Complaint'</td>
+            <td>The complaint evaluated by the advocate.</td>
+          </tr>
+          <tr>
+            <td class="tag-fk">lawyer</td>
+            <td>ObjectId</td>
+            <td>Foreign Key / Compound</td>
+            <td>NOT NULL, Ref: 'LawyerProfile'</td>
+            <td>The advocate submitting the acceptance or rejection.</td>
+          </tr>
+          <tr>
+            <td>status</td>
+            <td>String</td>
+            <td>Index</td>
+            <td>Enum: ['accepted', 'rejected']</td>
+            <td>Lawyer's determination on whether to take on the dispute.</td>
+          </tr>
+          <tr>
+            <td>message</td>
+            <td>String</td>
+            <td>None</td>
+            <td>Default: '', Trim</td>
+            <td>Preliminary legal strategy advice or consultation overview note.</td>
+          </tr>
+          <tr>
+            <td>createdAt</td>
+            <td>Date</td>
+            <td>None</td>
+            <td>Default: Date.now</td>
+            <td>Timestamp when evaluation decision was registered.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Table 5 & 6: SLOTS & APPOINTMENTS -->
+    <div class="table-spec">
+      <div class="table-spec-title">
+        <span>TABLE 5: AVAILABILITY_SLOTS (Collection: availabilityslots)</span>
+        <span>Primary Key: _id | Foreign Key: lawyer &rarr; lawyerprofiles._id</span>
+      </div>
+      <table class="data-dict">
+        <thead>
+          <tr>
+            <th style="width: 20%;">Field Name</th>
+            <th style="width: 15%;">Data Type</th>
+            <th style="width: 15%;">Key / Index</th>
+            <th style="width: 20%;">Constraints &amp; Defaults</th>
+            <th style="width: 30%;">Description &amp; Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="tag-pk">_id</td>
+            <td>ObjectId</td>
+            <td>Primary Key</td>
+            <td>NOT NULL, Auto-generated</td>
+            <td>Unique calendar slot identifier.</td>
+          </tr>
+          <tr>
+            <td class="tag-fk">lawyer</td>
+            <td>ObjectId</td>
+            <td>Foreign Key / Index</td>
+            <td>NOT NULL, Ref: 'LawyerProfile'</td>
+            <td>The lawyer offering this consultation window.</td>
+          </tr>
+          <tr>
+            <td>date</td>
+            <td>String</td>
+            <td>Compound Index</td>
+            <td>NOT NULL, Format: 'YYYY-MM-DD'</td>
+            <td>Calendar date of availability.</td>
+          </tr>
+          <tr>
+            <td>startTime / endTime</td>
+            <td>String / String</td>
+            <td>None</td>
+            <td>NOT NULL, Format: 'HH:mm' (24-hr)</td>
+            <td>Time boundaries for the consultation slot.</td>
+          </tr>
+          <tr>
+            <td>isBooked</td>
+            <td>Boolean</td>
+            <td>Index</td>
+            <td>Default: false</td>
+            <td>Flag indicating whether slot is reserved for a client.</td>
+          </tr>
+          <tr>
+            <td class="tag-fk">bookedBy</td>
+            <td>ObjectId</td>
+            <td>Foreign Key</td>
+            <td>Ref: 'User', NULLABLE</td>
+            <td>Client user who confirmed reservation of this slot.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Table 6: APPOINTMENTS -->
+    <div class="table-spec">
+      <div class="table-spec-title">
+        <span>TABLE 6: APPOINTMENTS (Collection: appointments)</span>
+        <span>Primary Key: _id | Foreign Keys: client, lawyer, complaint, slot</span>
+      </div>
+      <table class="data-dict">
+        <thead>
+          <tr>
+            <th style="width: 20%;">Field Name</th>
+            <th style="width: 15%;">Data Type</th>
+            <th style="width: 15%;">Key / Index</th>
+            <th style="width: 20%;">Constraints &amp; Defaults</th>
+            <th style="width: 30%;">Description &amp; Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="tag-pk">_id</td>
+            <td>ObjectId</td>
+            <td>Primary Key</td>
+            <td>NOT NULL, Auto-generated</td>
+            <td>Unique appointment record ID.</td>
+          </tr>
+          <tr>
+            <td>referenceId</td>
+            <td>String</td>
+            <td>Unique Index</td>
+            <td>NOT NULL, Unique, Form: 'APT-&lt;HEX&gt;'</td>
+            <td>Consultation booking confirmation token.</td>
+          </tr>
+          <tr>
+            <td class="tag-fk">client / lawyer</td>
+            <td>ObjectId / ObjectId</td>
+            <td>Foreign Keys</td>
+            <td>NOT NULL, Ref: 'User' / 'LawyerProfile'</td>
+            <td>The consulting parties for the scheduled meeting.</td>
+          </tr>
+          <tr>
+            <td class="tag-fk">complaint / slot</td>
+            <td>ObjectId / ObjectId</td>
+            <td>Foreign Keys</td>
+            <td>NOT NULL, Ref: 'Complaint' / 'AvailabilitySlot'</td>
+            <td>Associated dispute reference and locked calendar slot.</td>
+          </tr>
+          <tr>
+            <td>appointmentDate</td>
+            <td>String</td>
+            <td>Index</td>
+            <td>Format: 'YYYY-MM-DD'</td>
+            <td>Confirmed date of session.</td>
+          </tr>
+          <tr>
+            <td>startTime / endTime</td>
+            <td>String / String</td>
+            <td>None</td>
+            <td>Format: 'HH:mm'</td>
+            <td>Scheduled time duration.</td>
+          </tr>
+          <tr>
+            <td>consultationFee</td>
+            <td>Number</td>
+            <td>None</td>
+            <td>NOT NULL (in INR)</td>
+            <td>Fee locked at time of booking.</td>
+          </tr>
+          <tr>
+            <td>status</td>
+            <td>String</td>
+            <td>Index</td>
+            <td>Enum: ['pending', 'confirmed', 'completed', 'cancelled']</td>
+            <td>Session status and completion state.</td>
+          </tr>
+          <tr>
+            <td>meetingType</td>
+            <td>String</td>
+            <td>None</td>
+            <td>Enum: ['video', 'in_person', 'phone']</td>
+            <td>Modality of legal consultation.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Table 7, 8, 9, 10 Summary Table -->
+    <div class="table-spec">
+      <div class="table-spec-title">
+        <span>TABLES 7–10: AUXILIARY PLATFORM COLLECTIONS</span>
+        <span>Support, Real-time &amp; Audit Trail Schemas</span>
+      </div>
+      <table class="data-dict">
+        <thead>
+          <tr>
+            <th style="width: 18%;">Collection Name</th>
+            <th style="width: 20%;">Core Fields &amp; Types</th>
+            <th style="width: 22%;">Foreign Key References</th>
+            <th style="width: 40%;">Functional Role &amp; Integrity Rules</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>lawyer_selections</strong></td>
+            <td>_id (PK), selectedAt (Date)</td>
+            <td>complaint &rarr; Complaints [1:1]<br>client &rarr; Users<br>lawyer &rarr; LawyerProfiles</td>
+            <td>Enforces strict 1-lawyer acceptance per complaint. Once client accepts one advocate, assignment is locked.</td>
+          </tr>
+          <tr>
+            <td><strong>chat_sessions</strong></td>
+            <td>_id (PK), suggestedCategory (Str), messages[] (Array)</td>
+            <td>client &rarr; Users [1:N]<br>complaint &rarr; Complaints [OPT]</td>
+            <td>Stores multi-turn AI chatbot dialogues, legal problem analyses, and comparative lawyer ranking matrices.</td>
+          </tr>
+          <tr>
+            <td><strong>notifications</strong></td>
+            <td>_id (PK), title, message, type (Enum), read (Bool)</td>
+            <td>recipient &rarr; Users [1:N Index]<br>relatedEntity (Morph Ref)</td>
+            <td>Backs the real-time Socket.IO notification panel for complaint alerts, booking requests, and admin verification badges.</td>
+          </tr>
+          <tr>
+            <td><strong>audit_logs</strong></td>
+            <td>_id (PK), action (Str), details (JSON), ipAddress, timestamp</td>
+            <td>user &rarr; Users [1:N, Nullable]</td>
+            <td>Maintains immutable administrative audit trail for compliance, account suspensions, and lawyer verification approvals.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+</body>
+</html>

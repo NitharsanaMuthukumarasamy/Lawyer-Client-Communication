@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Data Flow Diagrams (DFD Level 0 & Level 1) | JurisLink MCA Project</title>
+  <style>
+    @page {
+      size: landscape A3;
+      margin: 15mm;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #ffffff;
+      color: #000000;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+    .page-break {
+      page-break-after: always;
+      break-after: page;
+      margin-bottom: 40px;
+    }
+    .diagram-wrapper {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    svg {
+      width: 100%;
+      height: auto;
+      max-height: 95vh;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE 1: DFD LEVEL 0 (CONTEXT DIAGRAM) -->
+  <div class="diagram-wrapper page-break">
+    <!--#include Level 0 SVG -->
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 920" width="1400" height="920" style="background-color: #ffffff;">
+      <defs>
+        <style>
+          .dfd-line { stroke: #000000; stroke-width: 1.8px; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+          .entity-rect { fill: #ffffff; stroke: #000000; stroke-width: 2.5px; }
+          .process-rect { fill: #ffffff; stroke: #000000; stroke-width: 2.8px; rx: 25px; ry: 25px; }
+          .dfd-text { fill: #000000; font-size: 11px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
+          .dfd-title { fill: #000000; font-size: 13px; font-weight: 800; letter-spacing: 0.8px; text-anchor: middle; dominant-baseline: central; }
+          .flow-label { fill: #000000; font-size: 9.5px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
+          .legend-box { fill: #ffffff; stroke: #000000; stroke-width: 1.5px; }
+        </style>
+        <marker id="arrow0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#000000" />
+        </marker>
+      </defs>
+
+      <text x="700" y="38" text-anchor="middle" fill="#000000" font-size="20" font-weight="900" letter-spacing="0.5">JURISLINK: AI-BASED LAWYER–CLIENT CONSULTATION SYSTEM</text>
+      <text x="700" y="60" text-anchor="middle" fill="#000000" font-size="12" font-weight="700" letter-spacing="1.2">DATA FLOW DIAGRAM (DFD LEVEL 0 &bull; CONTEXT DIAGRAM)</text>
+      <line x1="50" y1="74" x2="1350" y2="74" stroke="#000000" stroke-width="2" />
+
+      <rect x="50" y="85" width="300" height="80" class="legend-box" />
+      <rect x="50" y="85" width="300" height="20" fill="#f8fafc" stroke="#000000" stroke-width="1.2" />
+      <text x="200" y="96" text-anchor="middle" fill="#000000" font-size="10" font-weight="800">DFD LEVEL 0 SYMBOL KEY</text>
+      <rect x="65" y="115" width="20" height="14" fill="#ffffff" stroke="#000000" stroke-width="1.8" />
+      <text x="95" y="122" fill="#000000" font-size="9.5" font-weight="600">External Entity</text>
+      <rect x="175" y="113" width="22" height="18" rx="5" ry="5" fill="#ffffff" stroke="#000000" stroke-width="2" />
+      <text x="205" y="122" fill="#000000" font-size="9.5" font-weight="600">Context Process</text>
+      <line x1="65" y1="145" x2="90" y2="145" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow0)" />
+      <text x="100" y="145" fill="#000000" font-size="9.5" font-weight="600">Data Flow</text>
+      <text x="210" y="145" fill="#000000" font-size="9.5" font-weight="700">Lines &amp; Text: Black</text>
+
+      <g id="process-0">
+        <rect x="540" y="360" width="320" height="200" class="process-rect" />
+        <path d="M 540 405 L 860 405" stroke="#000000" stroke-width="1.8" />
+        <text x="700" y="385" class="dfd-title">0.0 JURISLINK PLATFORM</text>
+        <text x="700" y="435" class="dfd-text font-bold">Central Consultation &amp; AI Matching</text>
+        <text x="700" y="458" class="dfd-text text-[10px]">&bull; Complaint Filing &amp; Case Routing</text>
+        <text x="700" y="478" class="dfd-text text-[10px]">&bull; Lawyer Evaluation &amp; Comparison</text>
+        <text x="700" y="498" class="dfd-text text-[10px]">&bull; Slot Booking &amp; Notification Engine</text>
+        <text x="700" y="525" class="dfd-text font-bold text-[10.5px]">MCA Master System Boundary</text>
+      </g>
+
+      <g id="entity-client">
+        <rect x="60" y="390" width="150" height="140" class="entity-rect" />
+        <text x="135" y="430" class="dfd-title">CLIENT</text>
+        <text x="135" y="460" class="dfd-text text-[10px] font-semibold">(Legal Seeker)</text>
+        <text x="135" y="490" class="dfd-text text-[9px] fill-neutral-700">&bull; Files Complaints</text>
+        <text x="135" y="505" class="dfd-text text-[9px] fill-neutral-700">&bull; Selects Lawyers</text>
+      </g>
+
+      <path d="M 210 405 L 540 405" class="dfd-line" marker-end="url(#arrow0)" />
+      <rect x="290" y="395" width="160" height="16" fill="#ffffff" />
+      <text x="370" y="403" class="flow-label">Credentials &amp; Registration Info</text>
+
+      <path d="M 210 435 L 540 435" class="dfd-line" marker-end="url(#arrow0)" />
+      <rect x="280" y="425" width="180" height="16" fill="#ffffff" />
+      <text x="370" y="433" class="flow-label">Complaint Details &amp; Evidence Files</text>
+
+      <path d="M 210 465 L 540 465" class="dfd-line" marker-end="url(#arrow0)" />
+      <rect x="285" y="455" width="170" height="16" fill="#ffffff" />
+      <text x="370" y="463" class="flow-label">Lawyer Acceptance &amp; Slot Booking</text>
+
+      <path d="M 540 495 L 210 495" class="dfd-line" marker-end="url(#arrow0)" />
+      <rect x="260" y="485" width="220" height="16" fill="#ffffff" />
+      <text x="370" y="493" class="flow-label">Complaint Ref ID, Responding Lawyers &amp; Slots</text>
+
+      <path d="M 540 525 L 210 525" class="dfd-line" marker-end="url(#arrow0)" />
+      <rect x="270" y="515" width="200" height="16" fill="#ffffff" />
+      <text x="370" y="523" class="flow-label">Booking Confirmed, Alerts &amp; AI Analysis</text>
+
+      <g id="entity-lawyer">
+        <rect x="1190" y="390" width="150" height="140" class="entity-rect" />
+        <text x="1265" y="430" class="dfd-title">LAWYER</text>
+        <text x="1265" y="460" class="dfd-text text-[10px] font-semibold">(Legal Advocate)</text>
+        <text x="1265" y="490" class="dfd-text text-[9px] fill-neutral-700">&bull; Evaluates Cases</text>
+        <text x="1265" y="505" class="dfd-text text-[9px] fill-neutral-700">&bull; Manages Slots</text>
+      </g>
+
+      <path d="M 1190 405 L 860 405" class="dfd-line" marker-end="url(#arrow0)" />
+      <rect x="945" y="395" width="170" height="16" fill="#ffffff" />
+      <text x="1030" y="403" class="flow-label">Bar Council Reg &amp; Profile Details</text>
+
+      <path d="M 1190 435 L 860 435" class="dfd-line" marker-end="url(#arrow0)" />
+      <rect x="935" y="425" width="190" height="16" fill="#ffffff" />
+      <text x="1030" y="433" class="flow-label">Case Decision &amp; Strategy Consultation Note</text>
+
+      <path d="M 1190 465 L 860 465" class="dfd-line" marker-end="url(#arrow0)" />
+      <rect x="955" y="455" width="150" height="16" fill="#ffffff" />
+      <text x="1030" y="463" class="flow-label">Available Consultation Slots</text>
+
+      <path d="M 860 495 L 1190 495" class="dfd-line" marker-end="url(#arrow0)" />
+      <rect x="930" y="485" width="200" height="16" fill="#ffffff" />
+      <text x="1030" y="493" class="flow-label">Filtered Case Requests &amp; Client Details</text>
+
+      <path d="M 860 525 L 1190 525" class="dfd-line" marker-end="url(#arrow0)" />
+      <rect x="945" y="515" width="170" height="16" fill="#ffffff" />
+      <text x="1030" y="523" class="flow-label">Confirmed Appointments &amp; Alerts</text>
+
+      <g id="entity-admin">
+        <rect x="610" y="140" width="180" height="80" class="entity-rect" />
+        <text x="700" y="165" class="dfd-title">ADMINISTRATOR</text>
+        <text x="700" y="185" class="dfd-text text-[10px] font-semibold">(System Oversight)</text>
+        <text x="700" y="202" class="dfd-text text-[9px] fill-neutral-700">Verifies Lawyers &amp; Audit Logs</text>
+      </g>
+
+      <path d="M 670 220 L 670 360" class="dfd-line" marker-end="url(#arrow0)" />
+      <rect x="550" y="275" width="115" height="28" fill="#ffffff" />
+      <text x="607" y="284" class="flow-label">Verification Decisions</text>
+      <text x="607" y="296" class="flow-label">&amp; Moderation Controls</text>
+
+      <path d="M 730 360 L 730 220" class="dfd-line" marker-end="url(#arrow0)" />
+      <rect x="735" y="275" width="115" height="28" fill="#ffffff" />
+      <text x="792" y="284" class="flow-label">Pending Lawyers,</text>
+      <text x="792" y="296" class="flow-label">Analytics &amp; Audit Logs</text>
+
+      <g id="entity-ai">
+        <rect x="600" y="700" width="200" height="85" class="entity-rect" />
+        <text x="700" y="725" class="dfd-title">AI LLM SERVICE</text>
+        <text x="700" y="745" class="dfd-text text-[10px] font-semibold">(Google Gemini / Demo Mode)</text>
+        <text x="700" y="763" class="dfd-text text-[9px] fill-neutral-700">Legal Classification &amp; Comparison</text>
+      </g>
+
+      <path d="M 670 560 L 670 700" class="dfd-line" marker-end="url(#arrow0)" />
+      <rect x="545" y="615" width="120" height="28" fill="#ffffff" />
+      <text x="605" y="624" class="flow-label">Case Description,</text>
+      <text x="605" y="636" class="flow-label">Facts &amp; Lawyer Profiles</text>
+
+      <path d="M 730 700 L 730 560" class="dfd-line" marker-end="url(#arrow0)" />
+      <rect x="735" y="615" width="120" height="28" fill="#ffffff" />
+      <text x="795" y="624" class="flow-label">Legal Category Advice,</text>
+      <text x="795" y="636" class="flow-label">Comparative Ranking</text>
+
+      <text x="700" y="875" text-anchor="middle" fill="#000000" font-size="11" font-weight="700">MCA MAJOR PROJECT &bull; JURISLINK ARCHITECTURE &bull; DFD LEVEL 0 (CONTEXT LEVEL)</text>
+    </svg>
+  </div>
+
+  <!-- PAGE 2: DFD LEVEL 1 (FUNCTIONAL DECOMPOSITION) -->
+  <div class="diagram-wrapper">
+    <!--#include Level 1 SVG -->
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1650 1280" width="1650" height="1280" style="background-color: #ffffff;">
+      <defs>
+        <style>
+          .dfd-line { stroke: #000000; stroke-width: 1.8px; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+          .entity-rect { fill: #ffffff; stroke: #000000; stroke-width: 2.5px; }
+          .process-rect { fill: #ffffff; stroke: #000000; stroke-width: 2.2px; rx: 14px; ry: 14px; }
+          .datastore-box { fill: #ffffff; stroke: #000000; stroke-width: 2px; }
+          .dfd-text { fill: #000000; font-size: 11px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
+          .dfd-title { fill: #000000; font-size: 12.5px; font-weight: 800; letter-spacing: 0.6px; text-anchor: middle; dominant-baseline: central; }
+          .proc-id { fill: #000000; font-size: 11px; font-weight: 800; text-anchor: middle; dominant-baseline: central; }
+          .proc-name { fill: #000000; font-size: 11px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+          .flow-label { fill: #000000; font-size: 9px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
+          .store-id { fill: #000000; font-size: 11px; font-weight: 800; text-anchor: middle; dominant-baseline: central; }
+          .store-name { fill: #000000; font-size: 10.5px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+          .legend-box { fill: #ffffff; stroke: #000000; stroke-width: 1.8px; }
+        </style>
+        <marker id="arrow1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#000000" />
+        </marker>
+      </defs>
+
+      <text x="825" y="38" text-anchor="middle" fill="#000000" font-size="20" font-weight="900" letter-spacing="0.5">JURISLINK: AI-BASED LAWYER–CLIENT CONSULTATION SYSTEM</text>
+      <text x="825" y="60" text-anchor="middle" fill="#000000" font-size="12" font-weight="700" letter-spacing="1.2">DATA FLOW DIAGRAM (DFD LEVEL 1 &bull; DETAILED FUNCTIONAL DECOMPOSITION)</text>
+      <line x1="50" y1="74" x2="1600" y2="74" stroke="#000000" stroke-width="2" />
+
+      <rect x="50" y="85" width="400" height="115" class="legend-box" />
+      <rect x="50" y="85" width="400" height="24" fill="#f8fafc" stroke="#000000" stroke-width="1.2" />
+      <text x="250" y="97" text-anchor="middle" fill="#000000" font-size="11" font-weight="800">DFD LEVEL 1 NOTATION GUIDE</text>
+      <rect x="65" y="117" width="22" height="14" fill="#ffffff" stroke="#000000" stroke-width="1.8" />
+      <text x="95" y="125" fill="#000000" font-size="9.5" font-weight="600">External Entity</text>
+      <rect x="180" y="115" width="26" height="18" rx="4" ry="4" fill="#ffffff" stroke="#000000" stroke-width="1.8" />
+      <text x="214" y="125" fill="#000000" font-size="9.5" font-weight="600">Sub-Process</text>
+      <path d="M 310 117 L 350 117 M 310 131 L 350 131 M 310 117 L 310 131" stroke="#000000" stroke-width="1.8" fill="none" />
+      <text x="360" y="125" fill="#000000" font-size="9.5" font-weight="600">Data Store (Open Box)</text>
+      <line x1="65" y1="147" x2="95" y2="147" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow1)" />
+      <text x="105" y="148" fill="#000000" font-size="9.5" font-weight="600">Data Flow (Labelled)</text>
+      <text x="250" y="148" fill="#000000" font-size="9.5" font-weight="700">Lines: Black &bull; Text: Black</text>
+      <text x="250" y="172" fill="#000000" font-size="9" font-weight="600">Numbered Hierarchy (1.0 to 8.0 &bull; D1 to D6)</text>
+
+      <g id="entity-client1">
+        <rect x="50" y="440" width="130" height="380" class="entity-rect" />
+        <text x="115" y="475" class="dfd-title">CLIENT</text>
+        <text x="115" y="500" class="dfd-text text-[9.5px] font-semibold">(Legal Seeker)</text>
+        <line x1="60" y1="520" x2="170" y2="520" stroke="#000000" stroke-width="1" />
+        <text x="115" y="545" class="dfd-text text-[9px] fill-neutral-800">&bull; User Credentials</text>
+        <text x="115" y="575" class="dfd-text text-[9px] fill-neutral-800">&bull; File Complaint</text>
+        <text x="115" y="605" class="dfd-text text-[9px] fill-neutral-800">&bull; AI Lawyer Query</text>
+        <text x="115" y="635" class="dfd-text text-[9px] fill-neutral-800">&bull; Select Lawyer</text>
+        <text x="115" y="665" class="dfd-text text-[9px] fill-neutral-800">&bull; Book Slot</text>
+        <text x="115" y="695" class="dfd-text text-[9px] fill-neutral-800">&bull; View Status</text>
+        <text x="115" y="730" class="dfd-text text-[9px] fill-neutral-800">&bull; Consultations</text>
+      </g>
+
+      <g id="entity-lawyer1">
+        <rect x="1470" y="440" width="130" height="380" class="entity-rect" />
+        <text x="1535" y="475" class="dfd-title">LAWYER</text>
+        <text x="1535" y="500" class="dfd-text text-[9.5px] font-semibold">(Advocate)</text>
+        <line x1="1480" y1="520" x2="1590" y2="520" stroke="#000000" stroke-width="1" />
+        <text x="1535" y="545" class="dfd-text text-[9px] fill-neutral-800">&bull; Bar Credentials</text>
+        <text x="1535" y="575" class="dfd-text text-[9px] fill-neutral-800">&bull; Review Cases</text>
+        <text x="1535" y="605" class="dfd-text text-[9px] fill-neutral-800">&bull; Accept / Reject</text>
+        <text x="1535" y="635" class="dfd-text text-[9px] fill-neutral-800">&bull; Strategy Notes</text>
+        <text x="1535" y="665" class="dfd-text text-[9px] fill-neutral-800">&bull; Manage Slots</text>
+        <text x="1535" y="695" class="dfd-text text-[9px] fill-neutral-800">&bull; Appointments</text>
+        <text x="1535" y="730" class="dfd-text text-[9px] fill-neutral-800">&bull; Alerts &amp; Logs</text>
+      </g>
+
+      <g id="entity-admin1">
+        <rect x="1220" y="100" width="150" height="75" class="entity-rect" />
+        <text x="1295" y="125" class="dfd-title">ADMINISTRATOR</text>
+        <text x="1295" y="145" class="dfd-text text-[9.5px] font-semibold">(Platform Audit)</text>
+        <text x="1295" y="162" class="dfd-text text-[9px] fill-neutral-700">Verifies Lawyers &amp; Users</text>
+      </g>
+
+      <g id="entity-ai1">
+        <rect x="740" y="1170" width="200" height="70" class="entity-rect" />
+        <text x="840" y="1195" class="dfd-title">AI LLM SERVICE</text>
+        <text x="840" y="1215" class="dfd-text text-[9.5px] font-semibold">(Google Gemini / Grounded Demo)</text>
+        <text x="840" y="1230" class="dfd-text text-[8.5px] fill-neutral-700">Prompt Inference &amp; Legal Categorization</text>
+      </g>
+
+      <g id="proc-11">
+        <rect x="290" y="240" width="190" height="60" class="process-rect" />
+        <line x1="290" y1="262" x2="480" y2="262" stroke="#000000" stroke-width="1.2" />
+        <text x="385" y="252" class="proc-id">1.0 AUTH &amp; RBAC</text>
+        <text x="385" y="280" class="proc-name">User Registration &amp; JWT</text>
+      </g>
+
+      <g id="store-d11">
+        <path d="M 600 245 L 750 245 M 600 295 L 750 295 M 600 245 L 600 295" class="datastore-box" />
+        <line x1="640" y1="245" x2="640" y2="295" stroke="#000000" stroke-width="1.5" />
+        <text x="620" y="270" class="store-id">D1</text>
+        <text x="695" y="263" class="store-name">User Accounts</text>
+        <text x="695" y="279" class="dfd-text text-[9px]">(Client / Lawyer / Admin)</text>
+      </g>
+
+      <g id="proc-81">
+        <rect x="880" y="105" width="200" height="65" class="process-rect" />
+        <line x1="880" y1="128" x2="1080" y2="128" stroke="#000000" stroke-width="1.2" />
+        <text x="980" y="118" class="proc-id">8.0 ADMIN VERIFICATION</text>
+        <text x="980" y="145" class="proc-name">Lawyer Document Audit</text>
+      </g>
+
+      <g id="proc-21">
+        <rect x="290" y="440" width="190" height="65" class="process-rect" />
+        <line x1="290" y1="464" x2="480" y2="464" stroke="#000000" stroke-width="1.2" />
+        <text x="385" y="453" class="proc-id">2.0 COMPLAINT FILING</text>
+        <text x="385" y="482" class="proc-name">Lodge Case &amp; Multer Upload</text>
+      </g>
+
+      <g id="store-d21">
+        <path d="M 600 445 L 760 445 M 600 500 L 760 500 M 600 445 L 600 500" class="datastore-box" />
+        <line x1="640" y1="445" x2="640" y2="500" stroke="#000000" stroke-width="1.5" />
+        <text x="620" y="472" class="store-id">D2</text>
+        <text x="700" y="465" class="store-name">Complaints Store</text>
+        <text x="700" y="483" class="dfd-text text-[9px]">(Cases &amp; Evidence Files)</text>
+      </g>
+
+      <g id="proc-31">
+        <rect x="1190" y="440" width="195" height="65" class="process-rect" />
+        <line x1="1190" y1="464" x2="1385" y2="464" stroke="#000000" stroke-width="1.2" />
+        <text x="1287" y="453" class="proc-id">3.0 CASE REVIEW</text>
+        <text x="1287" y="482" class="proc-name">Accept / Reject Evaluation</text>
+      </g>
+
+      <g id="store-d31">
+        <path d="M 910 445 L 1070 445 M 910 500 L 1070 500 M 910 445 L 910 500" class="datastore-box" />
+        <line x1="950" y1="445" x2="950" y2="500" stroke="#000000" stroke-width="1.5" />
+        <text x="930" y="472" class="store-id">D3</text>
+        <text x="1010" y="465" class="store-name">Case Responses</text>
+        <text x="1010" y="483" class="dfd-text text-[9px]">(Decisions &amp; Notes)</text>
+      </g>
+
+      <g id="proc-41">
+        <rect x="730" y="580" width="220" height="70" class="process-rect" />
+        <line x1="730" y1="605" x2="950" y2="605" stroke="#000000" stroke-width="1.2" />
+        <text x="840" y="594" class="proc-id">4.0 AI RECOMMENDATION</text>
+        <text x="840" y="622" class="proc-name">Category Match &amp; Comparison</text>
+        <text x="840" y="638" class="dfd-text text-[9px] fill-neutral-700">Chatbot Legal Advisor</text>
+      </g>
+
+      <g id="proc-51">
+        <rect x="1190" y="700" width="195" height="65" class="process-rect" />
+        <line x1="1190" y1="724" x2="1385" y2="724" stroke="#000000" stroke-width="1.2" />
+        <text x="1287" y="713" class="proc-id">5.0 SLOT MANAGEMENT</text>
+        <text x="1287" y="742" class="proc-name">Schedule Consultation Slots</text>
+      </g>
+
+      <g id="store-d41">
+        <path d="M 910 705 L 1070 705 M 910 760 L 1070 760 M 910 705 L 910 760" class="datastore-box" />
+        <line x1="950" y1="705" x2="950" y2="760" stroke="#000000" stroke-width="1.5" />
+        <text x="930" y="732" class="store-id">D4</text>
+        <text x="1010" y="725" class="store-name">Availability Slots</text>
+        <text x="1010" y="743" class="dfd-text text-[9px]">(Dates &amp; Time Ranges)</text>
+      </g>
+
+      <g id="proc-61">
+        <rect x="290" y="700" width="190" height="65" class="process-rect" />
+        <line x1="290" y1="724" x2="480" y2="724" stroke="#000000" stroke-width="1.2" />
+        <text x="385" y="713" class="proc-id">6.0 APPOINTMENT BOOKING</text>
+        <text x="385" y="742" class="proc-name">Slot Lock &amp; Case Finalizing</text>
+      </g>
+
+      <g id="store-d51">
+        <path d="M 600 705 L 760 705 M 600 760 L 760 760 M 600 705 L 600 760" class="datastore-box" />
+        <line x1="640" y1="705" x2="640" y2="760" stroke="#000000" stroke-width="1.5" />
+        <text x="620" y="732" class="store-id">D5</text>
+        <text x="700" y="725" class="store-name">Appointments Store</text>
+        <text x="700" y="743" class="dfd-text text-[9px]">(Confirmed Bookings)</text>
+      </g>
+
+      <g id="proc-71">
+        <rect x="730" y="870" width="220" height="65" class="process-rect" />
+        <line x1="730" y1="894" x2="950" y2="894" stroke="#000000" stroke-width="1.2" />
+        <text x="840" y="883" class="proc-id">7.0 NOTIFICATION ENGINE</text>
+        <text x="840" y="912" class="proc-name">Socket.IO &amp; System Alerts</text>
+      </g>
+
+      <g id="store-d61">
+        <path d="M 760 1000 L 920 1000 M 760 1050 L 920 1050 M 760 1000 L 760 1050" class="datastore-box" />
+        <line x1="800" y1="1000" x2="800" y2="1050" stroke="#000000" stroke-width="1.5" />
+        <text x="780" y="1025" class="store-id">D6</text>
+        <text x="860" y="1018" class="store-name">Notifications</text>
+        <text x="860" y="1035" class="dfd-text text-[9px]">(Audit Logs &amp; Alerts)</text>
+      </g>
+
+      <!-- Flows -->
+      <path d="M 180 460 L 235 460 L 235 255 L 290 255" class="dfd-line" marker-end="url(#arrow1)" />
+      <rect x="195" y="340" width="85" height="15" fill="#ffffff" />
+      <text x="237" y="348" class="flow-label">Credentials</text>
+
+      <path d="M 290 285 L 215 285 L 215 480 L 180 480" class="dfd-line" marker-end="url(#arrow1)" />
+      <rect x="175" y="380" width="80" height="15" fill="#ffffff" />
+      <text x="215" y="388" class="flow-label">Auth Token</text>
+
+      <path d="M 480 270 L 600 270" class="dfd-line" marker-end="url(#arrow1)" />
+      <rect x="495" y="260" width="90" height="15" fill="#ffffff" />
+      <text x="540" y="268" class="flow-label">Save / Verify User</text>
+
+      <path d="M 1470 460 L 1420 460 L 1420 220 L 440 220 L 440 240" class="dfd-line" marker-end="url(#arrow1)" />
+      <rect x="880" y="210" width="130" height="15" fill="#ffffff" />
+      <text x="945" y="218" class="flow-label">Lawyer Bar Reg &amp; Profile</text>
+
+      <path d="M 1220 135 L 1080 135" class="dfd-line" marker-end="url(#arrow1)" />
+      <rect x="1100" y="125" width="100" height="15" fill="#ffffff" />
+      <text x="1150" y="133" class="flow-label">Approval Decision</text>
+
+      <path d="M 980 170 L 980 270 L 750 270" class="dfd-line" marker-end="url(#arrow1)" />
+      <rect x="765" y="260" width="90" height="15" fill="#ffffff" />
+      <text x="810" y="268" class="flow-label">Set isApproved</text>
+
+      <path d="M 180 540 L 290 540 L 290 490" class="dfd-line" marker-end="url(#arrow1)" />
+      <rect x="190" y="525" width="90" height="15" fill="#ffffff" />
+      <text x="235" y="533" class="flow-label">Case Details &amp; Docs</text>
+
+      <path d="M 480 472 L 600 472" class="dfd-line" marker-end="url(#arrow1)" />
+      <rect x="495" y="462" width="90" height="15" fill="#ffffff" />
+      <text x="540" y="470" class="flow-label">Store Complaint</text>
+
+      <path d="M 290 470 L 180 470" class="dfd-line" marker-end="url(#arrow1)" />
+      <rect x="195" y="460" width="80" height="15" fill="#ffffff" />
+      <text x="235" y="468" class="flow-label">Reference ID</text>
+
+      <path d="M 385 505 L 385 890 L 730 890" class="dfd-line" marker-end="url(#arrow1)" />
+      <rect x="490" y="880" width="120" height="15" fill="#ffffff" />
+      <text x="550" y="888" class="flow-label">New Complaint Event</text>
+
+      <path d="M 760 472 L 910 472" class="dfd-line" />
+      <path d="M 1070 472 L 1190 472" class="dfd-line" marker-end="url(#arrow1)" />
+      <rect x="1090" y="462" width="80" height="15" fill="#ffffff" />
+      <text x="1130" y="470" class="flow-label">Incoming Cases</text>
+
+      <path d="M 1385 470 L 1470 470" class="dfd-line" marker-end="url(#arrow1)" />
+      <rect x="1395" y="460" width="65" height="15" fill="#ffffff" />
+      <text x="1427" y="468" class="flow-label">Case Feed</text>
+
+      <path d="M 1470 490 L 1385 490" class="dfd-line" marker-end="url(#arrow1)" />
+      <rect x="1390" y="482" width="75" height="15" fill="#ffffff" />
+      <text x="1427" y="490" class="flow-label">Accept/Reject</text>
+
+      <path d="M 1190 485 L 1070 485" class="dfd-line" marker-end="url(#arrow1)" />
+      <rect x="1085" y="477" width="90" height="15" fill="#ffffff" />
+      <text x="1130" y="485" class="flow-label">Save Response</text>
+
+      <path d="M 1287 505 L 1287 910 L 950 910" class="dfd-line" marker-end="url(#arrow1)" />
+      <rect x="1070" y="900" width="130" height="15" fill="#ffffff" />
+      <text x="1135" y="908" class="flow-label">Lawyer Responded Alert</text>
+
+      <path d="M 180 615 L 730 615" class="dfd-line" marker-end="url(#arrow1)" />
+      <rect x="430" y="605" width="130" height="15" fill="#ffffff" />
+      <text x="495" y="613" class="flow-label">Legal Query &amp; Compare Req</text>
+
+      <path d="M 990 500 L 990 595 L 950 595" class="dfd-line" marker-end="url(#arrow1)" />
+      <rect x="995" y="550" width="95" height="15" fill="#ffffff" />
+      <text x="1042" y="558" class="flow-label">Accepted Lawyers</text>
+
+      <path d="M 820 650 L 820 1170" class="dfd-line" marker-end="url(#arrow1)" />
+      <rect x="740" y="1110" width="75" height="15" fill="#ffffff" />
+      <text x="777" y="1118" class="flow-label">Case Prompt</text>
+
+      <path d="M 860 1170 L 860 650" class="dfd-line" marker-end="url(#arrow1)" />
+      <rect x="865" y="1110" width="75" height="15" fill="#ffffff" />
+      <text x="902" y="1118" class="flow-label">AI Ranking</text>
+
+      <path d="M 730 635 L 180 635" class="dfd-line" marker-end="url(#arrow1)" />
+      <rect x="410" y="625" width="150" height="15" fill="#ffffff" />
+      <text x="485" y="633" class="flow-label">Recommended Match &amp; Advice</text>
+
+      <path d="M 1470 732 L 1385 732" class="dfd-line" marker-end="url(#arrow1)" />
+      <rect x="1395" y="722" width="70" height="15" fill="#ffffff" />
+      <text x="1430" y="730" class="flow-label">Set Slots</text>
+
+      <path d="M 1190 732 L 1070 732" class="dfd-line" marker-end="url(#arrow1)" />
+      <rect x="1090" y="722" width="85" height="15" fill="#ffffff" />
+      <text x="1132" y="730" class="flow-label">Store / Edit Slots</text>
+
+      <path d="M 180 720 L 290 720" class="dfd-line" marker-end="url(#arrow1)" />
+      <rect x="195" y="710" width="85" height="15" fill="#ffffff" />
+      <text x="237" y="718" class="flow-label">Select Slot &amp; Book</text>
+
+      <path d="M 480 720 L 600 720 L 910 720" class="dfd-line" marker-end="url(#arrow1)" />
+      <rect x="780" y="710" width="105" height="15" fill="#ffffff" />
+      <text x="832" y="718" class="flow-label">Mark Slot Booked</text>
+
+      <path d="M 480 745 L 600 745" class="dfd-line" marker-end="url(#arrow1)" />
+      <rect x="495" y="735" width="90" height="15" fill="#ffffff" />
+      <text x="540" y="743" class="flow-label">Create Booking</text>
+
+      <path d="M 290 750 L 180 750" class="dfd-line" marker-end="url(#arrow1)" />
+      <rect x="190" y="740" width="90" height="15" fill="#ffffff" />
+      <text x="235" y="748" class="flow-label">Booking Receipt</text>
+
+      <path d="M 385 765 L 385 910 L 730 910" class="dfd-line" marker-end="url(#arrow1)" />
+      <rect x="490" y="900" width="120" height="15" fill="#ffffff" />
+      <text x="550" y="908" class="flow-label">Appointment Created</text>
+
+      <path d="M 840 935 L 840 1000" class="dfd-line" marker-end="url(#arrow1)" />
+      <rect x="845" y="960" width="90" height="15" fill="#ffffff" />
+      <text x="890" y="968" class="flow-label">Persist Alerts</text>
+
+      <path d="M 730 925 L 140 925 L 140 820" class="dfd-line" marker-end="url(#arrow1)" />
+      <rect x="360" y="917" width="120" height="15" fill="#ffffff" />
+      <text x="420" y="925" class="flow-label">Client Push Alerts</text>
+
+      <path d="M 950 925 L 1510 925 L 1510 820" class="dfd-line" marker-end="url(#arrow1)" />
+      <rect x="1220" y="917" width="120" height="15" fill="#ffffff" />
+      <text x="1280" y="925" class="flow-label">Lawyer Push Alerts</text>
+
+      <text x="825" y="1255" text-anchor="middle" fill="#000000" font-size="11" font-weight="700">MCA MAJOR PROJECT &bull; JURISLINK DATABASE ARCHITECTURE &bull; DFD LEVEL 1 (DECOMPOSITION)</text>
+    </svg>
+  </div>
+
+</body>
+</html>

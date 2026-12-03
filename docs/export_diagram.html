@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Chen ER Diagram | JurisLink MCA Project</title>
+  <style>
+    @page {
+      size: 1650px 1260px;
+      margin: 0;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 1650px;
+      height: 1250px;
+      background-color: #ffffff;
+      overflow: hidden;
+    }
+    svg {
+      display: block;
+      width: 1650px;
+      height: 1250px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Embedded High Resolution SVG with Non-Overlapping Layout -->
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1650 1250" width="1650" height="1250" style="background-color: #ffffff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+    <defs>
+      <style>
+        .er-line { stroke: #000000; stroke-width: 2px; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+        .er-line-double { stroke: #000000; stroke-width: 5px; fill: none; }
+        .strong-entity { fill: #ffffff; stroke: #000000; stroke-width: 2.5px; }
+        .weak-entity-outer { fill: #ffffff; stroke: #000000; stroke-width: 2.5px; }
+        .weak-entity-inner { fill: #ffffff; stroke: #000000; stroke-width: 1.8px; }
+        .relationship { fill: #ffffff; stroke: #000000; stroke-width: 2.2px; }
+        .identifying-rel-outer { fill: #ffffff; stroke: #000000; stroke-width: 2.5px; }
+        .identifying-rel-inner { fill: #ffffff; stroke: #000000; stroke-width: 1.8px; }
+        .attr-oval { fill: #ffffff; stroke: #000000; stroke-width: 1.8px; }
+        .attr-multivalued-outer { fill: #ffffff; stroke: #000000; stroke-width: 2px; }
+        .attr-multivalued-inner { fill: #ffffff; stroke: #000000; stroke-width: 1.5px; }
+        .attr-derived { fill: #ffffff; stroke: #000000; stroke-width: 2px; stroke-dasharray: 6 3; }
+        .er-text { fill: #000000; font-size: 11px; font-weight: 500; text-anchor: middle; dominant-baseline: central; }
+        .er-title { fill: #000000; font-weight: 800; font-size: 13px; letter-spacing: 0.8px; text-anchor: middle; dominant-baseline: central; }
+        .pk-text { fill: #000000; font-weight: 800; font-size: 11px; text-anchor: middle; dominant-baseline: central; }
+        .fk-text { fill: #000000; font-weight: 700; font-size: 11px; text-anchor: middle; dominant-baseline: central; }
+        .derived-text { fill: #000000; font-style: italic; font-weight: 600; font-size: 11px; text-anchor: middle; dominant-baseline: central; }
+        .card-badge { fill: #ffffff; stroke: #000000; stroke-width: 1.2px; }
+        .card-text { fill: #000000; font-size: 12px; font-weight: 800; text-anchor: middle; dominant-baseline: central; }
+      </style>
+    </defs>
+
+    <!-- ==================================================== -->
+    <!-- HEADER BLOCK                                         -->
+    <!-- ==================================================== -->
+    <text x="825" y="38" text-anchor="middle" fill="#000000" font-size="20" font-weight="900" letter-spacing="0.5">JURISLINK: AI-BASED LAWYER–CLIENT CONSULTATION SYSTEM</text>
+    <text x="825" y="60" text-anchor="middle" fill="#000000" font-size="12" font-weight="700" letter-spacing="1.2">ENTITY-RELATIONSHIP (ER) MODEL &bull; CHEN'S NOTATION (ACADEMIC SPECIFICATION)</text>
+    <line x1="50" y1="74" x2="1600" y2="74" stroke="#000000" stroke-width="2" />
+
+    <!-- ==================================================== -->
+    <!-- CHEN'S NOTATION SYMBOL GUIDE (ISOLATED AT TOP-LEFT)  -->
+    <!-- ==================================================== -->
+    <!-- Spans y=85 to y=205. Completely clear of all attributes below! -->
+    <rect x="50" y="85" width="440" height="120" fill="#ffffff" stroke="#000000" stroke-width="1.8" />
+    <rect x="50" y="85" width="440" height="24" fill="#f8fafc" stroke="#000000" stroke-width="1.2" />
+    <text x="270" y="97" text-anchor="middle" fill="#000000" font-size="11" font-weight="800" letter-spacing="0.5">CHEN'S NOTATION SYMBOL GUIDE</text>
+
+    <!-- Legend Row 1 -->
+    <rect x="65" y="117" width="22" height="14" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
+    <text x="95" y="125" fill="#000000" font-size="10" font-weight="600">Strong Entity</text>
+
+    <rect x="200" y="115" width="26" height="17" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
+    <rect x="203" y="118" width="20" height="11" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+    <text x="234" y="125" fill="#000000" font-size="10" font-weight="600">Weak Entity</text>
+
+    <ellipse cx="355" cy="124" rx="14" ry="8" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
+    <text x="375" y="125" fill="#000000" font-size="10" font-weight="600">Simple Attribute</text>
+
+    <!-- Legend Row 2 -->
+    <polygon points="76,140 87,147 76,154 65,147" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
+    <text x="95" y="148" fill="#000000" font-size="10" font-weight="600">Relationship</text>
+
+    <polygon points="213,138 226,147 213,156 200,147" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
+    <polygon points="213,141 222,147 213,153 204,147" fill="#ffffff" stroke="#000000" stroke-width="1" />
+    <text x="234" y="148" fill="#000000" font-size="10" font-weight="600">Identifying Rel</text>
+
+    <ellipse cx="355" cy="147" rx="15" ry="9" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
+    <line x1="345" y1="149" x2="365" y2="149" stroke="#000000" stroke-width="1.5" />
+    <text x="375" y="148" fill="#000000" font-size="10" font-weight="800">Primary Key (PK)</text>
+
+    <!-- Legend Row 3 -->
+    <ellipse cx="76" cy="171" rx="15" ry="9" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
+    <ellipse cx="76" cy="171" rx="11" ry="6" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+    <text x="95" y="172" fill="#000000" font-size="10" font-weight="600">Multi-Valued</text>
+
+    <ellipse cx="213" cy="171" rx="15" ry="9" fill="#ffffff" stroke="#000000" stroke-width="1.5" stroke-dasharray="3 2" />
+    <text x="234" y="172" fill="#000000" font-size="10" font-weight="600">Derived Attribute</text>
+
+    <ellipse cx="355" cy="171" rx="15" ry="9" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
+    <line x1="345" y1="173" x2="365" y2="173" stroke="#000000" stroke-width="1.5" stroke-dasharray="2 2" />
+    <text x="375" y="172" fill="#000000" font-size="10" font-weight="700">Partial / FK</text>
+
+    <!-- Legend Row 4 -->
+    <line x1="65" y1="192" x2="90" y2="192" stroke="#000000" stroke-width="2" />
+    <text x="95" y="193" fill="#000000" font-size="10" font-weight="600">Partial Particip.</text>
+
+    <line x1="200" y1="192" x2="226" y2="192" stroke="#000000" stroke-width="4.5" />
+    <text x="234" y="193" fill="#000000" font-size="10" font-weight="600">Total Particip.</text>
+
+    <text x="355" y="193" fill="#000000" font-size="9.5" font-weight="700">Lines &amp; Text: Black</text>
+
+
+    <!-- ==================================================== -->
+    <!-- CONNECTOR LINES (100% SOLID BLACK #000000)          -->
+    <!-- ==================================================== -->
+
+    <!-- CLIENT -> Attributes -->
+    <line x1="280" y1="470" x2="150" y2="350" class="er-line" /> <!-- Client_ID (PK) -->
+    <line x1="280" y1="470" x2="280" y2="350" class="er-line" /> <!-- Client_Name (Composite) -->
+    <line x1="280" y1="350" x2="210" y2="270" class="er-line" /> <!-- First_Name (Now completely below Legend!) -->
+    <line x1="280" y1="350" x2="350" y2="270" class="er-line" /> <!-- Last_Name (Now completely below Legend!) -->
+    <line x1="280" y1="470" x2="420" y2="360" class="er-line" /> <!-- Email -->
+    <line x1="280" y1="470" x2="100" y2="470" class="er-line" /> <!-- Phone_Numbers (Multi-valued) -->
+    <line x1="280" y1="470" x2="140" y2="570" class="er-line" /> <!-- Password_Hash -->
+    <line x1="280" y1="470" x2="280" y2="580" class="er-line" /> <!-- Account_Status -->
+
+    <!-- CLIENT -[FILES]-> COMPLAINT -->
+    <line x1="360" y1="470" x2="550" y2="470" class="er-line" />
+    <line x1="550" y1="470" x2="740" y2="470" class="er-line" />
+
+    <!-- COMPLAINT -> Attributes -->
+    <line x1="820" y1="470" x2="820" y2="350" class="er-line" /> <!-- Reference_ID (PK) -->
+    <line x1="820" y1="350" x2="820" y2="270" class="er-line" /> <!-- Response_Count (Derived) -->
+    <line x1="820" y1="470" x2="690" y2="360" class="er-line" /> <!-- Title -->
+    <line x1="820" y1="470" x2="950" y2="360" class="er-line" /> <!-- Legal_Category -->
+    <line x1="820" y1="470" x2="680" y2="560" class="er-line" /> <!-- Description -->
+    <line x1="820" y1="470" x2="970" y2="470" class="er-line" /> <!-- Urgency_Level -->
+    <line x1="820" y1="470" x2="970" y2="560" class="er-line" /> <!-- Supporting_Documents (Multi-valued) -->
+    <line x1="820" y1="470" x2="820" y2="580" class="er-line" /> <!-- Jurisdiction (Composite) -->
+    <line x1="820" y1="580" x2="760" y2="650" class="er-line" /> <!-- City -->
+    <line x1="820" y1="580" x2="880" y2="650" class="er-line" /> <!-- State -->
+
+    <!-- COMPLAINT -[EVALUATES]-> LAWYER -->
+    <line x1="900" y1="470" x2="1080" y2="470" class="er-line" />
+    <line x1="1080" y1="470" x2="1260" y2="470" class="er-line" />
+    <!-- Relationship attributes on EVALUATES -->
+    <line x1="1080" y1="440" x2="1040" y2="370" class="er-line" /> <!-- Decision -->
+    <line x1="1080" y1="440" x2="1140" y2="370" class="er-line" /> <!-- Strategy_Note -->
+
+    <!-- LAWYER -> Attributes -->
+    <line x1="1340" y1="470" x2="1500" y2="360" class="er-line" /> <!-- Lawyer_ID (PK) -->
+    <line x1="1340" y1="470" x2="1340" y2="350" class="er-line" /> <!-- Bar_Reg_No -->
+    <line x1="1340" y1="350" x2="1340" y2="270" class="er-line" /> <!-- Experience_Years (Derived) -->
+    <line x1="1340" y1="470" x2="1520" y2="470" class="er-line" /> <!-- Specialization -->
+    <line x1="1340" y1="470" x2="1510" y2="550" class="er-line" /> <!-- Consultation_Fee -->
+    <line x1="1340" y1="470" x2="1470" y2="620" class="er-line" /> <!-- Verification_Status -->
+    <line x1="1340" y1="470" x2="1350" y2="580" class="er-line" /> <!-- Qualifications (Multi-valued) -->
+    <line x1="1340" y1="470" x2="1210" y2="570" class="er-line" /> <!-- Chamber_Address (Composite) -->
+    <line x1="1210" y1="570" x2="1150" y2="640" class="er-line" /> <!-- City -->
+    <line x1="1210" y1="570" x2="1250" y2="640" class="er-line" /> <!-- State -->
+
+    <!-- LAWYER =double line=[OFFERS]=double line= AVAILABILITY_SLOT (Identifying Rel & Weak Entity) -->
+    <line x1="1340" y1="500" x2="1340" y2="690" class="er-line-double" />
+    <line x1="1340" y1="750" x2="1340" y2="935" class="er-line-double" />
+
+    <!-- AVAILABILITY_SLOT (Weak Entity) -> Attributes -->
+    <line x1="1340" y1="970" x2="1520" y2="910" class="er-line" /> <!-- Slot_No (Partial Key) -->
+    <line x1="1340" y1="970" x2="1520" y2="990" class="er-line" /> <!-- Date -->
+    <line x1="1340" y1="970" x2="1470" y2="1070" class="er-line" /> <!-- Start_Time -->
+    <line x1="1340" y1="970" x2="1340" y2="1080" class="er-line" /> <!-- End_Time -->
+    <line x1="1340" y1="970" x2="1210" y2="1070" class="er-line" /> <!-- Is_Booked -->
+
+    <!-- APPOINTMENT Relations -->
+    <!-- CLIENT -[SCHEDULES]-> APPOINTMENT -->
+    <line x1="280" y1="500" x2="280" y2="690" class="er-line" />
+    <line x1="280" y1="750" x2="480" y2="940" class="er-line" />
+
+    <!-- COMPLAINT -[RESOLVES_IN]-> APPOINTMENT -->
+    <line x1="820" y1="500" x2="820" y2="790" class="er-line" />
+    <line x1="820" y1="850" x2="650" y2="950" class="er-line" />
+
+    <!-- AVAILABILITY_SLOT -[RESERVED_FOR]-> APPOINTMENT -->
+    <line x1="1230" y1="970" x2="1040" y2="970" class="er-line" />
+    <line x1="940" y1="970" x2="650" y2="970" class="er-line" />
+
+    <!-- APPOINTMENT -> Attributes -->
+    <line x1="565" y1="970" x2="565" y2="1100" class="er-line" /> <!-- Appointment_ID (PK) -->
+    <line x1="565" y1="970" x2="420" y2="1090" class="er-line" /> <!-- Client_ID (FK) -->
+    <line x1="565" y1="970" x2="710" y2="1090" class="er-line" /> <!-- Lawyer_ID (FK) -->
+    <line x1="565" y1="970" x2="360" y2="980" class="er-line" /> <!-- Slot_ID (FK) -->
+    <line x1="565" y1="970" x2="430" y2="880" class="er-line" /> <!-- Meeting_Type -->
+    <line x1="565" y1="970" x2="565" y2="850" class="er-line" /> <!-- Fee_Charged -->
+    <line x1="565" y1="970" x2="690" y2="880" class="er-line" /> <!-- Appointment_Status -->
+
+
+    <!-- ==================================================== -->
+    <!-- ENTITY 1: CLIENT (Strong Entity)                     -->
+    <!-- ==================================================== -->
+    <g id="entity-client">
+      <rect x="200" y="440" width="160" height="60" class="strong-entity" />
+      <text x="280" y="470" class="er-title">CLIENT</text>
+    </g>
+
+    <!-- Client Attributes -->
+    <!-- 1. Primary Key: Client_ID (Solid Underline) -->
+    <g id="attr-client-id">
+      <ellipse cx="150" cy="350" rx="58" ry="24" class="attr-oval" />
+      <text x="150" y="350" class="pk-text">Client_ID</text>
+      <line x1="124" y1="357" x2="176" y2="357" stroke="#000000" stroke-width="2" />
+    </g>
+    <!-- 2. Composite Attribute: Client_Name -->
+    <g id="attr-client-name">
+      <ellipse cx="280" cy="350" rx="58" ry="24" class="attr-oval" />
+      <text x="280" y="350" class="er-text" font-weight="700">Client_Name</text>
+    </g>
+    <!-- First_Name & Last_Name: At cy=270, completely below the y=205 Legend box! -->
+    <g id="attr-client-fname">
+      <ellipse cx="210" cy="270" rx="48" ry="20" class="attr-oval" />
+      <text x="210" y="270" class="er-text">First_Name</text>
+    </g>
+    <g id="attr-client-lname">
+      <ellipse cx="350" cy="270" rx="48" ry="20" class="attr-oval" />
+      <text x="350" y="270" class="er-text">Last_Name</text>
+    </g>
+    <!-- 3. Simple: Email -->
+    <g id="attr-client-email">
+      <ellipse cx="420" cy="360" rx="50" ry="22" class="attr-oval" />
+      <text x="420" y="360" class="er-text">Email</text>
+    </g>
+    <!-- 4. Multi-valued: Phone_Numbers (Double Oval) -->
+    <g id="attr-client-phone">
+      <ellipse cx="100" cy="470" rx="62" ry="25" class="attr-multivalued-outer" />
+      <ellipse cx="100" cy="470" rx="55" ry="20" class="attr-multivalued-inner" />
+      <text x="100" y="470" class="er-text" font-weight="700">Phone_No</text>
+    </g>
+    <!-- 5. Simple: Password_Hash -->
+    <g id="attr-client-password">
+      <ellipse cx="140" cy="570" rx="58" ry="22" class="attr-oval" />
+      <text x="140" y="570" class="er-text">Password_Hash</text>
+    </g>
+    <!-- 6. Simple: Account_Status -->
+    <g id="attr-client-status">
+      <ellipse cx="280" cy="580" rx="55" ry="20" class="attr-oval" />
+      <text x="280" y="580" class="er-text">Account_Status</text>
+    </g>
+
+    <!-- ==================================================== -->
+    <!-- RELATIONSHIP: FILES (1 : N)                          -->
+    <!-- ==================================================== -->
+    <g id="rel-files">
+      <polygon points="550,440 600,470 550,500 500,470" class="relationship" />
+      <text x="550" y="470" class="er-text" font-weight="800">FILES</text>
+      <rect x="380" y="450" width="18" height="18" class="card-badge" />
+      <text x="389" y="459" class="card-text">1</text>
+      <rect x="705" y="450" width="18" height="18" class="card-badge" />
+      <text x="714" y="459" class="card-text">N</text>
+    </g>
+
+    <!-- ==================================================== -->
+    <!-- ENTITY 2: COMPLAINT (Strong Entity)                  -->
+    <!-- ==================================================== -->
+    <g id="entity-complaint">
+      <rect x="740" y="440" width="160" height="60" class="strong-entity" />
+      <text x="820" y="470" class="er-title">COMPLAINT</text>
+    </g>
+
+    <!-- Complaint Attributes -->
+    <!-- 1. Primary Key: Reference_ID (Solid Underline) -->
+    <g id="attr-comp-id">
+      <ellipse cx="820" cy="350" rx="68" ry="24" class="attr-oval" />
+      <text x="820" y="350" class="pk-text">Reference_ID</text>
+      <line x1="778" y1="357" x2="862" y2="357" stroke="#000000" stroke-width="2" />
+    </g>
+    <!-- 2. Derived: Response_Count (Dashed Oval) -->
+    <g id="attr-comp-respcount">
+      <ellipse cx="820" cy="270" rx="70" ry="24" class="attr-derived" />
+      <text x="820" y="270" class="derived-text">Response_Count</text>
+    </g>
+    <!-- 3. Simple: Title -->
+    <g id="attr-comp-title">
+      <ellipse cx="690" cy="360" rx="48" ry="22" class="attr-oval" />
+      <text x="690" y="360" class="er-text">Title</text>
+    </g>
+    <!-- 4. Simple: Legal_Category -->
+    <g id="attr-comp-category">
+      <ellipse cx="950" cy="360" rx="60" ry="22" class="attr-oval" />
+      <text x="950" y="360" class="er-text">Legal_Category</text>
+    </g>
+    <!-- 5. Simple: Description -->
+    <g id="attr-comp-desc">
+      <ellipse cx="680" cy="560" rx="55" ry="22" class="attr-oval" />
+      <text x="680" y="560" class="er-text">Description</text>
+    </g>
+    <!-- 6. Simple: Urgency_Level -->
+    <g id="attr-comp-urgency">
+      <ellipse cx="970" cy="470" rx="58" ry="22" class="attr-oval" />
+      <text x="970" y="470" class="er-text">Urgency_Level</text>
+    </g>
+    <!-- 7. Multi-valued: Supporting_Documents (Double Oval) -->
+    <g id="attr-comp-docs">
+      <ellipse cx="970" cy="560" rx="72" ry="25" class="attr-multivalued-outer" />
+      <ellipse cx="970" cy="560" rx="65" ry="20" class="attr-multivalued-inner" />
+      <text x="970" y="560" class="er-text" font-weight="700">Support_Docs</text>
+    </g>
+    <!-- 8. Composite: Jurisdiction -->
+    <g id="attr-comp-jur">
+      <ellipse cx="820" cy="580" rx="58" ry="22" class="attr-oval" />
+      <text x="820" y="580" class="er-text" font-weight="700">Jurisdiction</text>
+    </g>
+    <g id="attr-comp-city">
+      <ellipse cx="760" cy="650" rx="42" ry="18" class="attr-oval" />
+      <text x="760" y="650" class="er-text">City</text>
+    </g>
+    <g id="attr-comp-state">
+      <ellipse cx="880" cy="650" rx="42" ry="18" class="attr-oval" />
+      <text x="880" y="650" class="er-text">State</text>
+    </g>
+
+    <!-- ==================================================== -->
+    <!-- RELATIONSHIP: EVALUATES (M : N)                      -->
+    <!-- ==================================================== -->
+    <g id="rel-evaluates">
+      <polygon points="1080,440 1130,470 1080,500 1030,470" class="relationship" />
+      <text x="1080" y="470" class="er-text" font-weight="800">EVALUATES</text>
+      <rect x="925" y="450" width="20" height="18" class="card-badge" />
+      <text x="935" y="459" class="card-text">M</text>
+      <rect x="1235" y="450" width="18" height="18" class="card-badge" />
+      <text x="1244" y="459" class="card-text">N</text>
+    </g>
+    <g id="attr-eval-decision">
+      <ellipse cx="1040" cy="370" rx="48" ry="22" class="attr-oval" />
+      <text x="1040" y="370" class="er-text">Decision</text>
+    </g>
+    <g id="attr-eval-note">
+      <ellipse cx="1140" cy="370" rx="55" ry="22" class="attr-oval" />
+      <text x="1140" y="370" class="er-text">Strategy_Note</text>
+    </g>
+
+    <!-- ==================================================== -->
+    <!-- ENTITY 3: LAWYER (Strong Entity)                     -->
+    <!-- ==================================================== -->
+    <g id="entity-lawyer">
+      <rect x="1260" y="440" width="160" height="60" class="strong-entity" />
+      <text x="1340" y="470" class="er-title">LAWYER</text>
+    </g>
+
+    <!-- Lawyer Attributes -->
+    <!-- 1. Primary Key: Lawyer_ID (Solid Underline) -->
+    <g id="attr-lawyer-id">
+      <ellipse cx="1500" cy="360" rx="58" ry="24" class="attr-oval" />
+      <text x="1500" y="360" class="pk-text">Lawyer_ID</text>
+      <line x1="1470" y1="367" x2="1530" y2="367" stroke="#000000" stroke-width="2" />
+    </g>
+    <!-- 2. Candidate Key: Bar_Reg_No -->
+    <g id="attr-lawyer-bar">
+      <ellipse cx="1340" cy="350" rx="58" ry="22" class="attr-oval" />
+      <text x="1340" y="350" class="er-text" font-weight="700">Bar_Reg_No</text>
+    </g>
+    <!-- 3. Derived: Experience_Years (Dashed Oval) -->
+    <g id="attr-lawyer-exp">
+      <ellipse cx="1340" cy="270" rx="72" ry="24" class="attr-derived" />
+      <text x="1340" y="270" class="derived-text">Experience_Yrs</text>
+    </g>
+    <!-- 4. Simple: Specialization -->
+    <g id="attr-lawyer-spec">
+      <ellipse cx="1520" cy="470" rx="58" ry="22" class="attr-oval" />
+      <text x="1520" y="470" class="er-text">Specialization</text>
+    </g>
+    <!-- 5. Simple: Consultation_Fee -->
+    <g id="attr-lawyer-fee">
+      <ellipse cx="1510" cy="550" rx="60" ry="22" class="attr-oval" />
+      <text x="1510" y="550" class="er-text">Consult_Fee</text>
+    </g>
+    <!-- 6. Multi-valued: Qualifications (Double Oval) -->
+    <g id="attr-lawyer-qual">
+      <ellipse cx="1350" cy="580" rx="68" ry="25" class="attr-multivalued-outer" />
+      <ellipse cx="1350" cy="580" rx="61" ry="20" class="attr-multivalued-inner" />
+      <text x="1350" y="580" class="er-text" font-weight="700">Qualifications</text>
+    </g>
+    <!-- 7. Simple: Verification_Status -->
+    <g id="attr-lawyer-verif">
+      <ellipse cx="1470" cy="620" rx="60" ry="22" class="attr-oval" />
+      <text x="1470" y="620" class="er-text">Verify_Status</text>
+    </g>
+    <!-- 8. Composite: Chamber_Address -->
+    <g id="attr-lawyer-addr">
+      <ellipse cx="1210" cy="570" rx="62" ry="22" class="attr-oval" />
+      <text x="1210" y="570" class="er-text" font-weight="700">Chamber_Loc</text>
+    </g>
+    <g id="attr-lawyer-city">
+      <ellipse cx="1150" cy="640" rx="42" ry="18" class="attr-oval" />
+      <text x="1150" y="640" class="er-text">City</text>
+    </g>
+    <g id="attr-lawyer-state">
+      <ellipse cx="1250" cy="640" rx="42" ry="18" class="attr-oval" />
+      <text x="1250" y="640" class="er-text">State</text>
+    </g>
+
+    <!-- ==================================================== -->
+    <!-- IDENTIFYING RELATIONSHIP: OFFERS                     -->
+    <!-- ==================================================== -->
+    <g id="rel-offers">
+      <polygon points="1340,690 1395,720 1340,750 1285,720" class="identifying-rel-outer" />
+      <polygon points="1340,696 1387,720 1340,744 1293,720" class="identifying-rel-inner" />
+      <text x="1340" y="720" class="er-text" font-weight="800">OFFERS</text>
+      <rect x="1345" y="525" width="18" height="18" class="card-badge" />
+      <text x="1354" y="534" class="card-text">1</text>
+      <rect x="1345" y="905" width="18" height="18" class="card-badge" />
+      <text x="1354" y="914" class="card-text">N</text>
+    </g>
+
+    <!-- ==================================================== -->
+    <!-- ENTITY 4: AVAILABILITY_SLOT (Weak Entity)            -->
+    <!-- ==================================================== -->
+    <g id="entity-slot">
+      <rect x="1230" y="935" width="220" height="70" class="weak-entity-outer" />
+      <rect x="1236" y="941" width="208" height="58" class="weak-entity-inner" />
+      <text x="1340" y="965" class="er-title">AVAILABILITY_SLOT</text>
+      <text x="1340" y="983" fill="#000000" font-size="10" font-weight="600" text-anchor="middle">(Weak Entity)</text>
+    </g>
+
+    <!-- Slot Attributes -->
+    <!-- 1. Partial Key (Discriminator): Slot_No (Dashed Underline) -->
+    <g id="attr-slot-no">
+      <ellipse cx="1520" cy="910" rx="58" ry="24" class="attr-oval" />
+      <text x="1520" y="910" class="fk-text">Slot_No</text>
+      <line x1="1496" y1="917" x2="1544" y2="917" stroke="#000000" stroke-width="1.8" stroke-dasharray="3 2" />
+    </g>
+    <!-- 2. Simple: Date -->
+    <g id="attr-slot-date">
+      <ellipse cx="1520" cy="990" rx="48" ry="20" class="attr-oval" />
+      <text x="1520" y="990" class="er-text">Date</text>
+    </g>
+    <!-- 3. Simple: Start_Time -->
+    <g id="attr-slot-start">
+      <ellipse cx="1470" cy="1070" rx="50" ry="20" class="attr-oval" />
+      <text x="1470" y="1070" class="er-text">Start_Time</text>
+    </g>
+    <!-- 4. Simple: End_Time -->
+    <g id="attr-slot-end">
+      <ellipse cx="1340" cy="1080" rx="50" ry="20" class="attr-oval" />
+      <text x="1340" y="1080" class="er-text">End_Time</text>
+    </g>
+    <!-- 5. Simple: Is_Booked -->
+    <g id="attr-slot-booked">
+      <ellipse cx="1210" cy="1070" rx="50" ry="20" class="attr-oval" />
+      <text x="1210" y="1070" class="er-text">Is_Booked</text>
+    </g>
+
+    <!-- ==================================================== -->
+    <!-- ENTITY 5: APPOINTMENT (Strong Entity)                -->
+    <!-- ==================================================== -->
+    <g id="entity-appointment">
+      <rect x="480" y="940" width="170" height="60" class="strong-entity" />
+      <text x="565" y="970" class="er-title">APPOINTMENT</text>
+    </g>
+
+    <!-- Connecting Relationships -->
+    <!-- CLIENT -[SCHEDULES]-> APPOINTMENT -->
+    <g id="rel-schedules">
+      <polygon points="280,690 330,720 280,750 230,720" class="relationship" />
+      <text x="280" y="720" class="er-text" font-weight="800">SCHEDULES</text>
+      <rect x="290" y="525" width="18" height="18" class="card-badge" />
+      <text x="299" y="534" class="card-text">1</text>
+      <rect x="450" y="920" width="18" height="18" class="card-badge" />
+      <text x="459" y="929" class="card-text">N</text>
+    </g>
+
+    <!-- COMPLAINT -[RESOLVES_IN]-> APPOINTMENT -->
+    <g id="rel-resolves">
+      <polygon points="820,790 870,820 820,850 770,820" class="relationship" />
+      <text x="820" y="820" class="er-text" font-weight="800">RESOLVES_IN</text>
+      <rect x="830" y="525" width="18" height="18" class="card-badge" />
+      <text x="839" y="534" class="card-text">1</text>
+      <rect x="665" y="925" width="18" height="18" class="card-badge" />
+      <text x="674" y="934" class="card-text">1</text>
+    </g>
+
+    <!-- AVAILABILITY_SLOT -[RESERVED_FOR]-> APPOINTMENT -->
+    <g id="rel-reserved">
+      <polygon points="990,940 1040,970 990,1000 940,970" class="relationship" />
+      <text x="990" y="970" class="er-text" font-weight="800" font-size="10">RESERVED_FOR</text>
+      <rect x="1205" y="960" width="18" height="18" class="card-badge" />
+      <text x="1214" y="969" class="card-text">1</text>
+      <rect x="665" y="960" width="18" height="18" class="card-badge" />
+      <text x="674" y="969" class="card-text">1</text>
+    </g>
+
+    <!-- APPOINTMENT Attributes -->
+    <!-- 1. Primary Key: Appointment_ID (Solid Underline) -->
+    <g id="attr-apt-id">
+      <ellipse cx="565" cy="1100" rx="70" ry="25" class="attr-oval" />
+      <text x="565" y="1100" class="pk-text">Appointment_ID</text>
+      <line x1="518" y1="1107" x2="612" y2="1107" stroke="#000000" stroke-width="2" />
+    </g>
+    <!-- 2. Foreign Key: Client_ID (FK) (Dashed Underline) -->
+    <g id="attr-apt-clientfk">
+      <ellipse cx="420" cy="1090" rx="62" ry="24" class="attr-oval" />
+      <text x="420" y="1090" class="fk-text">Client_ID (FK)</text>
+      <line x1="382" y1="1097" x2="458" y2="1097" stroke="#000000" stroke-width="1.8" stroke-dasharray="3 2" />
+    </g>
+    <!-- 3. Foreign Key: Lawyer_ID (FK) (Dashed Underline) -->
+    <g id="attr-apt-lawyerfk">
+      <ellipse cx="710" cy="1090" rx="62" ry="24" class="attr-oval" />
+      <text x="710" y="1090" class="fk-text">Lawyer_ID (FK)</text>
+      <line x1="670" y1="1097" x2="750" y2="1097" stroke="#000000" stroke-width="1.8" stroke-dasharray="3 2" />
+    </g>
+    <!-- 4. Foreign Key: Slot_ID (FK) (Dashed Underline) -->
+    <g id="attr-apt-slotfk">
+      <ellipse cx="360" cy="980" rx="58" ry="24" class="attr-oval" />
+      <text x="360" y="980" class="fk-text">Slot_ID (FK)</text>
+      <line x1="326" y1="987" x2="394" y2="987" stroke="#000000" stroke-width="1.8" stroke-dasharray="3 2" />
+    </g>
+    <!-- 5. Simple: Meeting_Type -->
+    <g id="attr-apt-mode">
+      <ellipse cx="430" cy="880" rx="52" ry="22" class="attr-oval" />
+      <text x="430" y="880" class="er-text">Meeting_Type</text>
+    </g>
+    <!-- 6. Simple: Fee_Charged -->
+    <g id="attr-apt-fee">
+      <ellipse cx="565" cy="850" rx="52" ry="22" class="attr-oval" />
+      <text x="565" y="850" class="er-text">Fee_Charged</text>
+    </g>
+    <!-- 7. Simple: Appointment_Status -->
+    <g id="attr-apt-status">
+      <ellipse cx="690" cy="880" rx="52" ry="22" class="attr-oval" />
+      <text x="690" y="880" class="er-text">Apt_Status</text>
+    </g>
+
+    <!-- FOOTER -->
+    <text x="825" y="1215" text-anchor="middle" fill="#000000" font-size="11" font-weight="700">MCA MAJOR PROJECT &bull; JURISLINK DATABASE ARCHITECTURE &bull; CHEN ER NOTATION</text>
+  </svg>
+</body>
+</html>

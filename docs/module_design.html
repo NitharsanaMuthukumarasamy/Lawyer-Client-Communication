@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>System Module Design & Modular Architecture | JurisLink MCA Project</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #ffffff;
+      color: #000000;
+    }
+    .tab-btn.active {
+      background-color: #000000;
+      color: #ffffff;
+    }
+    .svg-canvas {
+      cursor: grab;
+      width: 100vw;
+      height: calc(100vh - 65px);
+      background-color: #ffffff;
+      background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .svg-canvas:active {
+      cursor: grabbing;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { overflow: visible; }
+      .svg-canvas { width: 100%; height: 100%; background: none; }
+    }
+  </style>
+</head>
+<body class="bg-white">
+
+  <!-- Top Navigation & Tab Bar -->
+  <header class="no-print sticky top-0 z-50 flex items-center justify-between px-6 py-3 bg-white border-b-2 border-black shadow-sm">
+    <div class="flex items-center space-x-3">
+      <div>
+        <h1 class="text-sm font-black text-black uppercase tracking-wider">JurisLink Modular Architecture</h1>
+        <p class="text-[11px] font-semibold text-neutral-600">3-Tier Module Design &amp; Architectural Quality Specifications</p>
+      </div>
+      <div class="h-6 w-px bg-black mx-2"></div>
+      <div class="flex items-center space-x-1 border border-black p-0.5 rounded-lg">
+        <button id="tab-visual" onclick="switchView('visual')" class="tab-btn active px-3 py-1 text-xs font-bold rounded">
+          Visual 3-Tier Architecture
+        </button>
+        <button id="tab-spec" onclick="switchView('spec')" class="tab-btn px-3 py-1 text-xs font-bold rounded">
+          Module Contracts &amp; Quality Metrics
+        </button>
+      </div>
+    </div>
+
+    <!-- Print & Download Actions -->
+    <div class="flex items-center space-x-2">
+      <a href="JurisLink_Module_Design.pdf" target="_blank" download class="px-3 py-1.5 text-xs font-bold bg-neutral-100 hover:bg-neutral-200 text-black border border-black rounded">
+        📄 Download PDF
+      </a>
+      <a href="JurisLink_Module_Design.png" target="_blank" download class="px-3 py-1.5 text-xs font-bold bg-neutral-100 hover:bg-neutral-200 text-black border border-black rounded">
+        🖼️ Download PNG
+      </a>
+      <a href="JurisLink_Module_Design.svg" target="_blank" download class="px-3 py-1.5 text-xs font-bold bg-neutral-100 hover:bg-neutral-200 text-black border border-black rounded">
+        📐 Scalable SVG
+      </a>
+      <button onclick="window.print()" class="px-3.5 py-1.5 text-xs font-bold bg-black text-white hover:bg-neutral-800 rounded">
+        🖨️ Print
+      </button>
+    </div>
+  </header>
+
+  <!-- View 1: Visual Modular Software Architecture Diagram -->
+  <main id="view-visual" class="w-full">
+    <object id="module-obj" data="JurisLink_Module_Design.svg" type="image/svg+xml" class="svg-canvas"></object>
+  </main>
+
+  <!-- View 2: Module Specifications & Quality Metrics -->
+  <main id="view-spec" class="hidden max-w-7xl mx-auto px-6 py-8">
+    <div class="mb-6 pb-3 border-b-2 border-black flex justify-between items-end">
+      <div>
+        <h2 class="text-xl font-black text-black">Academic Module Specification Dossier</h2>
+        <p class="text-xs text-neutral-600 font-semibold">18 Modular Subsystems &bull; Input/Output Interfaces &bull; High Cohesion &amp; Loose Coupling Metrics</p>
+      </div>
+      <span class="text-xs font-bold px-2.5 py-1 border border-black rounded">MCA MAJOR PROJECT STANDARD</span>
+    </div>
+
+    <div class="space-y-6">
+      <iframe src="export_module_design.html" class="w-full h-[1200px] border-2 border-black rounded-lg"></iframe>
+    </div>
+  </main>
+
+  <script>
+    function switchView(mode) {
+      if (mode === 'visual') {
+        document.getElementById('view-visual').classList.remove('hidden');
+        document.getElementById('view-spec').classList.add('hidden');
+        document.getElementById('tab-visual').classList.add('active');
+        document.getElementById('tab-spec').classList.remove('active');
+      } else {
+        document.getElementById('view-visual').classList.add('hidden');
+        document.getElementById('view-spec').classList.remove('hidden');
+        document.getElementById('tab-visual').classList.remove('active');
+        document.getElementById('tab-spec').classList.add('active');
+      }
+    }
+  </script>
+</body>
+</html>

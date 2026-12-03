@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 920" width="1400" height="920" style="background-color: #ffffff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+  <defs>
+    <style>
+      .dfd-line { stroke: #000000; stroke-width: 1.8px; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .entity-rect { fill: #ffffff; stroke: #000000; stroke-width: 2.5px; }
+      .process-rect { fill: #ffffff; stroke: #000000; stroke-width: 2.8px; rx: 25px; ry: 25px; }
+      .process-header { fill: #f1f5f9; stroke: #000000; stroke-width: 1.5px; }
+      .dfd-text { fill: #000000; font-size: 11px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
+      .dfd-title { fill: #000000; font-size: 13px; font-weight: 800; letter-spacing: 0.8px; text-anchor: middle; dominant-baseline: central; }
+      .flow-label { fill: #000000; font-size: 9.5px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
+      .legend-box { fill: #ffffff; stroke: #000000; stroke-width: 1.5px; }
+    </style>
+    <!-- Arrow marker -->
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#000000" />
+    </marker>
+  </defs>
+
+  <!-- ==================================================== -->
+  <!-- HEADER BLOCK                                         -->
+  <!-- ==================================================== -->
+  <text x="700" y="38" text-anchor="middle" fill="#000000" font-size="20" font-weight="900" letter-spacing="0.5">JURISLINK: AI-BASED LAWYER–CLIENT CONSULTATION SYSTEM</text>
+  <text x="700" y="60" text-anchor="middle" fill="#000000" font-size="12" font-weight="700" letter-spacing="1.2">DATA FLOW DIAGRAM (DFD LEVEL 0 &bull; CONTEXT DIAGRAM)</text>
+  <line x1="50" y1="74" x2="1350" y2="74" stroke="#000000" stroke-width="2" />
+
+  <!-- ==================================================== -->
+  <!-- NOTATION LEGEND (TOP-LEFT)                           -->
+  <!-- ==================================================== -->
+  <rect x="50" y="85" width="300" height="80" class="legend-box" />
+  <rect x="50" y="85" width="300" height="20" fill="#f8fafc" stroke="#000000" stroke-width="1.2" />
+  <text x="200" y="96" text-anchor="middle" fill="#000000" font-size="10" font-weight="800">DFD LEVEL 0 SYMBOL KEY</text>
+  
+  <rect x="65" y="115" width="20" height="14" fill="#ffffff" stroke="#000000" stroke-width="1.8" />
+  <text x="95" y="122" fill="#000000" font-size="9.5" font-weight="600">External Entity</text>
+
+  <rect x="175" y="113" width="22" height="18" rx="5" ry="5" fill="#ffffff" stroke="#000000" stroke-width="2" />
+  <text x="205" y="122" fill="#000000" font-size="9.5" font-weight="600">Context Process</text>
+
+  <line x1="65" y1="145" x2="90" y2="145" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="100" y="145" fill="#000000" font-size="9.5" font-weight="600">Data Flow</text>
+
+  <text x="210" y="145" fill="#000000" font-size="9.5" font-weight="700">Lines &amp; Text: Black</text>
+
+  <!-- ==================================================== -->
+  <!-- CENTRAL PROCESS 0.0: JURISLINK SYSTEM                -->
+  <!-- ==================================================== -->
+  <g id="process-0">
+    <rect x="540" y="360" width="320" height="200" class="process-rect" />
+    <path d="M 540 405 L 860 405" stroke="#000000" stroke-width="1.8" />
+    <text x="700" y="385" class="dfd-title">0.0 JURISLINK PLATFORM</text>
+    <text x="700" y="435" class="dfd-text font-bold">Central Consultation &amp; AI Matching</text>
+    <text x="700" y="458" class="dfd-text text-[10px]">&bull; Complaint Filing &amp; Case Routing</text>
+    <text x="700" y="478" class="dfd-text text-[10px]">&bull; Lawyer Evaluation &amp; Comparison</text>
+    <text x="700" y="498" class="dfd-text text-[10px]">&bull; Slot Booking &amp; Notification Engine</text>
+    <text x="700" y="525" class="dfd-text font-bold text-[10.5px]">MCA Master System Boundary</text>
+  </g>
+
+  <!-- ==================================================== -->
+  <!-- EXTERNAL ENTITY 1: CLIENT (LEFT)                     -->
+  <!-- ==================================================== -->
+  <g id="entity-client">
+    <rect x="60" y="390" width="150" height="140" class="entity-rect" />
+    <text x="135" y="430" class="dfd-title">CLIENT</text>
+    <text x="135" y="460" class="dfd-text text-[10px] font-semibold">(Legal Seeker)</text>
+    <text x="135" y="490" class="dfd-text text-[9px] fill-neutral-700">&bull; Files Complaints</text>
+    <text x="135" y="505" class="dfd-text text-[9px] fill-neutral-700">&bull; Selects Lawyers</text>
+  </g>
+
+  <!-- Flows: CLIENT <-> SYSTEM -->
+  <!-- 1. Registration & Login -->
+  <path d="M 210 405 L 540 405" class="dfd-line" marker-end="url(#arrow)" />
+  <rect x="290" y="395" width="160" height="16" fill="#ffffff" />
+  <text x="370" y="403" class="flow-label">Credentials &amp; Registration Info</text>
+
+  <!-- 2. Complaint & Supporting Documents -->
+  <path d="M 210 435 L 540 435" class="dfd-line" marker-end="url(#arrow)" />
+  <rect x="280" y="425" width="180" height="16" fill="#ffffff" />
+  <text x="370" y="433" class="flow-label">Complaint Details &amp; Evidence Files</text>
+
+  <!-- 3. Lawyer Selection & Appointment Request -->
+  <path d="M 210 465 L 540 465" class="dfd-line" marker-end="url(#arrow)" />
+  <rect x="285" y="455" width="170" height="16" fill="#ffffff" />
+  <text x="370" y="463" class="flow-label">Lawyer Acceptance &amp; Slot Booking</text>
+
+  <!-- 4. Outputs to Client -->
+  <path d="M 540 495 L 210 495" class="dfd-line" marker-end="url(#arrow)" />
+  <rect x="260" y="485" width="220" height="16" fill="#ffffff" />
+  <text x="370" y="493" class="flow-label">Complaint Ref ID, Responding Lawyers &amp; Slots</text>
+
+  <!-- 5. Appointment Confirmation & AI Advice -->
+  <path d="M 540 525 L 210 525" class="dfd-line" marker-end="url(#arrow)" />
+  <rect x="270" y="515" width="200" height="16" fill="#ffffff" />
+  <text x="370" y="523" class="flow-label">Booking Confirmed, Alerts &amp; AI Analysis</text>
+
+
+  <!-- ==================================================== -->
+  <!-- EXTERNAL ENTITY 2: LAWYER (RIGHT)                    -->
+  <!-- ==================================================== -->
+  <g id="entity-lawyer">
+    <rect x="1190" y="390" width="150" height="140" class="entity-rect" />
+    <text x="1265" y="430" class="dfd-title">LAWYER</text>
+    <text x="1265" y="460" class="dfd-text text-[10px] font-semibold">(Legal Advocate)</text>
+    <text x="1265" y="490" class="dfd-text text-[9px] fill-neutral-700">&bull; Evaluates Cases</text>
+    <text x="1265" y="505" class="dfd-text text-[9px] fill-neutral-700">&bull; Manages Slots</text>
+  </g>
+
+  <!-- Flows: LAWYER <-> SYSTEM -->
+  <!-- 1. Registration & Bar Credentials -->
+  <path d="M 1190 405 L 860 405" class="dfd-line" marker-end="url(#arrow)" />
+  <rect x="945" y="395" width="170" height="16" fill="#ffffff" />
+  <text x="1030" y="403" class="flow-label">Bar Council Reg &amp; Profile Details</text>
+
+  <!-- 2. Case Evaluation (Accept / Reject) -->
+  <path d="M 1190 435 L 860 435" class="dfd-line" marker-end="url(#arrow)" />
+  <rect x="935" y="425" width="190" height="16" fill="#ffffff" />
+  <text x="1030" y="433" class="flow-label">Case Decision &amp; Strategy Consultation Note</text>
+
+  <!-- 3. Availability Slots -->
+  <path d="M 1190 465 L 860 465" class="dfd-line" marker-end="url(#arrow)" />
+  <rect x="955" y="455" width="150" height="16" fill="#ffffff" />
+  <text x="1030" y="463" class="flow-label">Available Consultation Slots</text>
+
+  <!-- 4. Outputs to Lawyer -->
+  <path d="M 860 495 L 1190 495" class="dfd-line" marker-end="url(#arrow)" />
+  <rect x="930" y="485" width="200" height="16" fill="#ffffff" />
+  <text x="1030" y="493" class="flow-label">Filtered Case Requests &amp; Client Details</text>
+
+  <!-- 5. Appointment Notifications -->
+  <path d="M 860 525 L 1190 525" class="dfd-line" marker-end="url(#arrow)" />
+  <rect x="945" y="515" width="170" height="16" fill="#ffffff" />
+  <text x="1030" y="523" class="flow-label">Confirmed Appointments &amp; Alerts</text>
+
+
+  <!-- ==================================================== -->
+  <!-- EXTERNAL ENTITY 3: ADMINISTRATOR (TOP)               -->
+  <!-- ==================================================== -->
+  <g id="entity-admin">
+    <rect x="610" y="140" width="180" height="80" class="entity-rect" />
+    <text x="700" y="165" class="dfd-title">ADMINISTRATOR</text>
+    <text x="700" y="185" class="dfd-text text-[10px] font-semibold">(System Oversight)</text>
+    <text x="700" y="202" class="dfd-text text-[9px] fill-neutral-700">Verifies Lawyers &amp; Audit Logs</text>
+  </g>
+
+  <!-- Flows: ADMIN <-> SYSTEM -->
+  <!-- Verification Actions -->
+  <path d="M 670 220 L 670 360" class="dfd-line" marker-end="url(#arrow)" />
+  <rect x="550" y="275" width="115" height="28" fill="#ffffff" />
+  <text x="607" y="284" class="flow-label">Verification Decisions</text>
+  <text x="607" y="296" class="flow-label">&amp; Moderation Controls</text>
+
+  <!-- System Reports -->
+  <path d="M 730 360 L 730 220" class="dfd-line" marker-end="url(#arrow)" />
+  <rect x="735" y="275" width="115" height="28" fill="#ffffff" />
+  <text x="792" y="284" class="flow-label">Pending Lawyers,</text>
+  <text x="792" y="296" class="flow-label">Analytics &amp; Audit Logs</text>
+
+
+  <!-- ==================================================== -->
+  <!-- EXTERNAL ENTITY 4: AI LLM SERVICE (BOTTOM)           -->
+  <!-- ==================================================== -->
+  <g id="entity-ai">
+    <rect x="600" y="700" width="200" height="85" class="entity-rect" />
+    <text x="700" y="725" class="dfd-title">AI LLM SERVICE</text>
+    <text x="700" y="745" class="dfd-text text-[10px] font-semibold">(Google Gemini / Demo Mode)</text>
+    <text x="700" y="763" class="dfd-text text-[9px] fill-neutral-700">Legal Classification &amp; Comparison</text>
+  </g>
+
+  <!-- Flows: SYSTEM <-> AI -->
+  <!-- Prompts to AI -->
+  <path d="M 670 560 L 670 700" class="dfd-line" marker-end="url(#arrow)" />
+  <rect x="545" y="615" width="120" height="28" fill="#ffffff" />
+  <text x="605" y="624" class="flow-label">Case Description,</text>
+  <text x="605" y="636" class="flow-label">Facts &amp; Lawyer Profiles</text>
+
+  <!-- Response from AI -->
+  <path d="M 730 700 L 730 560" class="dfd-line" marker-end="url(#arrow)" />
+  <rect x="735" y="615" width="120" height="28" fill="#ffffff" />
+  <text x="795" y="624" class="flow-label">Legal Category Advice,</text>
+  <text x="795" y="636" class="flow-label">Comparative Ranking</text>
+
+  <!-- FOOTER BLOCK -->
+  <text x="700" y="875" text-anchor="middle" fill="#000000" font-size="11" font-weight="700">MCA MAJOR PROJECT &bull; JURISLINK ARCHITECTURE &bull; DFD LEVEL 0 (CONTEXT LEVEL)</text>
+</svg>

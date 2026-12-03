@@ -1,0 +1,26 @@
+{
+  "name": "jurislink-platform",
+  "version": "1.0.0",
+  "description": "AI-Based Lawyer-Client Communication and Consultation Management System",
+  "scripts": {
+    "server": "npm start --prefix server",
+    "server:dev": "npm run dev --prefix server",
+    "client": "npm run dev --prefix client",
+    "seed": "npm run seed --prefix server",
+    "test:server": "npm test --prefix server",
+    "build:client": "npm run build --prefix client"
+  },
+  "keywords": [
+    "lawyer",
+    "client",
+    "legal-tech",
+    "ai",
+    "consultation",
+    "mca-project"
+  ],
+  "author": "Antigravity Engineering",
+  "license": "ISC",
+  "dependencies": {
+    "docx": "^9.15.2"
+  }
+}

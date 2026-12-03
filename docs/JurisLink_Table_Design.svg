@@ -1,0 +1,406 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1650 1280" width="1650" height="1280" style="background-color: #ffffff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+  <defs>
+    <style>
+      .schema-card { fill: #ffffff; stroke: #000000; stroke-width: 2px; }
+      .card-header { fill: #f8fafc; stroke: #000000; stroke-width: 1.5px; }
+      .pk-row { fill: #ffffff; }
+      .fk-row { fill: #ffffff; }
+      .rel-line { stroke: #000000; stroke-width: 1.6px; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .table-title { fill: #000000; font-size: 12px; font-weight: 800; letter-spacing: 0.5px; text-anchor: middle; dominant-baseline: central; }
+      .col-pk { fill: #000000; font-size: 10px; font-weight: 800; dominant-baseline: central; }
+      .col-fk { fill: #000000; font-size: 10px; font-weight: 700; dominant-baseline: central; }
+      .col-text { fill: #000000; font-size: 10px; font-weight: 500; dominant-baseline: central; }
+      .type-text { fill: #334155; font-size: 9px; font-weight: 600; text-anchor: end; dominant-baseline: central; }
+      .key-tag { fill: #000000; font-size: 8.5px; font-weight: 800; dominant-baseline: central; }
+    </style>
+    <marker id="crow-one" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 0 9 M 4 1 L 4 9" stroke="#000000" stroke-width="1.5" fill="none" />
+    </marker>
+    <marker id="crow-many" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 6 L 0 11 M 10 1 L 10 11" stroke="#000000" stroke-width="1.5" fill="none" />
+    </marker>
+  </defs>
+
+  <!-- ==================================================== -->
+  <!-- HEADER BLOCK                                         -->
+  <!-- ==================================================== -->
+  <text x="825" y="36" text-anchor="middle" fill="#000000" font-size="20" font-weight="900" letter-spacing="0.5">JURISLINK: AI-BASED LAWYER–CLIENT CONSULTATION SYSTEM</text>
+  <text x="825" y="58" text-anchor="middle" fill="#000000" font-size="12" font-weight="700" letter-spacing="1.2">DATABASE TABLE DESIGN &bull; RELATIONAL SCHEMA &amp; DATA DICTIONARY</text>
+  <line x1="50" y1="72" x2="1600" y2="72" stroke="#000000" stroke-width="2" />
+
+  <!-- ==================================================== -->
+  <!-- RELATIONSHIP CONNECTOR LINES (CRISP, BLACK)          -->
+  <!-- ==================================================== -->
+
+  <!-- USERS -> LAWYER_PROFILES (1:1) -->
+  <path d="M 340 180 L 450 180" class="rel-line" marker-start="url(#crow-one)" marker-end="url(#crow-one)" />
+
+  <!-- USERS -> COMPLAINTS (1:N) -->
+  <path d="M 340 220 L 410 220 L 410 80 L 850 80 L 850 140 L 880 140" class="rel-line" marker-start="url(#crow-one)" marker-end="url(#crow-many)" />
+
+  <!-- LAWYER_PROFILES -> AVAILABILITY_SLOTS (1:N) -->
+  <path d="M 610 390 L 610 470" class="rel-line" marker-start="url(#crow-one)" marker-end="url(#crow-many)" />
+
+  <!-- COMPLAINTS -> CASE_RESPONSES (1:N) -->
+  <path d="M 1200 160 L 1310 160" class="rel-line" marker-start="url(#crow-one)" marker-end="url(#crow-many)" />
+
+  <!-- LAWYER_PROFILES -> CASE_RESPONSES (1:N) -->
+  <path d="M 770 240 L 850 240 L 850 430 L 1280 430 L 1280 200 L 1310 200" class="rel-line" marker-start="url(#crow-one)" marker-end="url(#crow-many)" />
+
+  <!-- COMPLAINTS -> APPOINTMENTS (1:1) -->
+  <path d="M 1040 400 L 1040 480" class="rel-line" marker-start="url(#crow-one)" marker-end="url(#crow-one)" />
+
+  <!-- AVAILABILITY_SLOTS -> APPOINTMENTS (1:1) -->
+  <path d="M 760 550 L 880 550" class="rel-line" marker-start="url(#crow-one)" marker-end="url(#crow-one)" />
+
+  <!-- USERS -> CHAT_SESSIONS (1:N) -->
+  <path d="M 200 360 L 200 470" class="rel-line" marker-start="url(#crow-one)" marker-end="url(#crow-many)" />
+
+  <!-- COMPLAINTS -> LAWYER_SELECTIONS (1:1) -->
+  <path d="M 1200 280 L 1260 280 L 1260 480 L 1310 480" class="rel-line" marker-start="url(#crow-one)" marker-end="url(#crow-one)" />
+
+  <!-- USERS -> NOTIFICATIONS (1:N) -->
+  <path d="M 170 360 L 170 940 L 380 940" class="rel-line" marker-start="url(#crow-one)" marker-end="url(#crow-many)" />
+
+  <!-- USERS -> AUDIT_LOGS (1:N) -->
+  <path d="M 150 360 L 150 1120 L 940 1120" class="rel-line" marker-start="url(#crow-one)" marker-end="url(#crow-many)" />
+
+
+  <!-- ==================================================== -->
+  <!-- TABLE 1: USERS                                       -->
+  <!-- ==================================================== -->
+  <g id="table-users">
+    <rect x="60" y="90" width="280" height="270" class="schema-card" />
+    <rect x="60" y="90" width="280" height="28" class="card-header" />
+    <text x="200" y="104" class="table-title">USERS (Authentication / RBAC)</text>
+    
+    <!-- Columns -->
+    <line x1="60" y1="140" x2="340" y2="140" stroke="#000000" stroke-width="1" />
+    <text x="75" y="126" class="col-pk">PK  _id</text>
+    <text x="325" y="126" class="type-text">ObjectId [NOT NULL]</text>
+
+    <text x="75" y="156" class="col-text">name</text>
+    <text x="325" y="156" class="type-text">String(100) [REQ]</text>
+
+    <text x="75" y="180" class="col-text">email</text>
+    <text x="325" y="180" class="type-text">String [UNIQUE, REQ]</text>
+
+    <text x="75" y="204" class="col-text">phone</text>
+    <text x="325" y="204" class="type-text">String [NOT NULL]</text>
+
+    <text x="75" y="228" class="col-text">password (Hash)</text>
+    <text x="325" y="228" class="type-text">String (bcrypt) [REQ]</text>
+
+    <text x="75" y="252" class="col-text">role</text>
+    <text x="325" y="252" class="type-text">Enum (client/lawyer/admin)</text>
+
+    <text x="75" y="276" class="col-text">status</text>
+    <text x="325" y="276" class="type-text">Enum (active/suspended)</text>
+
+    <text x="75" y="300" class="col-text">suspensionReason</text>
+    <text x="325" y="300" class="type-text">String [OPT]</text>
+
+    <text x="75" y="324" class="col-text">createdAt / updatedAt</text>
+    <text x="325" y="324" class="type-text">DateTime [AUTO]</text>
+  </g>
+
+
+  <!-- ==================================================== -->
+  <!-- TABLE 2: LAWYER_PROFILES                             -->
+  <!-- ==================================================== -->
+  <g id="table-lawyerprofiles">
+    <rect x="450" y="90" width="320" height="300" class="schema-card" />
+    <rect x="450" y="90" width="320" height="28" class="card-header" />
+    <text x="610" y="104" class="table-title">LAWYER_PROFILES (Professional Details)</text>
+    
+    <line x1="450" y1="140" x2="770" y2="140" stroke="#000000" stroke-width="1" />
+    <text x="465" y="126" class="col-pk">PK  _id</text>
+    <text x="755" y="126" class="type-text">ObjectId [NOT NULL]</text>
+
+    <text x="465" y="156" class="col-fk">FK  user</text>
+    <text x="755" y="156" class="type-text">ObjectId &rarr; Users [UNIQUE]</text>
+
+    <text x="465" y="180" class="col-text">barRegistrationNumber</text>
+    <text x="755" y="180" class="type-text">String [UNIQUE, REQ]</text>
+
+    <text x="465" y="204" class="col-text">specialization</text>
+    <text x="755" y="204" class="type-text">Enum (9 Legal Categories)</text>
+
+    <text x="465" y="228" class="col-text">qualifications</text>
+    <text x="755" y="228" class="type-text">String [NOT NULL]</text>
+
+    <text x="465" y="252" class="col-text">yearsOfExperience</text>
+    <text x="755" y="252" class="type-text">Number [MIN: 0]</text>
+
+    <text x="465" y="276" class="col-text">consultationFee</text>
+    <text x="755" y="276" class="type-text">Number [INR, NOT NULL]</text>
+
+    <text x="465" y="300" class="col-text">location (city, state)</text>
+    <text x="755" y="300" class="type-text">Object [Strings, REQ]</text>
+
+    <text x="465" y="324" class="col-text">isApproved (Admin Badge)</text>
+    <text x="755" y="324" class="type-text">Boolean [DEFAULT: false]</text>
+
+    <text x="465" y="348" class="col-text">bio / profilePicture</text>
+    <text x="755" y="348" class="type-text">String [OPT]</text>
+  </g>
+
+
+  <!-- ==================================================== -->
+  <!-- TABLE 3: COMPLAINTS                                  -->
+  <!-- ==================================================== -->
+  <g id="table-complaints">
+    <rect x="880" y="90" width="320" height="310" class="schema-card" />
+    <rect x="880" y="90" width="320" height="28" class="card-header" />
+    <text x="1040" y="104" class="table-title">COMPLAINTS (Legal Case Records)</text>
+
+    <line x1="880" y1="140" x2="1200" y2="140" stroke="#000000" stroke-width="1" />
+    <text x="895" y="126" class="col-pk">PK  _id</text>
+    <text x="1185" y="126" class="type-text">ObjectId [NOT NULL]</text>
+
+    <text x="895" y="156" class="col-text">referenceId</text>
+    <text x="1185" y="156" class="type-text">String (CMP-XXXX) [UNIQUE]</text>
+
+    <text x="895" y="180" class="col-fk">FK  client</text>
+    <text x="1185" y="180" class="type-text">ObjectId &rarr; Users [NOT NULL]</text>
+
+    <text x="895" y="204" class="col-text">title / description</text>
+    <text x="1185" y="204" class="type-text">String(200) / Text [REQ]</text>
+
+    <text x="895" y="228" class="col-text">legalCategory</text>
+    <text x="1185" y="228" class="type-text">Enum (9 Legal Categories)</text>
+
+    <text x="895" y="252" class="col-text">urgency</text>
+    <text x="1185" y="252" class="type-text">Enum (low/med/high/crit)</text>
+
+    <text x="895" y="276" class="col-text">city / state</text>
+    <text x="1185" y="276" class="type-text">String / String [REQ]</text>
+
+    <text x="895" y="300" class="col-text">status</text>
+    <text x="1185" y="300" class="type-text">Enum (pending/accepted/etc)</text>
+
+    <text x="895" y="324" class="col-text">supportingDocuments[]</text>
+    <text x="1185" y="324" class="type-text">Array&lt;FileObj&gt; [Multer]</text>
+
+    <text x="895" y="348" class="col-fk">FK  selectedLawyer</text>
+    <text x="1185" y="348" class="type-text">ObjectId &rarr; LawyerProfile</text>
+  </g>
+
+
+  <!-- ==================================================== -->
+  <!-- TABLE 4: CASE_RESPONSES                              -->
+  <!-- ==================================================== -->
+  <g id="table-caseresponses">
+    <rect x="1310" y="90" width="280" height="220" class="schema-card" />
+    <rect x="1310" y="90" width="280" height="28" class="card-header" />
+    <text x="1450" y="104" class="table-title">CASE_RESPONSES (Evaluations)</text>
+
+    <line x1="1310" y1="140" x2="1590" y2="140" stroke="#000000" stroke-width="1" />
+    <text x="1325" y="126" class="col-pk">PK  _id</text>
+    <text x="1575" y="126" class="type-text">ObjectId [NOT NULL]</text>
+
+    <text x="1325" y="156" class="col-fk">FK  complaint</text>
+    <text x="1575" y="156" class="type-text">ObjectId &rarr; Complaints</text>
+
+    <text x="1325" y="180" class="col-fk">FK  lawyer</text>
+    <text x="1575" y="180" class="type-text">ObjectId &rarr; LawyerProfiles</text>
+
+    <text x="1325" y="204" class="col-text">status</text>
+    <text x="1575" y="204" class="type-text">Enum (accepted/rejected)</text>
+
+    <text x="1325" y="228" class="col-text">message (Strategy Note)</text>
+    <text x="1575" y="228" class="type-text">String [OPTIONAL]</text>
+
+    <text x="1325" y="252" class="col-text">createdAt</text>
+    <text x="1575" y="252" class="type-text">DateTime [AUTO]</text>
+  </g>
+
+
+  <!-- ==================================================== -->
+  <!-- TABLE 5: AVAILABILITY_SLOTS                          -->
+  <!-- ==================================================== -->
+  <g id="table-slots">
+    <rect x="450" y="470" width="310" height="230" class="schema-card" />
+    <rect x="450" y="470" width="310" height="28" class="card-header" />
+    <text x="605" y="484" class="table-title">AVAILABILITY_SLOTS (Calendar)</text>
+
+    <line x1="450" y1="520" x2="760" y2="520" stroke="#000000" stroke-width="1" />
+    <text x="465" y="506" class="col-pk">PK  _id</text>
+    <text x="745" y="506" class="type-text">ObjectId [NOT NULL]</text>
+
+    <text x="465" y="536" class="col-fk">FK  lawyer</text>
+    <text x="745" y="536" class="type-text">ObjectId &rarr; LawyerProfiles</text>
+
+    <text x="465" y="560" class="col-text">date</text>
+    <text x="745" y="560" class="type-text">String (YYYY-MM-DD)</text>
+
+    <text x="465" y="584" class="col-text">startTime / endTime</text>
+    <text x="745" y="584" class="type-text">String (HH:mm) / String</text>
+
+    <text x="465" y="608" class="col-text">isBooked</text>
+    <text x="745" y="608" class="type-text">Boolean [DEFAULT: false]</text>
+
+    <text x="465" y="632" class="col-fk">FK  bookedBy (Client)</text>
+    <text x="745" y="632" class="type-text">ObjectId &rarr; Users [NULLABLE]</text>
+
+    <text x="465" y="656" class="col-text">createdAt / updatedAt</text>
+    <text x="745" y="656" class="type-text">DateTime [AUTO]</text>
+  </g>
+
+
+  <!-- ==================================================== -->
+  <!-- TABLE 6: APPOINTMENTS                                -->
+  <!-- ==================================================== -->
+  <g id="table-appointments">
+    <rect x="880" y="480" width="330" height="300" class="schema-card" />
+    <rect x="880" y="480" width="330" height="28" class="card-header" />
+    <text x="1045" y="494" class="table-title">APPOINTMENTS (Consultations)</text>
+
+    <line x1="880" y1="530" x2="1210" y2="530" stroke="#000000" stroke-width="1" />
+    <text x="895" y="516" class="col-pk">PK  _id</text>
+    <text x="1195" y="516" class="type-text">ObjectId [NOT NULL]</text>
+
+    <text x="895" y="546" class="col-text">referenceId</text>
+    <text x="1195" y="546" class="type-text">String (APT-XXXX) [UNIQUE]</text>
+
+    <text x="895" y="570" class="col-fk">FK  client</text>
+    <text x="1195" y="570" class="type-text">ObjectId &rarr; Users [NOT NULL]</text>
+
+    <text x="895" y="594" class="col-fk">FK  lawyer</text>
+    <text x="1195" y="594" class="type-text">ObjectId &rarr; LawyerProfiles</text>
+
+    <text x="895" y="618" class="col-fk">FK  complaint</text>
+    <text x="1195" y="618" class="type-text">ObjectId &rarr; Complaints</text>
+
+    <text x="895" y="642" class="col-fk">FK  slot</text>
+    <text x="1195" y="642" class="type-text">ObjectId &rarr; AvailabilitySlots</text>
+
+    <text x="895" y="666" class="col-text">appointmentDate / time</text>
+    <text x="1195" y="666" class="type-text">Date / Time strings</text>
+
+    <text x="895" y="690" class="col-text">consultationFee</text>
+    <text x="1195" y="690" class="type-text">Number [INR, REQ]</text>
+
+    <text x="895" y="714" class="col-text">status</text>
+    <text x="1195" y="714" class="type-text">Enum (confirmed/completed/etc)</text>
+
+    <text x="895" y="738" class="col-text">meetingType</text>
+    <text x="1195" y="738" class="type-text">Enum (video/in_person/phone)</text>
+  </g>
+
+
+  <!-- ==================================================== -->
+  <!-- TABLE 7: LAWYER_SELECTIONS                           -->
+  <!-- ==================================================== -->
+  <g id="table-selections">
+    <rect x="1310" y="420" width="280" height="210" class="schema-card" />
+    <rect x="1310" y="420" width="280" height="28" class="card-header" />
+    <text x="1450" y="434" class="table-title">LAWYER_SELECTIONS (Choice)</text>
+
+    <line x1="1310" y1="470" x2="1590" y2="470" stroke="#000000" stroke-width="1" />
+    <text x="1325" y="456" class="col-pk">PK  _id</text>
+    <text x="1575" y="456" class="type-text">ObjectId [NOT NULL]</text>
+
+    <text x="1325" y="486" class="col-fk">FK  complaint</text>
+    <text x="1575" y="486" class="type-text">ObjectId &rarr; Complaints [1:1]</text>
+
+    <text x="1325" y="510" class="col-fk">FK  client</text>
+    <text x="1575" y="510" class="type-text">ObjectId &rarr; Users</text>
+
+    <text x="1325" y="534" class="col-fk">FK  lawyer</text>
+    <text x="1575" y="534" class="type-text">ObjectId &rarr; LawyerProfiles</text>
+
+    <text x="1325" y="558" class="col-text">selectedAt</text>
+    <text x="1575" y="558" class="type-text">DateTime [DEFAULT: NOW]</text>
+  </g>
+
+
+  <!-- ==================================================== -->
+  <!-- TABLE 8: CHAT_SESSIONS                               -->
+  <!-- ==================================================== -->
+  <g id="table-chat">
+    <rect x="60" y="470" width="280" height="230" class="schema-card" />
+    <rect x="60" y="470" width="280" height="28" class="card-header" />
+    <text x="200" y="484" class="table-title">CHAT_SESSIONS (AI Assistant)</text>
+
+    <line x1="60" y1="520" x2="340" y2="520" stroke="#000000" stroke-width="1" />
+    <text x="75" y="506" class="col-pk">PK  _id</text>
+    <text x="325" y="506" class="type-text">ObjectId [NOT NULL]</text>
+
+    <text x="75" y="536" class="col-fk">FK  client</text>
+    <text x="325" y="536" class="type-text">ObjectId &rarr; Users [REQ]</text>
+
+    <text x="75" y="560" class="col-fk">FK  complaint</text>
+    <text x="325" y="560" class="type-text">ObjectId &rarr; Complaints [OPT]</text>
+
+    <text x="75" y="584" class="col-text">suggestedCategory</text>
+    <text x="325" y="584" class="type-text">String (AI Classified)</text>
+
+    <text x="75" y="608" class="col-text">messages[] (Role, Text)</text>
+    <text x="325" y="608" class="type-text">Array&lt;MessageObj&gt;</text>
+
+    <text x="75" y="632" class="col-text">comparedLawyers[]</text>
+    <text x="325" y="632" class="type-text">Array&lt;LawyerProfileId&gt;</text>
+  </g>
+
+
+  <!-- ==================================================== -->
+  <!-- TABLE 9: NOTIFICATIONS                               -->
+  <!-- ==================================================== -->
+  <g id="table-notifications">
+    <rect x="380" y="860" width="340" height="230" class="schema-card" />
+    <rect x="380" y="860" width="340" height="28" class="card-header" />
+    <text x="550" y="874" class="table-title">NOTIFICATIONS (Real-Time Socket Alerts)</text>
+
+    <line x1="380" y1="910" x2="720" y2="910" stroke="#000000" stroke-width="1" />
+    <text x="395" y="896" class="col-pk">PK  _id</text>
+    <text x="705" y="896" class="type-text">ObjectId [NOT NULL]</text>
+
+    <text x="395" y="926" class="col-fk">FK  recipient</text>
+    <text x="705" y="926" class="type-text">ObjectId &rarr; Users [INDEX]</text>
+
+    <text x="395" y="950" class="col-text">title / message</text>
+    <text x="705" y="950" class="type-text">String / String [REQ]</text>
+
+    <text x="395" y="974" class="col-text">type</text>
+    <text x="705" y="974" class="type-text">Enum (complaint/booking/etc)</text>
+
+    <text x="395" y="998" class="col-text">read</text>
+    <text x="705" y="998" class="type-text">Boolean [DEFAULT: false]</text>
+
+    <text x="395" y="1022" class="col-text">relatedEntity (ID, model)</text>
+    <text x="705" y="1022" class="type-text">Object [Morph Ref]</text>
+  </g>
+
+
+  <!-- ==================================================== -->
+  <!-- TABLE 10: AUDIT_LOGS                                 -->
+  <!-- ==================================================== -->
+  <g id="table-auditlogs">
+    <rect x="940" y="860" width="340" height="230" class="schema-card" />
+    <rect x="940" y="860" width="340" height="28" class="card-header" />
+    <text x="1110" y="874" class="table-title">AUDIT_LOGS (System Platform Tracking)</text>
+
+    <line x1="940" y1="910" x2="1280" y2="910" stroke="#000000" stroke-width="1" />
+    <text x="955" y="896" class="col-pk">PK  _id</text>
+    <text x="1265" y="896" class="type-text">ObjectId [NOT NULL]</text>
+
+    <text x="955" y="926" class="col-fk">FK  user</text>
+    <text x="1265" y="926" class="type-text">ObjectId &rarr; Users [NULLABLE]</text>
+
+    <text x="955" y="950" class="col-text">action</text>
+    <text x="1265" y="950" class="type-text">String [INDEX, REQ]</text>
+
+    <text x="955" y="974" class="col-text">details</text>
+    <text x="1265" y="974" class="type-text">Mixed (JSON Object)</text>
+
+    <text x="955" y="998" class="col-text">ipAddress / userAgent</text>
+    <text x="1265" y="998" class="type-text">String / String</text>
+
+    <text x="955" y="1022" class="col-text">timestamp</text>
+    <text x="1265" y="1022" class="type-text">DateTime [INDEX, NOW]</text>
+  </g>
+
+  <!-- FOOTER BLOCK -->
+  <text x="825" y="1245" text-anchor="middle" fill="#000000" font-size="11" font-weight="700">MCA MAJOR PROJECT &bull; JURISLINK DATABASE ARCHITECTURE &bull; RELATIONAL SCHEMA SPECIFICATION</text>
+</svg>
