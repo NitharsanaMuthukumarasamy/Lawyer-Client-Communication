@@ -173,10 +173,10 @@ const LawyerDashboard = () => {
             {incomingComplaints.slice(0, 3).map((comp) => (
               <div
                 key={comp._id}
-                className="p-5 hover:bg-slate-50/60 transition-colors flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
+                className="p-5 hover:bg-slate-50/60 transition-colors flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 overflow-hidden"
               >
-                <div className="space-y-1">
-                  <div className="flex items-center space-x-2">
+                <div className="space-y-1 min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2">
                     <span className="font-mono text-xs font-bold text-navy-950 bg-slate-100 px-2 py-0.5 rounded">
                       {comp.referenceId}
                     </span>
@@ -184,8 +184,13 @@ const LawyerDashboard = () => {
                     <span className="text-[11px] text-slate-400">
                       Filed on {new Date(comp.createdAt).toLocaleDateString()}
                     </span>
+                    {comp.supportingDocuments && comp.supportingDocuments.length > 0 && (
+                      <span className="text-[11px] font-semibold text-navy-800 bg-navy-50 px-2 py-0.5 rounded border border-navy-200">
+                        {comp.supportingDocuments.length} Document(s)
+                      </span>
+                    )}
                   </div>
-                  <h3 className="text-sm font-semibold text-slate-900">{comp.title}</h3>
+                  <h3 className="text-sm font-semibold text-slate-900 break-words [overflow-wrap:anywhere]">{comp.title}</h3>
                   <div className="text-xs text-slate-500">
                     Jurisdiction: {comp.city}, {comp.state} | Category: {comp.legalCategory}
                   </div>

@@ -3,7 +3,6 @@ import {
   Briefcase,
   ShieldCheck,
   MapPin,
-  IndianRupee,
   Save,
   CheckCircle,
   AlertCircle,
@@ -21,7 +20,6 @@ const LawyerProfilePage = () => {
     yearsOfExperience: '',
     city: '',
     state: '',
-    consultationFee: '',
     bio: '',
     isAvailable: true,
   });
@@ -49,7 +47,6 @@ const LawyerProfilePage = () => {
         yearsOfExperience: lawyerProfile.yearsOfExperience || '',
         city: lawyerProfile.location?.city || '',
         state: lawyerProfile.location?.state || '',
-        consultationFee: lawyerProfile.consultationFee || '',
         bio: lawyerProfile.bio || '',
         isAvailable: lawyerProfile.isAvailable !== undefined ? lawyerProfile.isAvailable : true,
       });
@@ -74,7 +71,6 @@ const LawyerProfilePage = () => {
       const res = await api.patch('/lawyer/profile', {
         ...formData,
         yearsOfExperience: Number(formData.yearsOfExperience),
-        consultationFee: Number(formData.consultationFee),
       });
 
       if (res.data.success) {
@@ -96,7 +92,7 @@ const LawyerProfilePage = () => {
           Chambers & Practice Management
         </h1>
         <p className="mt-1 text-xs text-slate-500">
-          Update your public profile, fee schedule, jurisdiction, and consultation availability.
+          Update your public profile, jurisdiction, and consultation availability.
         </p>
       </div>
 
@@ -180,21 +176,6 @@ const LawyerProfilePage = () => {
               name="yearsOfExperience"
               required
               value={formData.yearsOfExperience}
-              onChange={handleChange}
-              className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-navy-900"
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
-              Initial Consultation Fee (₹ INR) *
-            </label>
-            <input
-              type="number"
-              min="0"
-              name="consultationFee"
-              required
-              value={formData.consultationFee}
               onChange={handleChange}
               className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-navy-900"
             />

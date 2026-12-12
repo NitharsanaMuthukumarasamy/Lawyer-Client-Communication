@@ -71,6 +71,19 @@ exports.bookAppointment = async (req, res, next) => {
 
     const referenceId = generateAppointmentRefId();
 
+    const resolvedMeetingType = meetingType || 'video';
+    let generatedMeetingLink = '';
+    if (resolvedMeetingType === 'in_person') {
+      generatedMeetingLink = `Chambers of Adv. ${lawyer.user?.name}, ${lawyer.location.city}`;
+    } else if (resolvedMeetingType === 'video') {
+      const whatsappMsg = encodeURIComponent(
+        `Hello, joining JurisLink Video Consultation (${referenceId}) for Case ${complaint.referenceId}.`
+      );
+      generatedMeetingLink = `https://wa.me/919361115086?text=${whatsappMsg}`;
+    } else {
+      generatedMeetingLink = `tel:+919361115086`;
+    }
+
     // 4. Create appointment
     const appointment = await Appointment.create({
       referenceId,
@@ -83,8 +96,8 @@ exports.bookAppointment = async (req, res, next) => {
       endTime: claimedSlot.endTime,
       consultationFee: lawyer.consultationFee,
       status: 'confirmed',
-      meetingType: meetingType || 'video',
-      meetingLink: meetingType === 'in_person' ? `Chambers of Adv. ${lawyer.user?.name}, ${lawyer.location.city}` : `https://jurislink.legal/meet/${referenceId}`,
+      meetingType: resolvedMeetingType,
+      meetingLink: generatedMeetingLink,
       notes: notes || '',
     });
 

@@ -119,9 +119,9 @@ const MyComplaintsPage = () => {
           {filteredComplaints.map((c) => (
             <div
               key={c._id}
-              className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs hover:border-slate-300 transition-all flex flex-col lg:flex-row lg:items-center justify-between gap-6"
+              className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs hover:border-slate-300 transition-all flex flex-col lg:flex-row lg:items-center justify-between gap-6 overflow-hidden"
             >
-              <div className="space-y-2 max-w-2xl">
+              <div className="space-y-2 max-w-2xl min-w-0 flex-1">
                 <div className="flex items-center space-x-2.5 flex-wrap gap-y-1">
                   <span className="font-mono text-xs font-bold text-navy-950 bg-slate-100 px-2.5 py-0.5 rounded">
                     {c.referenceId}
@@ -135,11 +135,11 @@ const MyComplaintsPage = () => {
                   </span>
                 </div>
 
-                <h3 className="text-base font-serif font-bold text-slate-900">
+                <h3 className="text-base font-serif font-bold text-slate-900 break-words [overflow-wrap:anywhere]">
                   {c.title}
                 </h3>
 
-                <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">
+                <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed break-words [overflow-wrap:anywhere]">
                   {c.description}
                 </p>
 

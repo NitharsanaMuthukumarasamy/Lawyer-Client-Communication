@@ -34,7 +34,7 @@ exports.getIncomingComplaints = async (req, res, next) => {
         { state: lawyer.location.state },
       ],
     })
-      .select('referenceId title legalCategory description city state urgency createdAt status responseCount')
+      .select('referenceId title legalCategory description city state urgency createdAt status responseCount supportingDocuments')
       .sort({ createdAt: -1 });
 
     res.status(200).json({

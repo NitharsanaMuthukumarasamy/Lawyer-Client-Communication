@@ -11,8 +11,17 @@ import {
   ExternalLink,
   MapPin,
   FileText,
-  IndianRupee,
+  Phone,
 } from 'lucide-react';
+
+const WHATSAPP_VIDEO_NUMBER = '919361115086';
+
+const getWhatsAppVideoUrl = (apt) => {
+  const msg = encodeURIComponent(
+    `Hello, joining JurisLink Video Consultation (${apt.referenceId}) on ${apt.appointmentDate} at ${apt.startTime}.`
+  );
+  return `https://wa.me/${WHATSAPP_VIDEO_NUMBER}?text=${msg}`;
+};
 import api from '../../services/api';
 import Badge from '../../components/common/Badge';
 import Modal from '../../components/common/Modal';
@@ -130,22 +139,6 @@ const ClientAppointmentsPage = () => {
     }
   };
 
-  const handleMarkComplete = async (aptId) => {
-    if (!window.confirm('Mark this legal consultation as successfully concluded?')) {
-      return;
-    }
-
-    try {
-      const res = await api.patch(`/appointments/${aptId}/complete`);
-      if (res.data.success) {
-        fetchAppointments();
-      }
-    } catch (err) {
-      console.error('Complete failed:', err);
-      alert(err.response?.data?.message || 'Failed to complete appointment.');
-    }
-  };
-
   const filteredAppointments = appointments.filter((a) => {
     if (filter === 'All') return true;
     return a.status.toLowerCase() === filter.toLowerCase();
@@ -241,7 +234,7 @@ const ClientAppointmentsPage = () => {
                     </div>
                   )}
 
-                  {/* Date, Time, Fee */}
+                  {/* Date & Time */}
                   <div className="flex items-center space-x-4 text-xs text-slate-600">
                     <div className="flex items-center space-x-1.5">
                       <Calendar className="w-3.5 h-3.5 text-slate-400" />
@@ -250,10 +243,6 @@ const ClientAppointmentsPage = () => {
                     <div className="flex items-center space-x-1.5">
                       <Clock className="w-3.5 h-3.5 text-slate-400" />
                       <strong className="text-slate-900">{apt.startTime} - {apt.endTime}</strong>
-                    </div>
-                    <div className="flex items-center space-x-1.5">
-                      <IndianRupee className="w-3.5 h-3.5 text-slate-400" />
-                      <strong className="text-navy-950 font-bold">₹{apt.consultationFee?.toLocaleString('en-IN')}</strong>
                     </div>
                   </div>
 
@@ -266,17 +255,34 @@ const ClientAppointmentsPage = () => {
 
                 {/* Actions / Meeting Link */}
                 <div className="flex flex-col sm:flex-row md:flex-col items-stretch sm:items-center md:items-end gap-2 pt-4 md:pt-0 border-t md:border-t-0 border-slate-100 shrink-0">
-                  {isConfirmed && apt.meetingLink && (
+                  {isConfirmed && apt.meetingType === 'video' && (
                     <a
-                      href={apt.meetingLink}
+                      href={getWhatsAppVideoUrl(apt)}
                       target="_blank"
                       rel="noreferrer"
+                      className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm flex items-center justify-center space-x-2 transition-all"
+                    >
+                      <Video className="w-4 h-4 text-white" />
+                      <span>WhatsApp Video Call</span>
+                      <ExternalLink className="w-3.5 h-3.5 opacity-80" />
+                    </a>
+                  )}
+
+                  {isConfirmed && apt.meetingType === 'phone' && (
+                    <a
+                      href="tel:+919361115086"
                       className="px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-xs shadow-sm flex items-center justify-center space-x-2 transition-all"
                     >
-                      <Video className="w-4 h-4 text-gold-400" />
-                      <span>Enter Consultation Room</span>
-                      <ExternalLink className="w-3.5 h-3.5 opacity-60" />
+                      <Phone className="w-4 h-4 text-gold-400" />
+                      <span>Call 9361115086</span>
                     </a>
+                  )}
+
+                  {isConfirmed && apt.meetingType === 'in_person' && apt.meetingLink && (
+                    <div className="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-medium flex items-center space-x-1.5">
+                      <MapPin className="w-3.5 h-3.5 text-navy-800 shrink-0" />
+                      <span>{apt.meetingLink}</span>
+                    </div>
                   )}
 
                   {isConfirmed && (
@@ -294,13 +300,6 @@ const ClientAppointmentsPage = () => {
                       >
                         <XCircle className="w-3 h-3" />
                         <span>Cancel</span>
-                      </button>
-                      <button
-                        onClick={() => handleMarkComplete(apt._id)}
-                        className="px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 hover:bg-emerald-100 text-xs font-semibold"
-                        title="Mark as completed after consultation"
-                      >
-                        Concluded
                       </button>
                     </div>
                   )}

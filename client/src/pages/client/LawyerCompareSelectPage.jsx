@@ -9,12 +9,13 @@ import {
   Calendar,
   Clock,
   MapPin,
-  IndianRupee,
   Briefcase,
   AlertCircle,
   ArrowRight,
   Info,
   Check,
+  Video,
+  ExternalLink,
 } from 'lucide-react';
 import api from '../../services/api';
 import Modal from '../../components/common/Modal';
@@ -40,6 +41,7 @@ const LawyerCompareSelectPage = () => {
   const [meetingType, setMeetingType] = useState('video');
   const [notes, setNotes] = useState('');
   const [bookingSuccess, setBookingSuccess] = useState(false);
+  const [confirmedAppointment, setConfirmedAppointment] = useState(null);
   const [bookingError, setBookingError] = useState('');
 
   const navigate = useNavigate();
@@ -140,6 +142,8 @@ const LawyerCompareSelectPage = () => {
   const openBookingModal = async (lawyer) => {
     setBookingLawyer(lawyer);
     setBookingModalOpen(true);
+    setBookingSuccess(false);
+    setConfirmedAppointment(null);
     setBookingError('');
     setSelectedSlotId(null);
     setSlotsLoading(true);
@@ -177,10 +181,8 @@ const LawyerCompareSelectPage = () => {
       });
 
       if (res.data.success) {
+        setConfirmedAppointment(res.data.appointment);
         setBookingSuccess(true);
-        setTimeout(() => {
-          navigate('/client/appointments');
-        }, 1500);
       }
     } catch (err) {
       console.error('Booking failed:', err);
@@ -268,7 +270,7 @@ const LawyerCompareSelectPage = () => {
                     </span>
                   </h2>
                   <p className="text-xs text-slate-400">
-                    Engineered without hallucinations — strictly compares verified Bar Council attributes, fees, trial experience, and jurisdiction.
+                    Engineered without hallucinations — strictly compares verified Bar Council attributes, trial experience, and jurisdiction.
                   </p>
                 </div>
               </div>
@@ -371,14 +373,10 @@ const LawyerCompareSelectPage = () => {
                       )}
 
                       {/* Attributes */}
-                      <div className="grid grid-cols-2 gap-2 text-xs py-3 border-y border-slate-100 mb-4">
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs py-3 border-y border-slate-100 mb-4">
                         <div className="bg-slate-50/60 p-2.5 rounded-xl border border-slate-100">
                           <span className="text-slate-400 block text-[10px]">Trial Practice</span>
                           <strong className="text-slate-900 font-bold">{lawyer.yearsOfExperience} Years</strong>
-                        </div>
-                        <div className="bg-slate-50/60 p-2.5 rounded-xl border border-slate-100">
-                          <span className="text-slate-400 block text-[10px]">Initial Fee</span>
-                          <strong className="text-navy-950 font-bold">₹{lawyer.consultationFee?.toLocaleString('en-IN')}</strong>
                         </div>
                         <div className="bg-slate-50/60 p-2.5 rounded-xl border border-slate-100">
                           <span className="text-slate-400 block text-[10px]">Jurisdiction</span>
@@ -442,13 +440,33 @@ const LawyerCompareSelectPage = () => {
         maxWidth="max-w-xl"
       >
         {bookingSuccess ? (
-          <div className="p-6 text-center space-y-3">
+          <div className="p-6 text-center space-y-4">
             <CheckCircle className="w-12 h-12 text-emerald-600 mx-auto" />
             <h3 className="text-lg font-bold font-serif text-slate-900">Consultation Confirmed!</h3>
             <p className="text-xs text-slate-600 max-w-sm mx-auto">
-              Your consultation has been reserved atomically. Both parties have received notifications with direct video room credentials.
+              Your consultation has been reserved atomically ({confirmedAppointment?.referenceId}). Both parties have received confirmation notifications.
             </p>
-            <div className="text-xs text-slate-400 animate-pulse">Redirecting to your appointments...</div>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-2">
+              {meetingType === 'video' && (
+                <a
+                  href={`https://wa.me/919361115086?text=${encodeURIComponent(`Hello, joining JurisLink Video Consultation (${confirmedAppointment?.referenceId || ''}) for Case ${complaint?.referenceId || ''}.`)}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition-all"
+                >
+                  <Video className="w-4 h-4" />
+                  <span>WhatsApp Video Call (9361115086)</span>
+                  <ExternalLink className="w-3.5 h-3.5 opacity-80" />
+                </a>
+              )}
+              <button
+                type="button"
+                onClick={() => navigate('/client/appointments')}
+                className="px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-xs transition-all"
+              >
+                View My Appointments &rarr;
+              </button>
+            </div>
           </div>
         ) : (
           <form onSubmit={handleConfirmBooking} className="space-y-5">
@@ -461,8 +479,8 @@ const LawyerCompareSelectPage = () => {
 
             <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs flex items-center justify-between">
               <div>
-                <span className="text-slate-400 block text-[10px]">Agreed Consultation Fee</span>
-                <span className="font-bold text-navy-950 text-sm">₹{bookingLawyer?.consultationFee?.toLocaleString('en-IN')}</span>
+                <span className="text-slate-400 block text-[10px]">Selected Advocate</span>
+                <span className="font-bold text-navy-950 text-sm">{bookingLawyer?.user?.name}</span>
               </div>
               <div className="text-right">
                 <span className="text-slate-400 block text-[10px]">Practice Area</span>
@@ -538,6 +556,22 @@ const LawyerCompareSelectPage = () => {
                   </label>
                 ))}
               </div>
+              {meetingType === 'video' && (
+                <div className="mt-2.5 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <span>
+                    Video meetings connect via <strong>WhatsApp Call</strong> to <strong>9361115086</strong>.
+                  </span>
+                  <a
+                    href={`https://wa.me/919361115086?text=${encodeURIComponent(`Hello, requesting JurisLink Video Consultation for Case ${complaint?.referenceId || ''}.`)}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] shrink-0 transition-colors"
+                  >
+                    <Video className="w-3.5 h-3.5" />
+                    <span>WhatsApp Call Now</span>
+                  </a>
+                </div>
+              )}
             </div>
 
             {/* Client Notes */}

@@ -12,7 +12,6 @@ import {
   Shield,
   ArrowRight,
   Briefcase,
-  IndianRupee,
   Sparkles,
   XCircle,
 } from 'lucide-react';
@@ -102,7 +101,7 @@ const ComplaintDetailsPage = () => {
               <Badge status={complaint.status} />
               <Badge status={complaint.urgency} />
             </div>
-            <h1 className="text-2xl font-serif font-bold text-navy-950 pt-1">
+            <h1 className="text-2xl font-serif font-bold text-navy-950 pt-1 break-words [overflow-wrap:anywhere]">
               {complaint.title}
             </h1>
           </div>
@@ -155,7 +154,7 @@ const ComplaintDetailsPage = () => {
           <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
             Detailed Statement of Facts
           </h4>
-          <p className="text-xs sm:text-sm text-slate-700 leading-relaxed bg-slate-50/60 p-4 rounded-2xl border border-slate-200">
+          <p className="text-xs sm:text-sm text-slate-700 leading-relaxed bg-slate-50/60 p-4 rounded-2xl border border-slate-200 break-words [overflow-wrap:anywhere] whitespace-pre-wrap">
             {complaint.description}
           </p>
         </div>
@@ -254,12 +253,6 @@ const ComplaintDetailsPage = () => {
                     </div>
 
                     <div className="flex items-center space-x-3 self-end sm:self-auto">
-                      <div className="text-right">
-                        <div className="text-xs text-slate-400">Consultation Fee</div>
-                        <div className="text-sm font-bold text-navy-950 font-mono">
-                          ₹{lawyer?.consultationFee?.toLocaleString('en-IN')}
-                        </div>
-                      </div>
                       <Badge status={resp.status} />
                     </div>
                   </div>

@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1020" width="1400" height="1020" style="background-color:#ffffff; font-family:'Segoe UI', Roboto, Arial, sans-serif;">
+  <defs>
+    <style>
+      .title { fill:#0f172a; font-size:22px; font-weight:800; text-anchor:middle; }
+      .subtitle { fill:#475569; font-size:13px; font-weight:600; text-anchor:middle; letter-spacing:0.6px; }
+      .tier-box { fill:#f8fafc; stroke:#0f172a; stroke-width:2; stroke-dasharray:7,4; rx:12; ry:12; }
+      .tier-bar { fill:#0f172a; }
+      .tier-hdr { fill:#ffffff; font-size:13px; font-weight:800; dominant-baseline:central; letter-spacing:0.8px; }
+      .comp { fill:#ffffff; stroke:#0f172a; stroke-width:1.8; rx:8; ry:8; }
+      .comp-hdr { fill:#e2e8f0; stroke:#0f172a; stroke-width:1.2; }
+      .comp-title { fill:#0f172a; font-size:12px; font-weight:800; text-anchor:middle; dominant-baseline:central; }
+      .comp-item { fill:#1e293b; font-size:11px; font-weight:500; text-anchor:middle; dominant-baseline:central; }
+      .bus { fill:#ffffff; stroke:#0f172a; stroke-width:2; rx:6; ry:6; }
+      .bus-txt { fill:#0f172a; font-size:11.5px; font-weight:800; text-anchor:middle; dominant-baseline:central; }
+      .arrow { stroke:#0f172a; stroke-width:2; fill:none; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0f172a"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="700" y="34" class="title">JURISLINK 3-TIER SYSTEM ARCHITECTURE DIAGRAM</text>
+  <text x="700" y="56" class="subtitle">PRESENTATION TIER (REACT 18) &#8226; APPLICATION TIER (NODE.JS / EXPRESS) &#8226; DATA &amp; EXTERNAL SERVICES TIER (MONGODB / GEMINI / WHATSAPP)</text>
+  <line x1="40" y1="72" x2="1360" y2="72" stroke="#0f172a" stroke-width="2"/>
+
+  <!-- TIER 1: PRESENTATION TIER -->
+  <rect x="40" y="92" width="1320" height="230" class="tier-box"/>
+  <rect x="40" y="92" width="1320" height="32" class="tier-bar"/>
+  <text x="60" y="108" class="tier-hdr">TIER 1: CLIENT PRESENTATION LAYER (REACT 18 &#8226; VITE &#8226; TAILWIND CSS &#8226; REACT ROUTER V6 &#8226; AXIOS)</text>
+
+  <rect x="65" y="142" width="235" height="160" class="comp"/>
+  <rect x="65" y="142" width="235" height="28" class="comp-hdr"/>
+  <text x="182" y="156" class="comp-title">Public Portal</text>
+  <text x="182" y="190" class="comp-item">Home, About, How It Works</text>
+  <text x="182" y="212" class="comp-item">Browse &amp; Filter Lawyers</text>
+  <text x="182" y="234" class="comp-item">Client &amp; Lawyer Register</text>
+  <text x="182" y="256" class="comp-item">JWT Login &amp; AuthContext</text>
+  <text x="182" y="278" class="comp-item">RBAC ProtectedRoute Guard</text>
+
+  <rect x="320" y="142" width="245" height="160" class="comp"/>
+  <rect x="320" y="142" width="245" height="28" class="comp-hdr"/>
+  <text x="442" y="156" class="comp-title">Client Dashboard</text>
+  <text x="442" y="190" class="comp-item">Submit Complaint + Files</text>
+  <text x="442" y="212" class="comp-item">My Complaints &amp; Tracking ID</text>
+  <text x="442" y="234" class="comp-item">AI Chatbot Legal Triage</text>
+  <text x="442" y="256" class="comp-item">Compare &amp; Select Advocates</text>
+  <text x="442" y="278" class="comp-item">Book Slot / WhatsApp Call</text>
+
+  <rect x="585" y="142" width="245" height="160" class="comp"/>
+  <rect x="585" y="142" width="245" height="28" class="comp-hdr"/>
+  <text x="707" y="156" class="comp-title">Lawyer Dashboard</text>
+  <text x="707" y="190" class="comp-item">Incoming Client Briefs</text>
+  <text x="707" y="212" class="comp-item">View Uploaded Documents</text>
+  <text x="707" y="234" class="comp-item">Accept / Reject Proposals</text>
+  <text x="707" y="256" class="comp-item">Availability Slot Manager</text>
+  <text x="707" y="278" class="comp-item">Consultations &amp; WhatsApp</text>
+
+  <rect x="850" y="142" width="235" height="160" class="comp"/>
+  <rect x="850" y="142" width="235" height="28" class="comp-hdr"/>
+  <text x="967" y="156" class="comp-title">Admin Dashboard</text>
+  <text x="967" y="190" class="comp-item">Bar Verification Desk</text>
+  <text x="967" y="212" class="comp-item">Users Suspend / Activate</text>
+  <text x="967" y="234" class="comp-item">Complaints Oversight</text>
+  <text x="967" y="256" class="comp-item">Appointments Oversight</text>
+  <text x="967" y="278" class="comp-item">Platform Audit Logs</text>
+
+  <rect x="1105" y="142" width="230" height="160" class="comp"/>
+  <rect x="1105" y="142" width="230" height="28" class="comp-hdr"/>
+  <text x="1220" y="156" class="comp-title">Client Services</text>
+  <text x="1220" y="190" class="comp-item">Axios Bearer Interceptors</text>
+  <text x="1220" y="212" class="comp-item">Socket.IO Client Context</text>
+  <text x="1220" y="234" class="comp-item">NotificationContext</text>
+  <text x="1220" y="256" class="comp-item">Vite Proxy (/api, /uploads)</text>
+  <text x="1220" y="278" class="comp-item">Responsive UI (Tailwind)</text>
+
+  <!-- INTER-TIER PROTOCOL BUS 1 -->
+  <line x1="182" y1="322" x2="182" y2="395" class="arrow" marker-end="url(#arr)"/>
+  <line x1="442" y1="322" x2="442" y2="395" class="arrow" marker-end="url(#arr)"/>
+  <line x1="707" y1="322" x2="707" y2="395" class="arrow" marker-end="url(#arr)"/>
+  <line x1="967" y1="322" x2="967" y2="395" class="arrow" marker-end="url(#arr)"/>
+  <line x1="1220" y1="322" x2="1220" y2="395" class="arrow" marker-end="url(#arr)"/>
+
+  <rect x="330" y="344" width="740" height="30" class="bus"/>
+  <text x="700" y="359" class="bus-txt">HTTP/HTTPS REST API (JSON + MULTIPART FORM-DATA)  &#8226;  JWT BEARER AUTH  &#8226;  WEBSOCKET (SOCKET.IO)</text>
+
+  <!-- TIER 2: APPLICATION & BUSINESS LOGIC TIER -->
+  <rect x="40" y="395" width="1320" height="260" class="tier-box"/>
+  <rect x="40" y="395" width="1320" height="32" class="tier-bar"/>
+  <text x="60" y="411" class="tier-hdr">TIER 2: APPLICATION &amp; API SERVER LAYER (NODE.JS &#8226; EXPRESS.JS &#8226; HELMET &#8226; CORS &#8226; RATE LIMITER)</text>
+
+  <rect x="65" y="445" width="235" height="190" class="comp"/>
+  <rect x="65" y="445" width="235" height="28" class="comp-hdr"/>
+  <text x="182" y="459" class="comp-title">Security &amp; Auth Layer</text>
+  <text x="182" y="495" class="comp-item">authController.js</text>
+  <text x="182" y="517" class="comp-item">authMiddleware (JWT)</text>
+  <text x="182" y="539" class="comp-item">authorizeRoles (RBAC)</text>
+  <text x="182" y="561" class="comp-item">requireVerifiedLawyer</text>
+  <text x="182" y="583" class="comp-item">Bcryptjs (10 Salt Rounds)</text>
+  <text x="182" y="605" class="comp-item">express-rate-limit</text>
+
+  <rect x="320" y="445" width="245" height="190" class="comp"/>
+  <rect x="320" y="445" width="245" height="28" class="comp-hdr"/>
+  <text x="442" y="459" class="comp-title">Case &amp; Upload Engine</text>
+  <text x="442" y="495" class="comp-item">complaintController.js</text>
+  <text x="442" y="517" class="comp-item">lawyerController.js</text>
+  <text x="442" y="539" class="comp-item">Multer Upload Middleware</text>
+  <text x="442" y="561" class="comp-item">CMP-YYYYMMDD-XXXX ID</text>
+  <text x="442" y="583" class="comp-item">Duplicate Response Guard</text>
+  <text x="442" y="605" class="comp-item">Single-Lawyer Selection</text>
+
+  <rect x="585" y="445" width="245" height="190" class="comp"/>
+  <rect x="585" y="445" width="245" height="28" class="comp-hdr"/>
+  <text x="707" y="459" class="comp-title">Scheduling &amp; Video Call</text>
+  <text x="707" y="495" class="comp-item">availabilityController.js</text>
+  <text x="707" y="517" class="comp-item">appointmentController.js</text>
+  <text x="707" y="539" class="comp-item">Atomic Slot Claim Query</text>
+  <text x="707" y="561" class="comp-item">APT-YYYYMMDD-XXXX ID</text>
+  <text x="707" y="583" class="comp-item">WhatsApp Link Generator</text>
+  <text x="707" y="605" class="comp-item">(wa.me/919361115086)</text>
+
+  <rect x="850" y="445" width="235" height="190" class="comp"/>
+  <rect x="850" y="445" width="235" height="28" class="comp-hdr"/>
+  <text x="967" y="459" class="comp-title">AI Integration Service</text>
+  <text x="967" y="495" class="comp-item">aiController.js</text>
+  <text x="967" y="517" class="comp-item">aiService.js (Node HTTPS)</text>
+  <text x="967" y="539" class="comp-item">System Legal Prompting</text>
+  <text x="967" y="561" class="comp-item">DB-Grounded Ranking</text>
+  <text x="967" y="583" class="comp-item">Demo Mode Rule Engine</text>
+  <text x="967" y="605" class="comp-item">ChatSession Persistence</text>
+
+  <rect x="1105" y="445" width="230" height="190" class="comp"/>
+  <rect x="1105" y="445" width="230" height="28" class="comp-hdr"/>
+  <text x="1220" y="459" class="comp-title">Events &amp; Admin APIs</text>
+  <text x="1220" y="495" class="comp-item">socketService.js</text>
+  <text x="1220" y="517" class="comp-item">Room: user_&lt;userId&gt;</text>
+  <text x="1220" y="539" class="comp-item">notificationController.js</text>
+  <text x="1220" y="561" class="comp-item">adminController.js</text>
+  <text x="1220" y="583" class="comp-item">auditLogger.js</text>
+  <text x="1220" y="605" class="comp-item">errorHandler.js</text>
+
+  <!-- INTER-TIER PROTOCOL BUS 2 -->
+  <line x1="250" y1="655" x2="250" y2="728" class="arrow" marker-end="url(#arr)"/>
+  <line x1="650" y1="655" x2="650" y2="728" class="arrow" marker-end="url(#arr)"/>
+  <line x1="1120" y1="655" x2="1120" y2="728" class="arrow" marker-end="url(#arr)"/>
+
+  <rect x="330" y="677" width="740" height="30" class="bus"/>
+  <text x="700" y="692" class="bus-txt">MONGOOSE ODM (MONGODB://127.0.0.1:27017)  &#8226;  LOCAL DISK I/O  &#8226;  HTTPS EXTERNAL APIS</text>
+
+  <!-- TIER 3: DATA & EXTERNAL SERVICES TIER -->
+  <rect x="40" y="728" width="1320" height="235" class="tier-box"/>
+  <rect x="40" y="728" width="1320" height="32" class="tier-bar"/>
+  <text x="60" y="744" class="tier-hdr">TIER 3: DATA PERSISTENCE &amp; EXTERNAL SERVICES LAYER (MONGODB &#8226; FILE VAULT &#8226; GOOGLE GEMINI &#8226; WHATSAPP)</text>
+
+  <rect x="65" y="778" width="545" height="165" class="comp"/>
+  <rect x="65" y="778" width="545" height="28" class="comp-hdr"/>
+  <text x="337" y="792" class="comp-title">MongoDB NoSQL Database (10 Collections via Mongoose ODM)</text>
+  <text x="337" y="828" class="comp-item">Core Identities: users &#8226; lawyerprofiles</text>
+  <text x="337" y="852" class="comp-item">Case Workflow: complaints &#8226; caseresponses &#8226; lawyerselections</text>
+  <text x="337" y="876" class="comp-item">Scheduling: availabilityslots &#8226; appointments</text>
+  <text x="337" y="900" class="comp-item">Telemetry &amp; AI: notifications &#8226; auditlogs &#8226; chatsessions</text>
+  <text x="337" y="924" class="comp-item">Compound Indexes &#8226; Unique Constraints &#8226; Pre-save Hooks</text>
+
+  <rect x="635" y="778" width="295" height="165" class="comp"/>
+  <rect x="635" y="778" width="295" height="28" class="comp-hdr"/>
+  <text x="782" y="792" class="comp-title">Local File Storage (/uploads)</text>
+  <text x="782" y="832" class="comp-item">Express Static Route: /uploads</text>
+  <text x="782" y="858" class="comp-item">Multer DiskStorage Engine</text>
+  <text x="782" y="884" class="comp-item">5MB Max Limit Per File</text>
+  <text x="782" y="910" class="comp-item">PDF, DOC, DOCX, JPG, PNG</text>
+
+  <rect x="955" y="778" width="380" height="165" class="comp"/>
+  <rect x="955" y="778" width="380" height="28" class="comp-hdr"/>
+  <text x="1145" y="792" class="comp-title">External Cloud &amp; Communication</text>
+  <text x="1145" y="832" class="comp-item">Google Gemini API (gemini-1.5-flash)</text>
+  <text x="1145" y="858" class="comp-item">Secured Backend GEMINI_API_KEY</text>
+  <text x="1145" y="884" class="comp-item">Deterministic Demo Fallback</text>
+  <text x="1145" y="910" class="comp-item">WhatsApp Video Call (wa.me/919361115086)</text>
+
+  <!-- Footer -->
+  <text x="700" y="995" class="subtitle">MCA MAJOR PROJECT &#8226; JURISLINK 3-TIER SOFTWARE ARCHITECTURE SPECIFICATION</text>
+</svg>

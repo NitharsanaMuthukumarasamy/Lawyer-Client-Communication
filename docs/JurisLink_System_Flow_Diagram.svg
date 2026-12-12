@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1080" width="1400" height="1080" style="background-color:#ffffff; font-family:'Segoe UI', Roboto, Arial, sans-serif;">
+  <defs>
+    <style>
+      .title { fill:#0f172a; font-size:22px; font-weight:800; text-anchor:middle; }
+      .subtitle { fill:#475569; font-size:13px; font-weight:600; text-anchor:middle; letter-spacing:0.6px; }
+      .lane-bg { fill:#f8fafc; stroke:#cbd5e1; stroke-width:1.5; }
+      .lane-hdr { fill:#0f172a; }
+      .lane-txt { fill:#ffffff; font-size:13px; font-weight:700; text-anchor:middle; dominant-baseline:central; }
+      .box { fill:#ffffff; stroke:#0f172a; stroke-width:2; rx:10; ry:10; }
+      .box-ai { fill:#fefce8; stroke:#b45309; stroke-width:2; rx:10; ry:10; }
+      .box-wa { fill:#ecfdf5; stroke:#047857; stroke-width:2; rx:10; ry:10; }
+      .box-title { fill:#0f172a; font-size:12.5px; font-weight:700; text-anchor:middle; dominant-baseline:central; }
+      .box-sub { fill:#334155; font-size:10.5px; font-weight:500; text-anchor:middle; dominant-baseline:central; }
+      .decision { fill:#ffffff; stroke:#0f172a; stroke-width:2; }
+      .arrow { stroke:#0f172a; stroke-width:2; fill:none; }
+      .arrow-dashed { stroke:#475569; stroke-width:1.8; stroke-dasharray:5,4; fill:none; }
+      .lbl { fill:#0f172a; font-size:10.5px; font-weight:700; text-anchor:middle; }
+      .step-badge { fill:#0f172a; }
+      .step-num { fill:#ffffff; font-size:10px; font-weight:800; text-anchor:middle; dominant-baseline:central; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0f172a"/>
+    </marker>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="700" y="34" class="title">JURISLINK SYSTEM FLOW DIAGRAM</text>
+  <text x="700" y="56" class="subtitle">END-TO-END WORKFLOW ACROSS CLIENT, LAWYER, ADMINISTRATOR, AI ENGINE &amp; WHATSAPP VIDEO CALL</text>
+  <line x1="40" y1="72" x2="1360" y2="72" stroke="#0f172a" stroke-width="2"/>
+
+  <!-- Swimlanes -->
+  <rect x="40" y="90" width="320" height="940" class="lane-bg"/>
+  <rect x="40" y="90" width="320" height="36" class="lane-hdr"/>
+  <text x="200" y="108" class="lane-txt">CLIENT PORTAL (REACT 18)</text>
+
+  <rect x="375" y="90" width="320" height="940" class="lane-bg"/>
+  <rect x="375" y="90" width="320" height="36" class="lane-hdr"/>
+  <text x="535" y="108" class="lane-txt">BACKEND, AI &amp; SOCKET.IO</text>
+
+  <rect x="710" y="90" width="320" height="940" class="lane-bg"/>
+  <rect x="710" y="90" width="320" height="36" class="lane-hdr"/>
+  <text x="870" y="108" class="lane-txt">LAWYER PORTAL</text>
+
+  <rect x="1045" y="90" width="315" height="940" class="lane-bg"/>
+  <rect x="1045" y="90" width="315" height="36" class="lane-hdr"/>
+  <text x="1202" y="108" class="lane-txt">ADMIN &amp; MONGODB STORAGE</text>
+
+  <!-- Step 1: Registration & Bar Verification -->
+  <rect x="65" y="145" width="270" height="62" class="box"/>
+  <circle cx="80" cy="160" r="10" class="step-badge"/><text x="80" y="160" class="step-num">1</text>
+  <text x="205" y="166" class="box-title">User Registration &amp; Login</text>
+  <text x="200" y="187" class="box-sub">Bcrypt (10 rounds) + JWT Bearer Token</text>
+
+  <rect x="405" y="145" width="260" height="62" class="box"/>
+  <text x="535" y="166" class="box-title">Auth &amp; RBAC Middleware</text>
+  <text x="535" y="187" class="box-sub">Verify JWT &amp; Role (client/lawyer/admin)</text>
+
+  <rect x="735" y="145" width="270" height="62" class="box"/>
+  <circle cx="750" cy="160" r="10" class="step-badge"/><text x="750" y="160" class="step-num">2</text>
+  <text x="875" y="166" class="box-title">Lawyer Onboarding</text>
+  <text x="870" y="187" class="box-sub">Bar Reg #, Specialization, Pending Status</text>
+
+  <rect x="1070" y="145" width="265" height="62" class="box"/>
+  <circle cx="1085" cy="160" r="10" class="step-badge"/><text x="1085" y="160" class="step-num">3</text>
+  <text x="1205" y="166" class="box-title">Admin Bar Verification</text>
+  <text x="1202" y="187" class="box-sub">Approve / Reject Lawyer &amp; AuditLog</text>
+
+  <line x1="335" y1="176" x2="405" y2="176" class="arrow" marker-end="url(#arr)"/>
+  <line x1="665" y1="176" x2="735" y2="176" class="arrow-dashed" marker-end="url(#arr-gray)"/>
+  <line x1="1005" y1="176" x2="1070" y2="176" class="arrow" marker-end="url(#arr)"/>
+
+  <!-- Step 4: Submit Complaint & Multer -->
+  <rect x="65" y="255" width="270" height="70" class="box"/>
+  <circle cx="80" cy="270" r="10" class="step-badge"/><text x="80" y="270" class="step-num">4</text>
+  <text x="205" y="278" class="box-title">Submit Legal Complaint</text>
+  <text x="200" y="299" class="box-sub">Title, Category, Facts + Evidence Files</text>
+
+  <line x1="200" y1="207" x2="200" y2="255" class="arrow" marker-end="url(#arr)"/>
+
+  <rect x="405" y="255" width="260" height="70" class="box"/>
+  <circle cx="420" cy="270" r="10" class="step-badge"/><text x="420" y="270" class="step-num">5</text>
+  <text x="535" y="278" class="box-title">Multer Storage &amp; CMP ID</text>
+  <text x="535" y="299" class="box-sub">Save to /uploads &amp; Match Specialists</text>
+
+  <line x1="335" y1="290" x2="405" y2="290" class="arrow" marker-end="url(#arr)"/>
+
+  <rect x="1070" y="255" width="265" height="70" class="box"/>
+  <text x="1202" y="278" class="box-title">MongoDB: complaints</text>
+  <text x="1202" y="299" class="box-sub">Status: submitted + supportingDocuments</text>
+
+  <line x1="665" y1="290" x2="1070" y2="290" class="arrow-dashed" marker-end="url(#arr-gray)"/>
+
+  <!-- Step 6: Lawyer Reviews & Responds -->
+  <rect x="735" y="365" width="270" height="72" class="box"/>
+  <circle cx="750" cy="380" r="10" class="step-badge"/><text x="750" y="380" class="step-num">6</text>
+  <text x="875" y="388" class="box-title">Incoming Briefs &amp; Docs</text>
+  <text x="870" y="409" class="box-sub">View Facts + Uploaded PDF/Images</text>
+
+  <path d="M 535 325 L 535 395 L 735 395" class="arrow" marker-end="url(#arr)"/>
+  <text x="645" y="383" class="lbl">Socket.IO Alert</text>
+
+  <!-- Decision Diamond: Accept or Reject -->
+  <polygon points="870,468 960,512 870,556 780,512" class="decision"/>
+  <text x="870" y="505" class="box-title">Accept</text>
+  <text x="870" y="523" class="box-sub">Case?</text>
+  <line x1="870" y1="437" x2="870" y2="468" class="arrow" marker-end="url(#arr)"/>
+
+  <!-- Reject Branch -->
+  <rect x="1070" y="482" width="265" height="58" class="box"/>
+  <text x="1202" y="503" class="box-title">CaseResponse: Rejected</text>
+  <text x="1202" y="523" class="box-sub">Remains Open for Other Lawyers</text>
+  <line x1="960" y1="512" x2="1070" y2="512" class="arrow" marker-end="url(#arr)"/>
+  <text x="1015" y="500" class="lbl">No</text>
+
+  <!-- Accept Branch -> AI Chatbot & Comparison -->
+  <rect x="405" y="476" width="260" height="72" class="box-ai"/>
+  <circle cx="420" cy="491" r="10" class="step-badge"/><text x="420" y="491" class="step-num">7</text>
+  <text x="540" y="499" class="box-title">AI Legal Advisor Engine</text>
+  <text x="535" y="520" class="box-sub">Gemini 1.5 Flash / Grounded Demo</text>
+
+  <line x1="780" y1="512" x2="665" y2="512" class="arrow" marker-end="url(#arr)"/>
+  <text x="722" y="500" class="lbl">Yes</text>
+
+  <!-- Step 8: Client AI Chat & Lawyer Compare -->
+  <rect x="65" y="476" width="270" height="72" class="box"/>
+  <circle cx="80" cy="491" r="10" class="step-badge"/><text x="80" y="491" class="step-num">8</text>
+  <text x="205" y="499" class="box-title">AI Chat &amp; Compare Matrix</text>
+  <text x="200" y="520" class="box-sub">Compare Credentials &amp; Strategy Notes</text>
+
+  <line x1="405" y1="512" x2="335" y2="512" class="arrow" marker-end="url(#arr)"/>
+
+  <!-- Step 9: Select Lawyer -->
+  <rect x="65" y="588" width="270" height="66" class="box"/>
+  <circle cx="80" cy="603" r="10" class="step-badge"/><text x="80" y="603" class="step-num">9</text>
+  <text x="205" y="611" class="box-title">Select Preferred Advocate</text>
+  <text x="200" y="632" class="box-sub">Single-Lawyer Selection Lock</text>
+
+  <line x1="200" y1="548" x2="200" y2="588" class="arrow" marker-end="url(#arr)"/>
+
+  <rect x="1070" y="588" width="265" height="66" class="box"/>
+  <text x="1202" y="611" class="box-title">MongoDB: lawyerselections</text>
+  <text x="1202" y="632" class="box-sub">Status -&gt; lawyer_selected</text>
+
+  <line x1="335" y1="621" x2="1070" y2="621" class="arrow-dashed" marker-end="url(#arr-gray)"/>
+
+  <!-- Step 10: Lawyer Publishes Slots -->
+  <rect x="735" y="698" width="270" height="66" class="box"/>
+  <circle cx="750" cy="713" r="10" class="step-badge"/><text x="750" y="713" class="step-num">10</text>
+  <text x="875" y="721" class="box-title">Publish Availability Slots</text>
+  <text x="870" y="742" class="box-sub">Date, Start/End Time (isBooked: false)</text>
+
+  <path d="M 870 556 L 870 698" class="arrow" marker-end="url(#arr)"/>
+
+  <!-- Step 11: Client Books Slot Atomically -->
+  <rect x="65" y="698" width="270" height="66" class="box"/>
+  <circle cx="80" cy="713" r="10" class="step-badge"/><text x="80" y="713" class="step-num">11</text>
+  <text x="205" y="721" class="box-title">Pick Slot &amp; Mode (Video)</text>
+  <text x="200" y="742" class="box-sub">Video / Phone / In-Person Selection</text>
+
+  <line x1="200" y1="654" x2="200" y2="698" class="arrow" marker-end="url(#arr)"/>
+
+  <rect x="405" y="698" width="260" height="66" class="box"/>
+  <circle cx="420" cy="713" r="10" class="step-badge"/><text x="420" y="713" class="step-num">12</text>
+  <text x="535" y="721" class="box-title">Atomic Slot Reservation</text>
+  <text x="535" y="742" class="box-sub">findOneAndUpdate(isBooked: true)</text>
+
+  <line x1="335" y1="731" x2="405" y2="731" class="arrow" marker-end="url(#arr)"/>
+  <line x1="735" y1="731" x2="665" y2="731" class="arrow-dashed" marker-end="url(#arr-gray)"/>
+
+  <!-- Step 13: DB Appointment + Socket Notification (Routed around Step 10) -->
+  <rect x="1070" y="698" width="265" height="66" class="box"/>
+  <text x="1202" y="721" class="box-title">MongoDB: appointments</text>
+  <text x="1202" y="742" class="box-sub">APT-XXXX + notifications + auditlogs</text>
+
+  <path d="M 535 698 L 535 674 L 1202 674 L 1202 698" class="arrow-dashed" marker-end="url(#arr-gray)"/>
+
+  <!-- Step 14: WhatsApp Video Call & Consultation Completion -->
+  <rect x="230" y="812" width="440" height="76" class="box-wa"/>
+  <circle cx="250" cy="830" r="10" class="step-badge"/><text x="250" y="830" class="step-num">13</text>
+  <text x="455" y="838" class="box-title">Video Consultation via WhatsApp (9361115086)</text>
+  <text x="450" y="861" class="box-sub">Direct Link: https://wa.me/919361115086 + Real-Time Socket.IO Alerts</text>
+
+  <path d="M 535 764 L 535 812" class="arrow" marker-end="url(#arr)"/>
+  <path d="M 200 764 L 200 850 L 230 850" class="arrow" marker-end="url(#arr)"/>
+  <path d="M 870 764 L 870 850 L 670 850" class="arrow" marker-end="url(#arr)"/>
+
+  <!-- Step 14: Lawyer Marks Completed -->
+  <rect x="735" y="925" width="270" height="64" class="box"/>
+  <circle cx="750" cy="940" r="10" class="step-badge"/><text x="750" y="940" class="step-num">14</text>
+  <text x="875" y="948" class="box-title">Lawyer Marks Completed</text>
+  <text x="870" y="968" class="box-sub">Appointment Status -&gt; completed</text>
+
+  <line x1="870" y1="850" x2="870" y2="925" class="arrow" marker-end="url(#arr)"/>
+  <path d="M 1005 957 L 1202 957 L 1202 764" class="arrow-dashed" marker-end="url(#arr-gray)"/>
+
+  <!-- Footer -->
+  <text x="700" y="1055" class="subtitle">MCA MAJOR PROJECT &#8226; JURISLINK SYSTEM WORKFLOW &amp; CONTROL FLOW SPECIFICATION</text>
+</svg>

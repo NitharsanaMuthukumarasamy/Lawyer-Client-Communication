@@ -258,7 +258,6 @@ Provide:
 1. An objective comparison breakdown highlighting:
    - Specialization match to the complaint category
    - Experience in years
-   - Disclosed consultation fee affordability
    - Location convenience
 2. A balanced shortlist summary explaining the distinct strengths of each candidate.
 3. Clear guidance on how the client can select their preferred lawyer and book an appointment slot.
@@ -280,7 +279,6 @@ Include a standard legal disclaimer that this comparison is an informational mat
 
   // --- DEMO MODE COMPARISON (Strictly grounded on DB attributes) ---
   const topLawyer = comparisonData[0];
-  const lowestFeeLawyer = [...comparisonData].sort((a, b) => a.consultationFee - b.consultationFee)[0];
   const mostExperiencedLawyer = [...comparisonData].sort((a, b) => b.yearsOfExperience - a.yearsOfExperience)[0];
 
   const analysisMarkdown = `[DEMO MODE: Database Grounded Analysis | Configure GEMINI_API_KEY for live LLM]
@@ -288,7 +286,7 @@ Include a standard legal disclaimer that this comparison is an informational mat
 ### ⚖️ AI Lawyer Comparison for Complaint: "${complaint.title}"
 **Category:** ${complaint.legalCategory} | **Location:** ${complaint.city}, ${complaint.state} | **Urgency:** ${complaint.urgency.toUpperCase()}
 
-We evaluated **${comparisonData.length} legal professional(s)** who accepted your case based strictly on verified Bar registration details, demonstrated specialization, consultation fees, and jurisdictional proximity.
+We evaluated **${comparisonData.length} legal professional(s)** who accepted your case based strictly on verified Bar registration details, demonstrated specialization, trial experience, and jurisdictional proximity.
 
 ---
 
@@ -297,7 +295,6 @@ ${comparisonData.map((l, i) => `
 **${i + 1}. ${l.name}**
 - **Specialization:** ${l.specialization} ${l.isSpecializationExactMatch ? '✅ (Direct Category Match)' : '⚠️ (Related Field)'}
 - **Experience:** ${l.yearsOfExperience} years in practice
-- **Consultation Fee:** ₹${l.consultationFee.toLocaleString('en-IN')}
 - **Location:** ${l.location} ${l.isLocationMatch ? '📍 (Local Jurisdiction)' : '🌐 (Remote / Out of City)'}
 - **Verification Status:** ${l.verificationStatus === 'approved' ? '🛡️ Bar Verified' : '⏳ Pending Verification'}
 - **Profile Overview:** "${l.bio ? l.bio.substring(0, 140) + '...' : 'Practicing advocate.'}"
@@ -308,7 +305,6 @@ ${comparisonData.map((l, i) => `
 #### 🔍 Key Takeaways:
 - **Best Overall Fit:** **${topLawyer.name}** offers the strongest combination of specialization relevance (${topLawyer.specialization}), ${topLawyer.yearsOfExperience} years of experience, and jurisdictional suitability.
 - **Most Experienced:** **${mostExperiencedLawyer.name}** brings **${mostExperiencedLawyer.yearsOfExperience} years** of active practice.
-- **Most Affordable:** **${lowestFeeLawyer.name}** offers the most economical consultation rate at **₹${lowestFeeLawyer.consultationFee.toLocaleString('en-IN')}**.
 
 ---
 
