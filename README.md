@@ -1,13 +1,19 @@
 # JurisLink: AI-Based Lawyer–Client Communication and Consultation Management System
 
+> 🌐 **Live Website:** https://jurislink-lawyer-client.onrender.com  
+> 🗄️ **Cloud Database:** MongoDB Atlas (`JurisLinkCluster` &rarr; `lawyer_client_db`)  
 > **Academic MCA Major Project**  
 > An enterprise-grade, full-stack legal technology platform connecting clients with specialized, Bar-verified legal practitioners. Features AI-grounded lawyer comparison, complaint response workflows, atomic consultation slot booking, real-time notifications, and dedicated role-based portals for **Clients**, **Lawyers**, and **Administrators**.
 
 ---
 
-## 🌐 Live Cloud Deployment & GitHub Website Redirection
+## 🌐 Live Cloud Deployment & Website Links
 
-> **Why Cloud Hosting Is Required:** GitHub Pages only hosts static HTML/JS files and cannot run the Node.js/Express backend, Socket.IO server, or MongoDB database. To make your repository's website link open the **live full-stack application** with **cloud database storage**, connect **MongoDB Atlas** (Cloud DB) + **Render** (Full-Stack Hosting via included [`render.yaml`](./render.yaml)).
+- **Live Website URL**: https://jurislink-lawyer-client.onrender.com
+- **API & Cloud Database Health Check**: https://jurislink-lawyer-client.onrender.com/api/health
+- **How to View Stored Cloud Data Regularly**:
+  1. Log into [MongoDB Atlas (`cloud.mongodb.com`)](https://cloud.mongodb.com/) &rarr; **JurisLinkCluster &rarr; Browse Collections &rarr; `lawyer_client_db`** to inspect live `users`, `lawyerprofiles`, `complaints`, `caseresponses`, `appointments`, `notifications`, `chatsessions`, and `auditlogs`.
+  2. Or sign into the **Administrator Portal** on the live website (`admin@lawyerclient.local` / `Admin@123456`) to monitor users, Bar verifications, complaints, appointments, and audit logs directly.
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/NitharsanaMuthukumarasamy/Lawyer-Client-Communication)
 
