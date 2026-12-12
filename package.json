@@ -3,6 +3,8 @@
   "version": "1.0.0",
   "description": "AI-Based Lawyer-Client Communication and Consultation Management System",
   "scripts": {
+    "build": "npm install --prefix server && npm install --prefix client && npm run build --prefix client",
+    "start": "npm start --prefix server",
     "server": "npm start --prefix server",
     "server:dev": "npm run dev --prefix server",
     "client": "npm run dev --prefix client",

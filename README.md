@@ -5,6 +5,35 @@
 
 ---
 
+## 🌐 Live Cloud Deployment & GitHub Website Redirection
+
+> **Why Cloud Hosting Is Required:** GitHub Pages only hosts static HTML/JS files and cannot run the Node.js/Express backend, Socket.IO server, or MongoDB database. To make your repository's website link open the **live full-stack application** with **cloud database storage**, connect **MongoDB Atlas** (Cloud DB) + **Render** (Full-Stack Hosting via included [`render.yaml`](./render.yaml)).
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/NitharsanaMuthukumarasamy/Lawyer-Client-Communication)
+
+### Step 1: Set Up Free Cloud Database (MongoDB Atlas) & View Stored Data Regularly
+1. Create a free **M0 Cluster** on [MongoDB Atlas](https://www.mongodb.com/cloud/atlas/register).
+2. Under **Database Access**, create a database user (save username & password).
+3. Under **Network Access**, click **Add IP Address** &rarr; **Allow Access from Anywhere (`0.0.0.0/0`)** so the cloud server can connect.
+4. Click **Connect &rarr; Drivers** and copy your connection string:
+   ```text
+   mongodb+srv://<db_username>:<db_password>@cluster0.xxxxx.mongodb.net/lawyer_client_db?retryWrites=true&w=majority
+   ```
+5. **How to see stored data regularly:** Log into [cloud.mongodb.com](https://cloud.mongodb.com/) &rarr; **Database &rarr; Browse Collections** to view live `users`, `lawyerprofiles`, `complaints`, `caseresponses`, `appointments`, `notifications`, `chatsessions`, and `auditlogs` in real time. You can also log into the **Admin Portal** on the live website (`admin@lawyerclient.local` / `Admin@123456`) to view all users, complaints, appointments, and audit logs regularly.
+
+### Step 2: Deploy Full-Stack App on Render (1-Click Blueprint)
+1. Click the **Deploy to Render** button above (or go to [dashboard.render.com](https://dashboard.render.com/) &rarr; **New + &rarr; Blueprint** and select `NitharsanaMuthukumarasamy/Lawyer-Client-Communication`).
+2. Paste your **MongoDB Atlas** URI into the **`MONGODB_URI`** environment variable.
+3. Click **Apply**. Render automatically runs `npm run build` (builds React `client/dist` + installs `server`) and `npm start` (serves both the React website and Express/Socket.IO backend at `https://<your-app>.onrender.com`). On an empty Atlas database, the backend automatically seeds the initial Admin and demo accounts once on first boot.
+4. *(Note on uploaded files)*: Free-tier cloud containers use ephemeral local disk for `/uploads`; structured complaint records, user profiles, responses, appointments, and logs persist permanently in MongoDB Atlas.
+
+### Step 3: Link Your Live Website URL to GitHub
+1. Open your GitHub repository: `https://github.com/NitharsanaMuthukumarasamy/Lawyer-Client-Communication`.
+2. On the top-right **About** panel, click the **⚙️ (Settings gear)** icon.
+3. Paste your live Render URL (`https://<your-app>.onrender.com`) into the **Website** field and click **Save changes**. Clicking the repository URL link now opens the live website directly.
+
+---
+
 ## 1. Project Overview & Architecture
 
 JurisLink addresses information asymmetry and access barriers in the legal domain by establishing an objective, transparent framework. Clients submit legal grievances privately, receive structured representation proposals from verified advocates in relevant practice areas, compare accepted proposals using a database-grounded AI assistant, and reserve guaranteed consultation slots.

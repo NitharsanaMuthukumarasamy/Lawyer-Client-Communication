@@ -13,7 +13,7 @@ import {
   ExternalLink,
   Paperclip,
 } from 'lucide-react';
-import api from '../../services/api';
+import api, { getUploadUrl } from '../../services/api';
 import Badge from '../../components/common/Badge';
 import Modal from '../../components/common/Modal';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
@@ -176,7 +176,7 @@ const IncomingComplaintsPage = () => {
                         </div>
                         <div className="flex items-center space-x-1 shrink-0">
                           <a
-                            href={doc.path}
+                            href={getUploadUrl(doc.path)}
                             target="_blank"
                             rel="noreferrer"
                             className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-navy-900 hover:bg-navy-50 text-[11px] font-semibold transition-colors"
@@ -186,7 +186,7 @@ const IncomingComplaintsPage = () => {
                             <span>View</span>
                           </a>
                           <a
-                            href={doc.path}
+                            href={getUploadUrl(doc.path)}
                             download={doc.originalName || doc.filename}
                             className="p-1.5 rounded-lg text-navy-800 hover:bg-slate-200 transition-colors"
                             title="Download document"

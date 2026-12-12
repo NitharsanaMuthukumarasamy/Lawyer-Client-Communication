@@ -1,7 +1,19 @@
 import axios from 'axios';
 
+const baseURL = import.meta.env.VITE_API_URL || '/api';
+
+export const API_ORIGIN = baseURL.startsWith('http')
+  ? baseURL.replace(/\/api\/?$/, '')
+  : '';
+
+export const getUploadUrl = (filePath) => {
+  if (!filePath) return '';
+  if (filePath.startsWith('http')) return filePath;
+  return `${API_ORIGIN}${filePath}`;
+};
+
 const api = axios.create({
-  baseURL: '/api',
+  baseURL,
   headers: {
     'Content-Type': 'application/json',
   },

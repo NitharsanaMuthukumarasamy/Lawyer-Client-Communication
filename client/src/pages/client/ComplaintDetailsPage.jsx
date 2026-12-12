@@ -15,7 +15,7 @@ import {
   Sparkles,
   XCircle,
 } from 'lucide-react';
-import api from '../../services/api';
+import api, { getUploadUrl } from '../../services/api';
 import Badge from '../../components/common/Badge';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
 
@@ -176,7 +176,7 @@ const ComplaintDetailsPage = () => {
                     <span className="font-medium text-slate-800 truncate">{doc.originalName || doc.filename}</span>
                   </div>
                   <a
-                    href={doc.path}
+                    href={getUploadUrl(doc.path)}
                     target="_blank"
                     rel="noreferrer"
                     className="p-1 text-navy-800 hover:text-navy-900 shrink-0"

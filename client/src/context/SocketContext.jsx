@@ -9,8 +9,12 @@ export const SocketProvider = ({ children }) => {
   const { user } = useAuth();
 
   useEffect(() => {
-    // In production or dev proxy, connect to backend
-    const socketServerUrl = window.location.port === '5173' ? 'http://localhost:5000' : window.location.origin;
+    // Connect to configured backend origin in split cloud deployments, or same-origin/dev port
+    const apiUrl = import.meta.env.VITE_API_URL;
+    const socketServerUrl =
+      import.meta.env.VITE_SOCKET_URL ||
+      (apiUrl && apiUrl.startsWith('http') ? apiUrl.replace(/\/api\/?$/, '') : null) ||
+      (window.location.port === '5173' ? 'http://localhost:5000' : window.location.origin);
     const newSocket = io(socketServerUrl, {
       transports: ['websocket', 'polling'],
       autoConnect: true,

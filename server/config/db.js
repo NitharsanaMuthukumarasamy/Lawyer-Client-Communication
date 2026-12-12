@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+const autoSeedIfEmpty = require('../utils/autoSeed');
 
 const connectDB = async () => {
   try {
@@ -6,6 +7,7 @@ const connectDB = async () => {
       serverSelectionTimeoutMS: 5000,
     });
     console.log(`MongoDB Connected: ${conn.connection.host}`);
+    await autoSeedIfEmpty();
     return conn;
   } catch (error) {
     console.error(`MongoDB Connection Error: ${error.message}`);
