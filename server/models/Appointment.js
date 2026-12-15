@@ -55,7 +55,7 @@ const appointmentSchema = new mongoose.Schema(
     },
     meetingType: {
       type: String,
-      enum: ['video', 'in_person', 'phone'],
+      enum: ['video', 'in_person'],
       default: 'video',
     },
     meetingLink: {

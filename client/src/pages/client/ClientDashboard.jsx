@@ -174,15 +174,19 @@ const ClientDashboard = () => {
           </div>
           <div className="flex flex-wrap items-center gap-2 shrink-0">
             {nextAppointment.meetingType === 'video' && (
-              <a
-                href={`https://wa.me/919361115086?text=${encodeURIComponent(`Hello, joining JurisLink Video Consultation (${nextAppointment.referenceId}) on ${nextAppointment.appointmentDate} at ${nextAppointment.startTime}.`)}`}
-                target="_blank"
-                rel="noreferrer"
+              <button
+                type="button"
+                onClick={() => {
+                  const msg = encodeURIComponent(
+                    `Hello, joining JurisLink Video Consultation (${nextAppointment.referenceId}) on ${nextAppointment.appointmentDate} at ${nextAppointment.startTime}.`
+                  );
+                  window.open(`https://wa.me/919361115086?text=${msg}`, '_blank', 'noopener,noreferrer');
+                }}
                 className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold whitespace-nowrap"
               >
                 <Video className="w-3.5 h-3.5" />
                 <span>WhatsApp Video Call</span>
-              </a>
+              </button>
             )}
             <Link
               to="/client/appointments"

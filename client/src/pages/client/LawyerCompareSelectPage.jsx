@@ -448,16 +448,20 @@ const LawyerCompareSelectPage = () => {
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-2">
               {meetingType === 'video' && (
-                <a
-                  href={`https://wa.me/919361115086?text=${encodeURIComponent(`Hello, joining JurisLink Video Consultation (${confirmedAppointment?.referenceId || ''}) for Case ${complaint?.referenceId || ''}.`)}`}
-                  target="_blank"
-                  rel="noreferrer"
+                <button
+                  type="button"
+                  onClick={() => {
+                    const msg = encodeURIComponent(
+                      `Hello, joining JurisLink Video Consultation (${confirmedAppointment?.referenceId || ''}) for Case ${complaint?.referenceId || ''}.`
+                    );
+                    window.open(`https://wa.me/919361115086?text=${msg}`, '_blank', 'noopener,noreferrer');
+                  }}
                   className="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition-all"
                 >
                   <Video className="w-4 h-4" />
-                  <span>WhatsApp Video Call </span>
+                  <span>WhatsApp Video Call</span>
                   <ExternalLink className="w-3.5 h-3.5 opacity-80" />
-                </a>
+                </button>
               )}
               <button
                 type="button"
@@ -534,8 +538,8 @@ const LawyerCompareSelectPage = () => {
               <label className="block text-xs font-bold text-slate-800 mb-2">
                 2. Consultation Mode *
               </label>
-              <div className="grid grid-cols-3 gap-2 text-xs">
-                {['video', 'phone', 'in_person'].map((type) => (
+              <div className="grid grid-cols-2 gap-2 text-xs">
+                {['video', 'in_person'].map((type) => (
                   <label
                     key={type}
                     className={`p-2.5 rounded-xl border text-center cursor-pointer capitalize font-medium transition-all ${
@@ -559,17 +563,21 @@ const LawyerCompareSelectPage = () => {
               {meetingType === 'video' && (
                 <div className="mt-2.5 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <span>
-                    Video meetings connect via <strong>WhatsApp Call</strong> to <strong>9361115086</strong>.
+                    Video meetings connect directly via <strong>WhatsApp Video Call</strong>.
                   </span>
-                  <a
-                    href={`https://wa.me/919361115086?text=${encodeURIComponent(`Hello, requesting JurisLink Video Consultation for Case ${complaint?.referenceId || ''}.`)}`}
-                    target="_blank"
-                    rel="noreferrer"
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const msg = encodeURIComponent(
+                        `Hello, requesting JurisLink Video Consultation for Case ${complaint?.referenceId || ''}.`
+                      );
+                      window.open(`https://wa.me/919361115086?text=${msg}`, '_blank', 'noopener,noreferrer');
+                    }}
                     className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] shrink-0 transition-colors"
                   >
                     <Video className="w-3.5 h-3.5" />
                     <span>WhatsApp Call Now</span>
-                  </a>
+                  </button>
                 </div>
               )}
             </div>
