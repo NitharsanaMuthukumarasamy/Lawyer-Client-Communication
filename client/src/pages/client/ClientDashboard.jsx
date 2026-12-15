@@ -181,7 +181,7 @@ const ClientDashboard = () => {
                 className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold whitespace-nowrap"
               >
                 <Video className="w-3.5 h-3.5" />
-                <span>WhatsApp Video Call (9361115086)</span>
+                <span>WhatsApp Video Call</span>
               </a>
             )}
             <Link

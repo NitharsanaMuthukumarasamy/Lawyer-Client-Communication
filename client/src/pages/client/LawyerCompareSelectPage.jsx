@@ -455,7 +455,7 @@ const LawyerCompareSelectPage = () => {
                   className="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition-all"
                 >
                   <Video className="w-4 h-4" />
-                  <span>WhatsApp Video Call (9361115086)</span>
+                  <span>WhatsApp Video Call </span>
                   <ExternalLink className="w-3.5 h-3.5 opacity-80" />
                 </a>
               )}
