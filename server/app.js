@@ -5,6 +5,7 @@ const path = require('path');
 const fs = require('fs');
 const mongoose = require('mongoose');
 const rateLimit = require('express-rate-limit');
+const UploadedFile = require('./models/UploadedFile');
 const errorHandler = require('./middleware/errorHandler');
 
 // Route files
@@ -18,6 +19,9 @@ const notificationRoutes = require('./routes/notificationRoutes');
 const adminRoutes = require('./routes/adminRoutes');
 
 const app = express();
+
+// Trust reverse proxy headers (required on Render / Vercel / Cloudflare for rate limiting & req.ip)
+app.set('trust proxy', 1);
 
 // Security headers
 app.use(
@@ -71,8 +75,21 @@ const authLimiter = rateLimit({
   legacyHeaders: false,
 });
 
-// Static uploads directory
+// Static uploads directory with MongoDB fallback for ephemeral cloud disks
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+app.get('/uploads/:filename', async (req, res, next) => {
+  try {
+    const fileDoc = await UploadedFile.findOne({ filename: req.params.filename });
+    if (!fileDoc) {
+      return res.status(404).json({ success: false, message: 'Uploaded file not found.' });
+    }
+    res.set('Content-Type', fileDoc.mimeType);
+    res.set('Content-Disposition', `inline; filename="${fileDoc.originalName.replace(/"/g, '')}"`);
+    return res.send(fileDoc.data);
+  } catch (err) {
+    return next(err);
+  }
+});
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {

@@ -1,4 +1,6 @@
+const fs = require('fs');
 const Complaint = require('../models/Complaint');
+const UploadedFile = require('../models/UploadedFile');
 const LawyerProfile = require('../models/LawyerProfile');
 const CaseResponse = require('../models/CaseResponse');
 const LawyerSelection = require('../models/LawyerSelection');
@@ -28,10 +30,10 @@ exports.createComplaint = async (req, res, next) => {
       });
     }
 
-    // Process uploaded documents
+    // Process uploaded documents (also persist binary to MongoDB for ephemeral cloud hosts)
     const supportingDocuments = [];
     if (req.files && req.files.length > 0) {
-      req.files.forEach((file) => {
+      for (const file of req.files) {
         supportingDocuments.push({
           filename: file.filename,
           originalName: file.originalname,
@@ -39,7 +41,20 @@ exports.createComplaint = async (req, res, next) => {
           mimeType: file.mimetype,
           size: file.size,
         });
-      });
+
+        try {
+          const buffer = fs.readFileSync(file.path);
+          await UploadedFile.create({
+            filename: file.filename,
+            originalName: file.originalname,
+            mimeType: file.mimetype,
+            size: file.size,
+            data: buffer,
+          });
+        } catch (fileErr) {
+          console.warn('Cloud file persistence fallback warning:', fileErr.message);
+        }
+      }
     }
 
     const referenceId = generateReferenceId();
